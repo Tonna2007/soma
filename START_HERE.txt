@@ -1,0 +1,29 @@
+KAAF EXAM ARENA — how to open (fully offline)
+==============================================
+
+1. Open this folder:
+   My school slides\StudyHub\
+
+2. Double-click:
+   index.html
+
+   (Or right-click → Open with → Chrome / Edge / Firefox)
+
+3. Play order if you have not studied yet:
+   TONIGHT  → Medical Psychology  (Boss Fight after one Notes skim)
+   TOMORROW night → Organic Chemistry naming drills (type-the-answer!)
+   Then IT → Physiology → Comm Skills
+   Next week → Biochem (ENZYMES) → Health Ed → Prof Dev (BOLD slides)
+
+4. Modes:
+   Practice  = infinite lives, learn
+   Speed Run = 20 Qs, farm combo XP
+   Arena     = 30 Qs, 5 lives
+   Boss Fight= up to 60 Qs, exam energy
+
+5. XP and best scores save in your browser (localStorage) even offline.
+
+Content is built from YOUR lecture slides and study docs in the parent folder,
+not random internet notes.
+
+Good luck — combo streak goes brr. ⚔️

@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Education & Promotion — KAAF Study Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-subject="health_education">
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
+  <a class="nav-back visible" href="index.html">← Lobby</a>
+</nav>
+<div class="container">
+
+  <div class="subj-header">
+    <div class="subj-hdr-icon">📣</div>
+    <div>
+      <div class="subj-hdr-title" style="color:#ec4899">Health Education & Promotion</div>
+      <div class="subj-hdr-sub">KSP 106 · Pharmacy Practice & Public Health · Exam: Tuesday, 18 August 2026</div>
+      <span class="subj-hdr-badge" style="background:rgba(236,72,153,0.15);color:#f472b6">🏥 Models, Frameworks, Ottawa Charter & Public Health Practice</span>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'health_education'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill · infinite lives</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'health_education'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs · combo farm</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'health_education'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'health_education'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank</span></button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tabOttawa')">🏛️ Ottawa Charter & Definitions</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabModels')">📊 Health Behavior Models</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabPrevent')">🛡️ Levels of Prevention</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabQuiz')">✏️ Practice Quiz</button>
+  </div>
+
+  <!-- OTTAWA CHARTER -->
+  <div class="tab-pane active" id="tabOttawa">
+
+    <div class="note-card">
+      <h3>🏛️ 1. Health Education vs. Health Promotion</h3>
+      <ul>
+        <li><span class="hl"><strong>Health Education:</strong> Any combination of learning experiences designed to help individuals and communities improve their health</span> by increasing knowledge or influencing attitudes. Focuses primarily on <em>individual knowledge & awareness</em>.</li>
+        <li><span class="hl"><strong>Health Promotion:</strong> The process of enabling people to increase control over, and to improve, their health</span> (WHO Ottawa Charter, 1986). Broader scope: includes policy, environmental changes, organizational support, and community action alongside education.</li>
+      </ul>
+      <div class="hl"><strong>Formula:</strong> Health Promotion = Health Education + Healthy Public Policy + Environmental Support</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🏛️ 2. The 5 Action Areas of the Ottawa Charter (1986)</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Action Area</th><th>Key Meaning & Pharmacy Example</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Build Healthy Public Policy</strong></td>
+            <td>Legislation and policy making health choices easier (e.g. tobacco tax laws, sugar tax, mandatory seatbelt laws).</td>
+          </tr>
+          <tr>
+            <td><strong>2. Create Supportive Environments</strong></td>
+            <td>Making physical/social environments safe and encouraging (e.g. smoke-free public spaces, clean water access).</td>
+          </tr>
+          <tr>
+            <td><strong>3. Strengthen Community Action</strong></td>
+            <td>Empowering communities to take ownership of health initiatives (e.g. community diabetes awareness walks).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Develop Personal Skills</strong></td>
+            <td>Providing information & life skills (e.g. patient counselling on insulin injection techniques, asthma inhalers).</td>
+          </tr>
+          <tr>
+            <td><strong>5. Reorient Health Services</strong></td>
+            <td>Shifting healthcare focus from curative treatment toward preventive health promotion.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+
+  <!-- MODELS -->
+  <div class="tab-pane" id="tabModels">
+
+    <div class="note-card">
+      <h3>📊 1. The Health Belief Model (HBM)</h3>
+      <p>Developed in 1950s by Hochbaum & Rosenstock to explain why people failed to participate in disease prevention programs.</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>HBM Component</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Perceived Susceptibility</strong></td><td>One's belief about the chance of getting a condition (e.g. "Am I at risk of diabetes?").</td></tr>
+          <tr><td><strong>Perceived Severity</strong></td><td>One's belief of how serious a condition and its consequences are (e.g. "Stroke can paralyze me").</td></tr>
+          <tr><td><strong>Perceived Benefits</strong></td><td>One's belief in the efficacy of the advised action to reduce risk (e.g. "Taking statins reduces my stroke risk").</td></tr>
+          <tr><td><strong>Perceived Barriers</strong></td><td>One's belief about the tangible/psychological costs of taking action (e.g. "Side effects, high cost").</td></tr>
+          <tr><td><strong>Cues to Action</strong></td><td>Strategies/events that trigger readiness to act (e.g. TV advert, physician advice, family illness).</td></tr>
+          <tr><td><strong>Self-Efficacy</strong></td><td>Confidence in one's ability to successfully execute the recommended behavior.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>📊 2. The Transtheoretical Model (Stages of Change)</h3>
+      <ol>
+        <li><span class="hl"><strong>Precontemplation:</strong> No intention to take action</span> within the next 6 months. Unaware or uninformed about consequences.</li>
+        <li><span class="hl"><strong>Contemplation:</strong> Intending to change</span> in the next 6 months. Aware of pros & cons (ambivalence).</li>
+        <li><span class="hl"><strong>Preparation:</strong> Intending to take action</span> in the immediate future (next 30 days). Has taken small preparatory steps.</li>
+        <li><span class="hl"><strong>Action:</strong> Has made specific overt modifications</span> in lifestyle within the past 6 months.</li>
+        <li><span class="hl"><strong>Maintenance:</strong> Has maintained healthy behavior</span> for more than 6 months; working to prevent relapse.</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <!-- PREVENTION -->
+  <div class="tab-pane" id="tabPrevent">
+
+    <div class="note-card">
+      <h3>🛡️ The 3 Levels of Prevention</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Level</th><th>Goal</th><th>Target & Interventions</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="hl"><strong>Primary Prevention</strong></span></td>
+            <td>Prevent onset of disease before it occurs</td>
+            <td>Healthy individuals. Interventions: Immunization / Vaccination, health education, fluoridation of water, dietary advice.</td>
+          </tr>
+          <tr>
+            <td><span class="hl"><strong>Secondary Prevention</strong></span></td>
+            <td>Early detection & prompt treatment to stop progression</td>
+            <td>Asymptomatic individuals with early disease. Interventions: Mammogram screening, BP screening, Pap smears, routine blood glucose test.</td>
+          </tr>
+          <tr>
+            <td><span class="hl"><strong>Tertiary Prevention</strong></span></td>
+            <td>Reduce disability & rehabilitate existing established disease</td>
+            <td>Symptomatic disease patients. Interventions: Cardiac rehabilitation after MI, physical therapy after stroke, insulin therapy for DM.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-pane" id="tabFlash">
+    <div class="fc-wrapper">
+      <div class="fc-counter" id="fcCounter">Card 1 of 25</div>
+      <div class="fc-scene" id="fcScene" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">❓ Question — click to flip</div>
+            <div class="fc-q" id="fcQ">Loading…</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">✅ Answer</div>
+            <div class="fc-a" id="fcA">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <button class="btn btn-primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-pane" id="tabQuiz">
+    <div id="modeBanner">Pick a battle mode above 👆</div>
+    <div id="gameHUD"></div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta" id="qMeta">Question 1 of 20 · Score: 0</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill" style="width:0%"></div></div>
+      <div id="qCard"></div>
+      <div class="result-box" id="qResult">
+        <h2>🎉 Quiz Complete!</h2>
+        <div class="result-score" id="resScore"></div>
+        <div class="result-msg" id="resMsg"></div>
+        <button class="btn btn-primary" onclick="startMode('practice', QUIZ, {subjectId:'health_education'})">🔄 Retry</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<footer>Health Education & Promotion · KSP 106 · Exam: Tuesday 18 Aug · <a href="index.html" style="color:#ec4899">← Lobby</a></footer>
+<script src="js/engine.js"></script>
+<script>
+const FC = [
+  {q:"What year was the WHO Ottawa Charter for Health Promotion established?",a:"1986"},
+  {q:"What is the WHO definition of Health Promotion?",a:"The process of enabling people to increase control over, and to improve, their health."},
+  {q:"Name the 5 action areas of the Ottawa Charter.",a:"Build healthy public policy, Create supportive environments, Strengthen community action, Develop personal skills, Reorient health services."},
+  {q:"What level of prevention is childhood immunization/vaccination?",a:"Primary Prevention"},
+  {q:"What level of prevention is blood pressure or mammogram screening?",a:"Secondary Prevention"},
+  {q:"What level of prevention is stroke rehabilitation or insulin therapy?",a:"Tertiary Prevention"},
+  {q:"In the Health Belief Model, what component refers to belief in one's own ability to execute a health behavior?",a:"Self-Efficacy"},
+  {q:"In the Stages of Change model, what stage describes an individual with NO intention to change in the next 6 months?",a:"Precontemplation"},
+  {q:"In the Stages of Change model, what stage describes an individual planning action within 30 days?",a:"Preparation"},
+  {q:"How long must a healthy behavior be maintained to enter the 'Maintenance' stage?",a:"More than 6 months"},
+  {q:"What component of the Health Belief Model describes events or reminders that prompt action?",a:"Cues to Action"},
+  {q:"What is the primary difference between Health Education and Health Promotion?",a:"Health Education focuses on individual knowledge; Health Promotion combines education with policy, environmental, and structural support."},
+  {q:"Give an example of 'Build Healthy Public Policy'.",a:"Tobacco taxation laws or sugar tax legislation."},
+  {q:"Give an example of 'Develop Personal Skills'.",a:"Teaching patients how to use peak flow meters or inject insulin."},
+  {q:"What level of prevention aims to detect disease early in asymptomatic individuals?",a:"Secondary Prevention"},
+  {q:"What level of prevention aims to prevent disease BEFORE it occurs?",a:"Primary Prevention"},
+  {q:"What level of prevention aims to reduce disability from established disease?",a:"Tertiary Prevention"},
+  {q:"In the Health Belief Model, 'Perceived Severity' measures what?",a:"An individual's belief about how serious a condition and its consequences are."},
+  {q:"What is ambivalence typical of in the Transtheoretical Model?",a:"The Contemplation stage (weighing pros vs cons)."},
+  {q:"What is the Ottawa Charter's fifth action area concerning healthcare system change?",a:"Reorient Health Services (toward prevention rather than just cure)."},
+  {q:"What model was created by Hochbaum and Rosenstock in the 1950s?",a:"The Health Belief Model (HBM)"},
+  {q:"What is an example of creating a supportive environment?",a:"Smoke-free public buildings or clean water access in communities."},
+  {q:"What is the primary goal of Primary Prevention?",a:"To decrease disease incidence by reducing exposure to hazards."},
+  {q:"What stage of change immediately follows Action?",a:"Maintenance"},
+  {q:"In the Ottawa Charter, public health actions must empower people to achieve what?",a:"Increase control over their own health."},
+];
+
+const QUIZ = [
+  {type:"obj",q:"The WHO Ottawa Charter for Health Promotion was adopted in what year?",opts:["1978","1986","1995","2000"],ans:1},
+  {type:"obj",q:"Vaccination and health education campaigns targeting healthy populations represent:",opts:["Primary Prevention","Secondary Prevention","Tertiary Prevention","Quaternary Prevention"],ans:0},
+  {type:"obj",q:"Screening tests like Mammograms, Pap smears, and routine blood pressure checks represent:",opts:["Primary Prevention","Secondary Prevention","Tertiary Prevention","Quaternary Prevention"],ans:1},
+  {type:"obj",q:"Physical therapy after a stroke or cardiac rehabilitation after a heart attack represents:",opts:["Primary Prevention","Secondary Prevention","Tertiary Prevention","Quaternary Prevention"],ans:2},
+  {type:"obj",q:"In the Transtheoretical Model (Stages of Change), an individual planning to quit smoking in 30 days is in:",opts:["Precontemplation","Contemplation","Preparation","Action"],ans:2},
+  {type:"obj",q:"In the Transtheoretical Model, an individual with NO intention to change in the next 6 months is in:",opts:["Precontemplation","Contemplation","Preparation","Maintenance"],ans:0},
+  {type:"obj",q:"In the Transtheoretical Model, ambivalence (weighing pros and cons of changing in next 6 months) characterizes:",opts:["Precontemplation","Contemplation","Action","Maintenance"],ans:1},
+  {type:"obj",q:"To enter the 'Maintenance' stage of change, a healthy behavior must be sustained for at least:",opts:["1 month","3 months","6 months","1 year"],ans:2},
+  {type:"obj",q:"In the Health Belief Model, an individual's confidence in executing a health behavior is termed:",opts:["Cues to Action","Perceived Benefit","Self-Efficacy","Perceived Severity"],ans:2},
+  {type:"obj",q:"Which Ottawa Charter action area includes enacting tobacco taxes or sugar legislation?",opts:["Develop Personal Skills","Build Healthy Public Policy","Reorient Health Services","Create Supportive Environments"],ans:1},
+  {type:"obj",q:"Teaching an asthmatic patient how to use a peak flow meter or inhaler represents which Ottawa Charter action area?",opts:["Develop Personal Skills","Build Healthy Public Policy","Strengthen Community Action","Reorient Health Services"],ans:0},
+  {type:"obj",q:"Creating smoke-free public spaces or ensuring clean water access represents which Ottawa Charter action area?",opts:["Create Supportive Environments","Reorient Health Services","Build Healthy Public Policy","Develop Personal Skills"],ans:0},
+  {type:"obj",q:"Shifting healthcare focus from curative treatments toward preventive health promotion represents:",opts:["Reorient Health Services","Build Healthy Public Policy","Develop Personal Skills","Strengthen Community Action"],ans:0},
+  {type:"obj",q:"What formula describes the relationship between Health Promotion and Health Education?",opts:["Health Promotion = Health Education ONLY","Health Promotion = Health Education + Healthy Public Policy + Environmental Support","Health Promotion = Medicine + Surgery","Health Promotion = Disease Prevention"],ans:1},
+  {type:"obj",q:"Who created the Health Belief Model in the 1950s?",opts:["George Engel","Hochbaum and Rosenstock","Talcott Parsons","Ama Ata Aidoo"],ans:1},
+
+  // Sub-Objective Drills
+  {type:"sub",q:"What year was the Ottawa Charter established?",ans:"1986",hint:"1986"},
+  {type:"sub",q:"Name the first stage of the Transtheoretical Model where there is no intention to change.",ans:"precontemplation",hint:"Precontemplation"},
+  {type:"sub",q:"Name the 2nd stage of the Transtheoretical Model characterized by ambivalence.",ans:"contemplation",hint:"Contemplation"},
+  {type:"sub",q:"Name the 3rd stage of the Transtheoretical Model where action is planned within 30 days.",ans:"preparation",hint:"Preparation"},
+  {type:"sub",q:"Name the 4th stage of the Transtheoretical Model where active changes occur within 6 months.",ans:"action",hint:"Action"},
+  {type:"sub",q:"Name the 5th stage of the Transtheoretical Model where changes are sustained >6 months.",ans:"maintenance",hint:"Maintenance"},
+  {type:"sub",q:"What level of prevention is childhood vaccination?",ans:"primary",hint:"Primary prevention"},
+  {type:"sub",q:"What level of prevention is mammography screening?",ans:"secondary",hint:"Secondary prevention"},
+  {type:"sub",q:"What level of prevention is stroke physical therapy?",ans:"tertiary",hint:"Tertiary prevention"},
+  {type:"sub",q:"In HBM, what term describes reminders/adverts that trigger readiness to act?",ans:"cues to action",hint:"Cues to action"},
+  {type:"sub",q:"In HBM, what term describes one's belief about the chance of getting an illness?",ans:"perceived susceptibility",hint:"Perceived susceptibility"},
+  {type:"sub",q:"In HBM, what term describes one's belief about the seriousness of a condition?",ans:"perceived severity",hint:"Perceived severity"},
+];
+
+initFlashcards(FC);
+initQuiz(QUIZ, {mode:'practice', subjectId:'health_education'});
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information Technology — KAAF Study Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-subject="it">
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
+  <a class="nav-back visible" href="index.html">← Lobby</a>
+</nav>
+<div class="container">
+
+  <div class="subj-header">
+    <div class="subj-hdr-icon">💻</div>
+    <div>
+      <div class="subj-hdr-title" style="color:#0ea5e9">Information Technology</div>
+      <div class="subj-hdr-sub">KAF 103 · Basic IT & Computer Science · Exam: Wednesday, 12 August 2026</div>
+      <span class="subj-hdr-badge" style="background:rgba(14,165,233,0.15);color:#38bdf8">💻 Comprehensive Course Material & Exam Preparation</span>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'it'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill · infinite lives</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'it'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs · combo farm</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'it'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'it'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank</span></button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tabNotes')">📖 Lecture Notes</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabGen')">📜 Computer Evolution</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabQuiz')">✏️ Practice Quiz</button>
+  </div>
+
+  <!-- NOTES -->
+  <div class="tab-pane active" id="tabNotes">
+
+    <div class="note-card">
+      <h3>💻 1. Core IT & Computer Concepts</h3>
+      <p><strong>Information Technology (IT):</strong> The study, design, development, implementation, support, or management of computer-based information systems, particularly software applications and computer hardware.</p>
+      <ul>
+        <li><span class="hl"><strong>Data vs. Information:</strong> Data is raw, unprocessed facts and figures (e.g., 98.6, John, 45). <strong>Information</strong> is data processed, organized, and structured into meaningful context.</span></li>
+        <li><span class="hl"><strong>Computer Definition:</strong> An electronic device operating under the control of instructions stored in its memory that can accept data (input), process data, produce output, and store results.</span></li>
+        <li><strong>Components of Information Systems:</strong> Hardware, Software, Data, People, Procedures, Networks.</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>💻 2. Computer Hardware & Von Neumann Architecture</h3>
+      <p><strong>Von Neumann Architecture:</strong> Processing unit (ALU + Registers), Control Unit (CU), Memory (RAM), External Storage, Input/Output mechanisms.</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Component</th><th>Full Name</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>CPU</strong></td>
+            <td>Central Processing Unit</td>
+            <td>The "brain" of the computer; executes instructions. Consists of ALU and CU.</td>
+          </tr>
+          <tr>
+            <td><strong>ALU</strong></td>
+            <td>Arithmetic Logic Unit</td>
+            <td>Performs mathematical calculations (+, -, *, /) and logical comparisons (&gt;, &lt;, =).</td>
+          </tr>
+          <tr>
+            <td><strong>CU</strong></td>
+            <td>Control Unit</td>
+            <td>Directs operations, fetches instructions from RAM, decodes them, and manages data flow.</td>
+          </tr>
+          <tr>
+            <td><strong>RAM</strong></td>
+            <td>Random Access Memory</td>
+            <td>Primary volatile memory; temporary workspace for running programs and active data.</td>
+          </tr>
+          <tr>
+            <td><strong>ROM</strong></td>
+            <td>Read-Only Memory</td>
+            <td>Non-volatile primary memory; holds startup firmware (BIOS / UEFI).</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>💻 3. Computer Software Categorization</h3>
+      <ul>
+        <li><span class="hl"><strong>System Software:</strong> Controls internal computer operations.</span>
+          <ul>
+            <li><strong>Operating System (OS):</strong> Windows, macOS, Linux, Android, iOS. Manages hardware resources and user interface.</li>
+            <li><strong>Utility Programs:</strong> Antivirus, disk defragmenters, file compression (WinRAR).</li>
+            <li><strong>Device Drivers:</strong> Translators between OS and hardware peripherals (printers, GPU).</li>
+          </ul>
+        </li>
+        <li><span class="hl"><strong>Application Software:</strong> Performs specific user-oriented tasks.</span>
+          <ul>
+            <li>Word processors (MS Word), Spreadsheets (Excel), Browsers (Chrome), DBMS (Access, MySQL).</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>💻 4. Computer Networking & Topology</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Network Type</th><th>Name</th><th>Geographical Scope</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>Small area (home, single office room, building). High speed.</td></tr>
+          <tr><td><strong>MAN</strong></td><td>Metropolitan Area Network</td><td>City-wide or town-wide coverage (e.g. cable TV network).</td></tr>
+          <tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>Global or national coverage (e.g. The Internet).</td></tr>
+          <tr><td><strong>PAN</strong></td><td>Personal Area Network</td><td>Individual space within 10 meters (e.g. Bluetooth connection).</td></tr>
+        </tbody>
+      </table></div>
+
+      <hr style="border-color:var(--border);margin:1rem 0">
+
+      <p><strong>Topologies:</strong></p>
+      <ul>
+        <li><strong>Star Topology:</strong> All nodes connect to a central hub/switch. Single cable failure does not drop network. Most common.</li>
+        <li><strong>Bus Topology:</strong> Single main backbone cable. Easy to set up, but backbone failure crashes whole network.</li>
+        <li><strong>Ring Topology:</strong> Tokens passed in a ring. Failure of one node breaks ring.</li>
+        <li><strong>Mesh Topology:</strong> Every node connected to every other node. Highest redundancy & fault tolerance, very expensive.</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>💻 5. Cyber Security & Threats</h3>
+      <ul>
+        <li><span class="hl"><strong>Malware:</strong> Malicious software designed to infiltrate or damage a computer system.</span>
+          <ul>
+            <li><strong>Virus:</strong> Attaches to clean files and replicates when executed; requires human action to spread.</li>
+            <li><strong>Worm:</strong> Self-replicating standalone malware that spreads automatically across networks without user action.</li>
+            <li><strong>Trojan Horse:</strong> Disguises itself as legitimate software to trick users into installing it.</li>
+            <li><strong>Ransomware:</strong> Encrypts user files and demands payment for the decryption key.</li>
+            <li><strong>Phishing:</strong> Fraudulent emails/websites designed to steal sensitive credentials (passwords, credit cards).</li>
+          </ul>
+        </li>
+        <li><span class="hl"><strong>CIA Triad:</strong> Confidentiality, Integrity, Availability.</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- EVOLUTION -->
+  <div class="tab-pane" id="tabGen">
+
+    <div class="note-card">
+      <h3>📜 The 5 Generations of Computers</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Gen</th><th>Era</th><th>Core Technology</th><th>Characteristics & Examples</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1st Gen</strong></td>
+            <td>1940–1956</td>
+            <td><span class="hl">Vacuum Tubes</span></td>
+            <td>Enormous size, massive heat, magnetic drums for memory. Machine language. Ex: ENIAC, UNIVAC.</td>
+          </tr>
+          <tr>
+            <td><strong>2nd Gen</strong></td>
+            <td>1956–1963</td>
+            <td><span class="hl">Transistors</span></td>
+            <td>Smaller, faster, cheaper, more energy-efficient. Assembly language & early high-level (FORTRAN, COBOL). Ex: IBM 7090.</td>
+          </tr>
+          <tr>
+            <td><strong>3rd Gen</strong></td>
+            <td>1964–1971</td>
+            <td><span class="hl">Integrated Circuits (ICs)</span></td>
+            <td>Silicon chips containing many transistors. Keyboards & monitors replaced punch cards. Operating systems introduced. Ex: IBM System/360.</td>
+          </tr>
+          <tr>
+            <td><strong>4th Gen</strong></td>
+            <td>1971–Present</td>
+            <td><span class="hl">Microprocessors (VLSI / ULSI)</span></td>
+            <td>Thousands to millions of ICs on a single microchip (Intel 4004). Birth of Personal Computers (PCs), laptops, Internet.</td>
+          </tr>
+          <tr>
+            <td><strong>5th Gen</strong></td>
+            <td>Present & Beyond</td>
+            <td><span class="hl">Artificial Intelligence (AI)</span></td>
+            <td>Parallel processing, quantum computing, natural language processing, neural networks.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-pane" id="tabFlash">
+    <div class="fc-wrapper">
+      <div class="fc-counter" id="fcCounter">Card 1 of 25</div>
+      <div class="fc-scene" id="fcScene" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">❓ Question — click to flip</div>
+            <div class="fc-q" id="fcQ">Loading…</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">✅ Answer</div>
+            <div class="fc-a" id="fcA">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <button class="btn btn-primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-pane" id="tabQuiz">
+    <div id="modeBanner">Pick a battle mode above 👆</div>
+    <div id="gameHUD"></div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta" id="qMeta">Question 1 of 20 · Score: 0</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill" style="width:0%"></div></div>
+      <div id="qCard"></div>
+      <div class="result-box" id="qResult">
+        <h2>🎉 Quiz Complete!</h2>
+        <div class="result-score" id="resScore"></div>
+        <div class="result-msg" id="resMsg"></div>
+        <button class="btn btn-primary" onclick="startMode('practice', QUIZ, {subjectId:'it'})">🔄 Retry</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<footer>Information Technology · KAF 103 · Exam: Wednesday 12 Aug · <a href="index.html" style="color:#0ea5e9">← Lobby</a></footer>
+<script src="js/engine.js"></script>
+<script>
+const FC = [
+  {q:"What is the primary technological component of 1st Generation computers?",a:"Vacuum Tubes"},
+  {q:"What technology replaced vacuum tubes in 2nd Generation computers?",a:"Transistors"},
+  {q:"3rd Generation computers are defined by what technology?",a:"Integrated Circuits (ICs)"},
+  {q:"What technological breakthrough enabled 4th Generation computers?",a:"Microprocessors (VLSI / ULSI)"},
+  {q:"What is the fundamental difference between data and information?",a:"Data is raw unprocessed facts; Information is processed, meaningful context."},
+  {q:"What are the two primary components of the CPU?",a:"ALU (Arithmetic Logic Unit) and CU (Control Unit)"},
+  {q:"Is RAM volatile or non-volatile?",a:"Volatile (loses contents when power is switched off)"},
+  {q:"What does BIOS stand for and where is it stored?",a:"Basic Input/Output System — stored in non-volatile ROM"},
+  {q:"Give two examples of System Software.",a:"Operating Systems (Windows/Linux) and Utility Programs (Antivirus)"},
+  {q:"Which network topology features a single central hub to which all nodes connect?",a:"Star Topology"},
+  {q:"Which network topology provides the highest level of redundancy and fault tolerance?",a:"Mesh Topology"},
+  {q:"What type of malware spreads automatically across networks WITHOUT requiring user action?",a:"Worm"},
+  {q:"What type of malware attaches to legitimate files and requires human execution to spread?",a:"Virus"},
+  {q:"What does the acronym HTTP stand for?",a:"Hypertext Transfer Protocol"},
+  {q:"What does IP stand for in IP Address?",a:"Internet Protocol"},
+  {q:"What are the 3 elements of the Security CIA Triad?",a:"Confidentiality, Integrity, Availability"},
+  {q:"What is Phishing?",a:"Fraudulent attempts to obtain sensitive information by posing as a trustworthy entity in electronic communication."},
+  {q:"What type of memory serves as a high-speed buffer between CPU registers and main RAM?",a:"Cache Memory"},
+  {q:"How many bits make up 1 Byte?",a:"8 bits"},
+  {q:"What is 1 Kilobyte (KB) in binary bytes?",a:"1024 Bytes (2¹⁰)"},
+  {q:"What type of software manages hardware resources and provides a user interface?",a:"Operating System (OS)"},
+  {q:"What is a WAN? Give the ultimate example.",a:"Wide Area Network — Example: The Internet"},
+  {q:"What device converts digital signals to analog for transmission over telephone lines?",a:"Modem (Modulator-Demodulator)"},
+  {q:"What is Ransomware?",a:"Malware that encrypts files and demands a ransom for the decryption key."},
+  {q:"What does DNS stand for and what is its role?",a:"Domain Name System — translates human domain names (google.com) to IP addresses."},
+];
+
+const QUIZ = [
+  {type:"obj",q:"1st Generation computers (1940–1956) used which core technological component?",opts:["Transistors","Vacuum Tubes","Integrated Circuits","Microprocessors"],ans:1},
+  {type:"obj",q:"2nd Generation computers (1956–1963) replaced vacuum tubes with:",opts:["Integrated Circuits","Transistors","Microprocessors","Vacuum Relays"],ans:1},
+  {type:"obj",q:"Which computer generation introduced Integrated Circuits (ICs)?",opts:["1st Generation","2nd Generation","3rd Generation","4th Generation"],ans:2},
+  {type:"obj",q:"4th Generation computers are defined by which technological breakthrough?",opts:["Vacuum Tubes","Transistors","Integrated Circuits","Microprocessors (VLSI/ULSI)"],ans:3},
+  {type:"obj",q:"Which computer memory is volatile and cleared when system power is turned off?",opts:["ROM","RAM","SSD","Hard Disk"],ans:1},
+  {type:"obj",q:"The CPU component responsible for executing mathematical and logical comparisons is the:",opts:["Control Unit (CU)","Arithmetic Logic Unit (ALU)","Register","BIOS"],ans:1},
+  {type:"obj",q:"The CPU component that fetches, decodes, and manages execution of instructions is the:",opts:["ALU","Control Unit (CU)","Cache","RAM"],ans:1},
+  {type:"obj",q:"A computer network covering a single building, home, or office room is classified as a:",opts:["WAN","MAN","LAN","PAN"],ans:2},
+  {type:"obj",q:"A computer network spanning an entire metropolitan city is classified as a:",opts:["LAN","MAN","WAN","PAN"],ans:1},
+  {type:"obj",q:"In which network topology does every node connect to a central switch or hub?",opts:["Bus Topology","Ring Topology","Star Topology","Mesh Topology"],ans:2},
+  {type:"obj",q:"Which network topology offers maximum redundancy and fault tolerance by connecting every node to every other node?",opts:["Star Topology","Mesh Topology","Bus Topology","Ring Topology"],ans:1},
+  {type:"obj",q:"Standalone self-replicating malware that spreads automatically across networks WITHOUT requiring human execution is a:",opts:["Virus","Trojan Horse","Worm","Ransomware"],ans:2},
+  {type:"obj",q:"Malware that attaches to legitimate clean files and requires human execution to replicate is a:",opts:["Worm","Virus","Phishing site","Spyware"],ans:1},
+  {type:"obj",q:"Malware disguised as legitimate useful software to trick users into installation is a:",opts:["Worm","Trojan Horse","Rootkit","Keylogger"],ans:1},
+  {type:"obj",q:"How many bits make up 1 Byte?",opts:["4","8","16","32"],ans:1},
+  {type:"obj",q:"How many Bytes make up 1 Kilobyte (KB) in binary notation?",opts:["500","1000","1024","2048"],ans:2},
+  {type:"obj",q:"Which software category directly manages hardware resources and provides a user interface?",opts:["Application Software","System Software / Operating System","Utility Software","Firmware only"],ans:1},
+  {type:"obj",q:"Domain Name System (DNS) is responsible for:",opts:["Encrypting network traffic","Translating human domain names (google.com) to IP addresses","Formatting Web pages","Filtering spam emails"],ans:1},
+  {type:"obj",q:"What does the 'S' in HTTPS stand for?",opts:["System","Secure","Standard","Server"],ans:1},
+  {type:"obj",q:"The 3 core tenets of computer security in the CIA Triad are:",opts:["Control, Inspection, Access","Confidentiality, Integrity, Availability","Computers, Internet, Algorithms","Code, Interface, Authentication"],ans:1},
+
+  // Sub-Objective Drills
+  {type:"sub",q:"What are the raw, unprocessed facts and figures called before organization?",ans:"data",hint:"Data"},
+  {type:"sub",q:"Name the primary non-volatile memory storing BIOS.",ans:"rom",hint:"ROM"},
+  {type:"sub",q:"What does the 'C' in CPU stand for?",ans:"central",hint:"Central Processing Unit"},
+  {type:"sub",q:"Name the malware disguised as legitimate software.",ans:"trojan",hint:"Trojan horse"},
+  {type:"sub",q:"What network category covers a whole city?",ans:"man",hint:"Metropolitan Area Network"},
+  {type:"sub",q:"What network category covers a single room or office?",ans:"lan",hint:"Local Area Network"},
+  {type:"sub",q:"What network topology uses a single backbone cable?",ans:"bus topology",hint:"Bus topology"},
+  {type:"sub",q:"What malware encrypts files and demands payment for decryption?",ans:"ransomware",hint:"Ransomware"},
+  {type:"sub",q:"Name the fraudulent attempt to steal credentials via fake emails.",ans:"phishing",hint:"Phishing"},
+  {type:"sub",q:"What component of CPU performs addition and logical comparisons?",ans:"alu",hint:"Arithmetic Logic Unit"},
+  {type:"sub",q:"What type of memory serves as a high-speed buffer between CPU and RAM?",ans:"cache",hint:"Cache memory"},
+  {type:"sub",q:"How many bits are in one byte?",ans:"8",hint:"8 bits"},
+  {type:"sub",q:"Name the 1st generation computer technology component.",ans:"vacuum tube",hint:"Vacuum tube"},
+  {type:"sub",q:"Name the 2nd generation computer technology component.",ans:"transistor",hint:"Transistor"},
+  {type:"sub",q:"Name the 3rd generation computer technology component.",ans:"integrated circuit",hint:"Integrated circuit"},
+];
+
+initFlashcards(FC);
+initQuiz(QUIZ, {mode:'practice', subjectId:'it'});
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Psychology Arena — KAAF</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-subject="med_psychology">
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
+  <a class="nav-back visible" href="index.html">← Lobby</a>
+</nav>
+<div class="container">
+
+  <div class="subj-header">
+    <div class="subj-hdr-icon">🧠</div>
+    <div>
+      <div class="subj-hdr-title" style="color:#6366f1">Medical Psychology</div>
+      <div class="subj-hdr-sub">KSP 110 · Werekoh (Development) · Dei (Memory) · Group schools slides · psycho.pdf · KSP 107 Sociology</div>
+      <span class="subj-hdr-badge" style="background:rgba(99,102,241,0.15);color:#818cf8">EXAM MON · Lecturer: schools of thought ESSENTIAL · NEW slides integrated</span>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'med_psychology',subjectName:'Med Psych'})">
+      <span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill · infinite lives</span>
+    </button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'med_psychology'})">
+      <span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs · combo farm</span>
+    </button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'med_psychology'})">
+      <span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span>
+    </button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'med_psychology'})">
+      <span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">~60 Qs · exam energy</span>
+    </button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tabSchools')">🏫 Schools of Thought</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabNotes')">📖 Development</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabMemory')">🧩 Memory (Dei)</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabIntel')">🧠 Intelligence</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabSoc')">🏥 Med Sociology</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
+    <button class="tab-btn" data-tab="tabQuiz" onclick="switchTab(this,'tabQuiz')">🎯 Battle Quiz</button>
+  </div>
+
+  <!-- SCHOOLS OF THOUGHT — from group slides + psycho.pdf -->
+  <div class="tab-pane active" id="tabSchools">
+    <div class="hl-danger"><strong>🔥 LECTURER PRIORITY:</strong> Schools of thought are essential. Content from your new group decks (Functionalism, Gestalt, Behaviorism, Psychoanalysis, Constructivism, Cognitive) + <em>psycho.pdf</em> evolution chapter + intelligence slides.</div>
+
+    <div class="note-card">
+      <h3>📜 What is Psychology? (psycho.pdf)</h3>
+      <p>Greek: <strong>psyche</strong> (soul/mind) + <strong>logos</strong> (study). Modern definition: a <strong>science</strong> that studies <strong>mental processes, experiences, and behaviour</strong> in different contexts.</p>
+      <ul>
+        <li><strong>Mental processes</strong> — thinking, remembering, perceiving, feeling (internal; mind ≠ only brain activity)</li>
+        <li><strong>Experience</strong> — subjective; only the person can fully know it</li>
+        <li><strong>Behaviour</strong> — responses/reactions; can be <em>overt</em> (seen) or <em>covert</em> (internal)</li>
+      </ul>
+      <div class="hl">Psychology is both a natural science and a social science. Methods matter as much as topics.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🗓️ Landmarks (psycho.pdf Box 1.1) — date drills</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Year</th><th>Event</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1879</strong></td><td>Wundt — first psychology lab, Leipzig, Germany (start of modern psychology)</td></tr>
+          <tr><td><strong>1890</strong></td><td>William James — <em>Principles of Psychology</em></td></tr>
+          <tr><td><strong>1895</strong></td><td>Functionalism formulated as a system</td></tr>
+          <tr><td><strong>1900</strong></td><td>Freud develops Psychoanalysis</td></tr>
+          <tr><td><strong>1912</strong></td><td>Gestalt psychology born in Germany</td></tr>
+          <tr><td><strong>1924</strong></td><td>Watson publishes <em>Behaviourism</em></td></tr>
+          <tr><td><strong>1951 / 1954</strong></td><td>Rogers (Client-Centred Therapy) · Maslow (Motivation and Personality)</td></tr>
+          <tr><td><strong>1953</strong></td><td>Skinner — <em>Science and Human Behaviour</em></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>🏗️ Structuralism (psycho.pdf)</h3>
+      <ul>
+        <li><strong>Founder figure:</strong> Wilhelm Wundt (lab 1879). Analyzed structure / building blocks of mind.</li>
+        <li><strong>Method:</strong> Introspection — subjects describe their own mental experiences in detail.</li>
+        <li><strong>Problem:</strong> Reports couldn’t be verified by outside observers → less scientific → new schools rose.</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>⚙️ Functionalism (YOUR Group 2 slides + psycho.pdf)</h3>
+      <p><strong>Core question:</strong> Not “what is the mind made of?” but <strong>“what does the mind DO?”</strong> — how mind &amp; behaviour help people <strong>adapt</strong> to the environment.</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Proponent</th><th>Contribution</th></tr></thead>
+        <tbody>
+          <tr><td><strong>William James</strong> (1842–1910)</td><td>Father of American psychology. “Stream of consciousness.” Mind is continuous, dynamic; helps survival.</td></tr>
+          <tr><td><strong>John Dewey</strong> (1859–1952)</td><td>Launched Functionalism at University of Chicago. Learning through experience; reflexes &amp; adaptation.</td></tr>
+          <tr><td><strong>James Rowland Angell</strong></td><td>How mental operations help organisms adjust to environment.</td></tr>
+          <tr><td><strong>Harvey Carr</strong></td><td>Developed Functionalism at Chicago.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Tenets:</strong> Stream of consciousness · Biological adaptation (Darwin influence) · Focus on utility/practical problems · Methodological pluralism (observation, testing, animals, children — not only introspection).</p>
+      <div class="hl-green"><strong>Strengths:</strong> expanded methods; adaptation; useful for stress/health/recovery.<br>
+      <strong>Weaknesses:</strong> ignored structure of mind; may overlook biological disease causes; teleological fallacy (assuming every behaviour has adaptive purpose).</div>
+    </div>
+
+    <div class="note-card">
+      <h3>👁️ Gestalt (YOUR Group 3 slides + psycho.pdf)</h3>
+      <p><strong>Slogan:</strong> “The whole is greater than the sum of its parts.” Perception is holistic, not a pile of bits.</p>
+      <p><strong>Proponents:</strong></p>
+      <ul>
+        <li><strong>Max Wertheimer</strong> — founder; phi phenomenon (apparent motion from flashing lights)</li>
+        <li><strong>Wolfgang Köhler</strong> — insight learning in chimpanzees (“aha!”)</li>
+        <li><strong>Kurt Koffka</strong> — Gestalt applied to perception &amp; development</li>
+      </ul>
+      <p><strong>Laws of perceptual organization:</strong> Proximity · Similarity · Closure · Continuity · Figure–Ground</p>
+      <p><strong>Learning:</strong> insight over pure trial-and-error. <strong>Therapy:</strong> Fritz Perls — Gestalt therapy (here-and-now, awareness, responsibility).</p>
+      <div class="hl-warn"><strong>Strengths:</strong> illusions, design/UX, therapy awareness.<br>
+      <strong>Weaknesses:</strong> laws can be vague/hard to measure; therapy may be too individualistic; may ignore unconscious/past.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🐕 Behaviorism (YOUR Behaviorism2 slides + psycho.pdf)</h3>
+      <p>Focus on <strong>observable, measurable behaviour</strong> — not internal thoughts. Behaviour is learned from environment. Rejects introspection.</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Person</th><th>Key idea</th></tr></thead>
+        <tbody>
+          <tr><td><strong>John B. Watson</strong></td><td>Founder of behaviourism. Psychology = observable behaviour. Little Albert (fear conditioning).</td></tr>
+          <tr><td><strong>Ivan Pavlov</strong></td><td>Classical conditioning (dogs: bell + food → salivation).</td></tr>
+          <tr><td><strong>Edward Thorndike</strong></td><td>Law of Effect — satisfying outcomes → behaviour repeated (puzzle box cats).</td></tr>
+          <tr><td><strong>B.F. Skinner</strong></td><td>Operant conditioning; reinforcement &amp; punishment; Skinner Box. Radical behaviourism.</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Classical conditioning concepts:</strong> Acquisition · Extinction · Generalization · Discrimination</p>
+      <p><strong>Operant:</strong></p>
+      <ul>
+        <li><strong>+ Reinforcement:</strong> add pleasant → increase behaviour (praise)</li>
+        <li><strong>− Reinforcement:</strong> remove unpleasant → increase behaviour (turn off alarm)</li>
+        <li><strong>+ Punishment:</strong> add unpleasant → decrease (scolding)</li>
+        <li><strong>− Punishment:</strong> remove enjoyable → decrease (take phone)</li>
+      </ul>
+      <div class="hl"><strong>Types:</strong> Methodological behaviourism (only observable) · Radical behaviourism (Skinner: reinforcement/punishment &amp; environment).</div>
+      <p><strong>Apps:</strong> education rewards, exposure therapy, parenting, advertising. <strong>Weaknesses:</strong> ignores thoughts/emotions; underestimates biology; ethical issues (Little Albert).</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🛋️ Psychoanalysis (Group 5 + Freud development slides + psycho.pdf)</h3>
+      <p><strong>Freud:</strong> behaviour driven by <strong>unconscious</strong> desires &amp; conflicts. Cure psychological disorders via psychoanalysis.</p>
+      <ul>
+        <li><strong>Id</strong> — pleasure now</li>
+        <li><strong>Ego</strong> — balances reality &amp; desires</li>
+        <li><strong>Superego</strong> — morals &amp; values</li>
+      </ul>
+      <p>Also associated later: Carl Jung, Jacques Lacan, Erik Erikson. Functionalist lens: superego helps follow norms; ego helps adapt; personality supports social stability.</p>
+      <div class="hl-warn"><strong>Strengths:</strong> deep insight into motives/childhood.<br>
+      <strong>Weaknesses:</strong> hard to test scientifically; may overemphasize sex/unconscious; subjective.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🌱 Humanistic (psycho.pdf)</h3>
+      <p>Positive view of human nature vs Freud’s dark drives / behaviourism’s machines.</p>
+      <ul>
+        <li><strong>Carl Rogers</strong> — free will; client-centred therapy (1951)</li>
+        <li><strong>Abraham Maslow</strong> — growth, inner potential; Motivation and Personality (1954)</li>
+      </ul>
+      <p>Humans naturally strive to unfold potential. Criticized behaviourism for undermining freedom and dignity.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🧩 Cognitive + Constructivism (Group 6 &amp; 7 slides + psycho.pdf)</h3>
+      <p><strong>Cognitive psychology:</strong> scientific study of mental processes — perception, memory, attention, language, problem-solving, reasoning. Cognitive Revolution (1950s–60s) vs behaviourism (Chomsky, Miller, Newell…). Mind often compared to information-processing system.</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Perspective</th><th>Key people</th><th>Core claim</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Information Processing</strong></td><td>Miller (7±2), Neisser, Newell &amp; Simon, Atkinson &amp; Shiffrin</td><td>Mind ≈ computer: input → process → output; multi-store memory</td></tr>
+          <tr><td><strong>Schema Theory</strong></td><td>Bartlett, Piaget, Rumelhart, Schank &amp; Abelson</td><td>Memory reconstructive; prior knowledge frameworks (schemas/scripts)</td></tr>
+          <tr><td><strong>Constructivism</strong></td><td>Piaget, Vygotsky, Bruner, von Glasersfeld</td><td>Knowledge actively built — not poured into empty heads</td></tr>
+          <tr><td><strong>Cognitive Neuroscience</strong></td><td>Gazzaniga, Damasio, Tulving, Goldman-Rakic</td><td>Mind grounded in brain; imaging, lesions, plasticity</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Constructivism proponents (Group 7):</strong></p>
+      <ul>
+        <li><strong>Piaget</strong> — cognitive constructivism; individual stages; assimilation &amp; accommodation</li>
+        <li><strong>Vygotsky</strong> — social constructivism; ZPD; MKO; culture &amp; language</li>
+        <li><strong>Bruner</strong> — discovery learning; scaffolding; enactive → iconic → symbolic modes</li>
+        <li><strong>John Dewey</strong> — learning through experience · <strong>von Glasersfeld</strong> — radical constructivism</li>
+      </ul>
+      <div class="hl">psycho.pdf: cognitive perspective focuses on how we <em>know</em>; modern view often constructivist — Piaget &amp; Vygotsky.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🎯 One-line school cheat sheet (exam gold)</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>School</th><th>Ask…</th><th>Key name(s)</th></tr></thead>
+        <tbody>
+          <tr><td>Structuralism</td><td>What is mind made of?</td><td>Wundt</td></tr>
+          <tr><td>Functionalism</td><td>What does mind do / adapt?</td><td>James, Dewey</td></tr>
+          <tr><td>Gestalt</td><td>How do we see wholes?</td><td>Wertheimer, Köhler, Koffka</td></tr>
+          <tr><td>Behaviourism</td><td>What can we observe/measure?</td><td>Watson, Pavlov, Skinner</td></tr>
+          <tr><td>Psychoanalysis</td><td>What is unconscious doing?</td><td>Freud</td></tr>
+          <tr><td>Humanistic</td><td>How do people grow freely?</td><td>Rogers, Maslow</td></tr>
+          <tr><td>Cognitive</td><td>How do we process info?</td><td>Miller, Neisser, Atkinson–Shiffrin</td></tr>
+          <tr><td>Constructivism</td><td>How is knowledge built?</td><td>Piaget, Vygotsky, Bruner</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- DEVELOPMENT NOTES -->
+  <div class="tab-pane" id="tabNotes">
+    <div class="hl-danger"><strong>From YOUR slides (Werekoh MED PSY SLIDES):</strong> Human development domains, nature/nurture, Freud deep-dive (5 stages), plus short takes on Erikson, Piaget, Kohlberg, Vygotsky.</div>
+
+    <div class="note-card">
+      <h3>📌 What is Human Development?</h3>
+      <p>Physical, cognitive, and psychosocial development across the <strong>lifespan</strong>.</p>
+      <ul>
+        <li><strong>Physical:</strong> body, brain, senses, motor skills, health</li>
+        <li><strong>Cognitive:</strong> learning, attention, memory, language, thinking, creativity</li>
+        <li><strong>Psychosocial:</strong> emotions, personality, social relationships</li>
+      </ul>
+      <div class="hl"><strong>Nature vs Nurture:</strong> NOT either/or. Genes influence how we interact with the environment; experiences influence which traits are expressed. <em>Heredity</em> = traits via genes/chromosomes. <em>Environment</em> = all external conditions (physical, biological, social, cultural).</div>
+    </div>
+
+    <div class="note-card">
+      <h3>📌 Theorist → One Word (cheat code)</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Theorist</th><th>Theory</th><th>Key word</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Freud</strong></td><td>Psychosexual</td><td>Body zones · 5 stages · fixation</td></tr>
+          <tr><td><strong>Erikson</strong></td><td>Psychosocial</td><td>8 stages · whole LIFESPAN · crises</td></tr>
+          <tr><td><strong>Piaget</strong></td><td>Cognitive</td><td>How children THINK · 4 stages</td></tr>
+          <tr><td><strong>Kohlberg</strong></td><td>Moral</td><td>Right vs wrong reasoning</td></tr>
+          <tr><td><strong>Vygotsky</strong></td><td>Sociocultural</td><td>ZPD · social interaction</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>📌 Freud’s 5 Psychosexual Stages (DEEP — exam gold)</h3>
+      <p>Adult personality problems = unresolved early experiences. Each stage has an <strong>erogenous zone</strong>. <strong>Fixation</strong> from overindulgence OR frustration.</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Stage</th><th>Age</th><th>Zone</th><th>If fixated / key idea</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Oral</strong></td><td>0–1.5 yr</td><td>Mouth</td><td>Trust via feeding. Fixation → dependency/aggression; smoking, eating, nail-biting</td></tr>
+          <tr><td><strong>Anal</strong></td><td>1.5–3 yr</td><td>Bowel/bladder</td><td>Toilet training. Praise → competent/creative. Harsh → control issues (retentive/expulsive)</td></tr>
+          <tr><td><strong>Phallic</strong></td><td>3–6 yr</td><td>Genitals</td><td><strong>Oedipus</strong> (boys) / <strong>Electra</strong> (girls). Resolve by identifying with same-sex parent (~5–6)</td></tr>
+          <tr><td><strong>Latency</strong></td><td>6–puberty</td><td>Suppressed</td><td>Libido redirected to school, peers, hobbies. Ego &amp; superego grow. “Calm” period</td></tr>
+          <tr><td><strong>Genital</strong></td><td>Puberty+</td><td>Mature genitals</td><td>Sexual reawakening; pleasure source OUTSIDE family; goal = life balance</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hl-warn">Unresolved Oedipus/Electra → fixation at phallic stage. Freud claimed girls’ penis envy never fully resolves.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>📌 The other four (short slide paragraphs — know 1 fact each)</h3>
+      <ul>
+        <li><strong>Erikson:</strong> expanded Freud to lifespan; 8 psychosocial stages, each a conflict</li>
+        <li><strong>Piaget:</strong> sensorimotor → preoperational → concrete operational → formal operational</li>
+        <li><strong>Kohlberg:</strong> stages/levels of moral reasoning</li>
+        <li><strong>Vygotsky:</strong> culture + social interaction; learning in the <strong>Zone of Proximal Development (ZPD)</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MEMORY -->
+  <div class="tab-pane" id="tabMemory">
+    <div class="hl-danger"><strong>From Dr D.J. Dei memory slides</strong> — often understudied. Definitions + distinctions = free marks.</div>
+
+    <div class="note-card">
+      <h3>🧩 Definition</h3>
+      <p><strong>Memory</strong> = ability of the mind to store past learning and use it later. Woodworth &amp; Marquis (1948): remembering what was previously learned.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🧩 Types of Memory</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Type</th><th>Duration</th><th>Key fact</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sensory / Immediate</strong></td><td>&lt; 1 second</td><td>Automatic; not under cognitive control. Phone number while dialling</td></tr>
+          <tr><td><strong>Short-term (STM)</strong></td><td>~20–30 sec</td><td>Boost with <strong>chunking</strong></td></tr>
+          <tr><td><strong>Long-term (LTM)</strong></td><td>Unlimited / lifespan</td><td>Codes by meaning &amp; pattern</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Sensory subtypes:</strong></p>
+      <ul>
+        <li><strong>Iconic</strong> = visual (eyes)</li>
+        <li><strong>Echoic</strong> = auditory (ears) — slides sometimes typo “Econic”</li>
+        <li><strong>Haptic</strong> = touch</li>
+      </ul>
+      <p><strong>LTM categories:</strong></p>
+      <ul>
+        <li><strong>Declarative / Explicit</strong> = facts (what you ate; class material)</li>
+        <li><strong>Procedural / Implicit</strong> = skills (riding a bike, reading)</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🧩 Nature of Memory (3)</h3>
+      <ul>
+        <li><strong>Input</strong> — retention of memory traces of original experience</li>
+        <li><strong>Storage</strong> — temporary or permanent</li>
+        <li><strong>Output</strong> — revival / bringing back stored traces</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🧩 Process of Memory (4 steps)</h3>
+      <ol>
+        <li><strong>Encoding / Registration</strong> — sensory info → coded form (engrams)</li>
+        <li><strong>Storage / Retention</strong> — holding the encoded message</li>
+        <li><strong>Retrieval / Recall</strong> — reproducing when needed</li>
+        <li><strong>Recognition</strong> — confirming recalled experience matches original</li>
+      </ol>
+      <div class="hl-warn"><strong>Exam trap:</strong> Recall = YOU produce the answer. Recognition = you accept/reject what’s shown (like MCQ). This quiz is mostly recognition; the written exam may mix both.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🧩 Factors Influencing Memory</h3>
+      <p><strong>Intrinsic (inside you):</strong> age (span ↑ 16–26 yrs), will to learn, interest/attention, intelligence, rest/sleep, medical conditions (HTN, hypothyroidism, brain tumours, Alzheimer’s, ADHD), emotions (anxiety, fear, stress).</p>
+      <p><strong>Extrinsic (outside):</strong> meaningfulness, amount of material, time to vocalize, distraction, effective teaching, liking for teachers, challenges from significant person, monotony, parental attitudes, facilities.</p>
+    </div>
+  </div>
+
+  <!-- INTELLIGENCE — HUMAN INTELLIGENCE.pptx -->
+  <div class="tab-pane" id="tabIntel">
+    <div class="hl-danger"><strong>From YOUR Human Intelligence slides</strong> — definitions + Sternberg + Gardner’s 8 intelligences.</div>
+
+    <div class="note-card">
+      <h3>🧠 Definitions of Intelligence</h3>
+      <ul>
+        <li><strong>Webster (1973):</strong> ability to learn/understand or deal with new situations</li>
+        <li><strong>Wechsler (1958):</strong> global capacity to think rationally, act purposefully, deal effectively with environment</li>
+        <li><strong>Hebb:</strong> Intelligence A = innate potential; Intelligence B = developed ability to perceive, learn, solve, adapt</li>
+        <li><strong>Piaget:</strong> active process — progressive adaptation via assimilation &amp; accommodation</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🧠 Sternberg — Triarchic / Successful Intelligence (1985/1998)</h3>
+      <p>Successful intelligence = mental abilities to achieve goals in socio-cultural context through adaptation, selection, and shaping of environments.</p>
+      <p><strong>Three components (distinct but related):</strong></p>
+      <ol>
+        <li><strong>Analytical</strong> thinking</li>
+        <li><strong>Creative</strong> thinking</li>
+        <li><strong>Practical</strong> thinking</li>
+      </ol>
+      <p>Also discussed with successful intelligence: practical, moral, social, emotional intelligence.</p>
+      <ul>
+        <li><strong>Practical:</strong> respond well in situations; achieve goals; awareness of world</li>
+        <li><strong>Moral:</strong> decide right vs wrong; benefit self AND others (Coles, Hass)</li>
+        <li><strong>Social:</strong> understand others’ motives; work cooperatively</li>
+        <li><strong>Emotional (Mayer &amp; Salovey / Goleman):</strong> monitor own &amp; others’ emotions; use them to guide thinking/action; workplace asset</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🧠 Gardner — Multiple Intelligences (1985) — know all 8</h3>
+      <p>At least <strong>eight</strong> distinct intelligences; everyone has all, strengths vary. Intelligence = solve problems / create products valued in culture(s). Not fixed — can be developed.</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Intelligence</th><th>Core ability</th><th>Example careers</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Visual-Spatial</strong></td><td>Perceive spatial world; mental maps</td><td>Architects, artists, scouts</td></tr>
+          <tr><td><strong>Bodily-Kinesthetic</strong></td><td>Use body to solve/express</td><td>Athletes, dancers, actors</td></tr>
+          <tr><td><strong>Musical-Rhythmic</strong></td><td>Think in music; patterns</td><td>Performers, singers</td></tr>
+          <tr><td><strong>Linguistic</strong></td><td>Use language effectively</td><td>Writers, lawyers, journalists</td></tr>
+          <tr><td><strong>Logical-Mathematical</strong></td><td>Numbers, logic, reasoning</td><td>Mathematicians, scientists, programmers</td></tr>
+          <tr><td><strong>Intrapersonal</strong></td><td>Know self: strengths/limits</td><td>Self-discipline, authenticity</td></tr>
+          <tr><td><strong>Interpersonal</strong></td><td>Work with others; empathy</td><td>Teamwork, counselling</td></tr>
+          <tr><td><strong>Naturalistic</strong></td><td>Discriminate living things; nature sensitivity</td><td>Botanists, farmers, ecologists</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hl">Exam use: match intelligence ↔ example person. Teachers should use activities that hit multiple intelligences — not teach every subject eight ways.</div>
+    </div>
+  </div>
+
+  <!-- SOCIOLOGY -->
+  <div class="tab-pane" id="tabSoc">
+    <div class="hl-danger"><strong>From KSP 107 Medical Sociology slides (Dr Lydia Derby)</strong> — names + years = marks.</div>
+
+    <div class="note-card">
+      <h3>🏥 What is Medical Sociology?</h3>
+      <p>Methodical study of how people deal with health, illness, disease, and medical care. Social factors affecting health. McIntire (1991): (1) doctors as a social class, (2) laws governing medical community ↔ society.</p>
+      <div class="hl">WHO-style health: complete physical, mental &amp; social well-being — not merely absence of disease.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🏥 Disease vs Illness vs Sickness</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Term</th><th>Focus</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Disease</strong></td><td>Objective / biomedical pathology</td><td>Diabetes, malaria</td></tr>
+          <tr><td><strong>Illness</strong></td><td>Subjective experience of symptoms</td><td>Feeling weak, anxious</td></tr>
+          <tr><td><strong>Sickness</strong></td><td>Social role society recognizes</td><td>Exempted from work</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>🏥 George Engel (1977) — Biopsychosocial Model</h3>
+      <p>Integrates <strong>biological + psychological + social</strong>. Behaviours/emotions affect physical state. Value patients’ subjective experiences. Patients shouldn’t be passive. Melchert (2007): dimensions “inextricably intertwined.”</p>
+      <p><strong>Biomedical model critique (Guttmacher 1979):</strong> only pathogens/cellular abnormalities; rejects psych/emotional role. Mind-body dualism. Patient = passive; doctor superior. Great for acute “quick fix,” weak for chronic/psychosomatic.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🏥 Talcott Parsons (1951) — Sick Role (Functionalism)</h3>
+      <p>Good health &amp; medical care essential for society. Ill health = dysfunctional (roles not performed).</p>
+      <ul>
+        <li><strong>RIGHT 1:</strong> exempt from normal duties</li>
+        <li><strong>RIGHT 2:</strong> not held responsible for being ill</li>
+        <li><strong>DUTY 1:</strong> must want to get better</li>
+        <li><strong>DUTY 2:</strong> must seek competent help &amp; cooperate</li>
+      </ul>
+      <p>Physician-patient relationship is hierarchical.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🏥 Foster &amp; Anderson (1978) — 3 Disease Causation Theories</h3>
+      <ul>
+        <li><strong>Personalistic</strong> — witches, sorcerers, spirits, ancestors (targeted agent)</li>
+        <li><strong>Naturalistic</strong> — germs, imbalance, impersonal systemic causes</li>
+        <li><strong>Emotionalistic</strong> — intense emotion (fright, grief, shock)</li>
+      </ul>
+      <div class="hl-warn">In Ghana, personalistic + emotionalistic often most applicable; naturalistic still matters. Appiah-Kubi (1979): witchcraft &amp; infertility.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🏥 Twumasi (1975) — 3 Disease Management Systems</h3>
+      <ol>
+        <li><strong>Traditional</strong> — holistic (social + psychological + physical); herbs, roots, ritual, sacrifice (Opoku 1978)</li>
+        <li><strong>Orthodox / Western / Scientific</strong></li>
+        <li><strong>Chinese</strong> — acupuncture</li>
+      </ol>
+    </div>
+
+    <div class="note-card">
+      <h3>🏥 Social Constructionism</h3>
+      <ul>
+        <li><strong>Foucault</strong> — medical gaze; medicine as social control; normal vs pathological</li>
+        <li><strong>Peter Conrad</strong> — medicalization of deviance (ADHD, alcoholism, etc.)</li>
+        <li><strong>Irving Zola</strong> — medicine expands power by defining social problems as medical</li>
+      </ul>
+      <p><strong>Conflict theory:</strong> inequality → unequal health &amp; care. <strong>Symbolic interactionism:</strong> health/illness as meanings from interaction.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🏥 Religion &amp; Health (Mueller et al.)</h3>
+      <p>Religion affects health via <strong>psychosocial, behavioral, physiological</strong> mechanisms. Take spiritual history at new patient eval / admission — not every visit. Don’t prescribe religion to nonreligious patients.</p>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-pane" id="tabFlash">
+    <div class="fc-wrapper">
+      <div class="fc-counter" id="fcCounter">Card 1</div>
+      <div class="fc-scene" id="fcScene" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">❓ Tap to flip</div>
+            <div class="fc-q" id="fcQ">…</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">✅ Answer</div>
+            <div class="fc-a" id="fcA">…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <button class="btn btn-primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-pane" id="tabQuiz">
+    <div id="modeBanner">Pick a mode above, or hit Practice below</div>
+    <div id="gameHUD"></div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta" id="qMeta">Ready when you are</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill" style="width:0%"></div></div>
+      <div id="qCard"></div>
+      <div class="result-box" id="qResult">
+        <div class="result-score" id="resScore"></div>
+        <div class="result-msg" id="resMsg"></div>
+        <button class="btn btn-primary" onclick="startMode('practice', QUIZ, {subjectId:'med_psychology'})">🔄 Play again</button>
+        <button class="btn" style="margin-left:0.5rem" onclick="startMode('boss', QUIZ, {subjectId:'med_psychology'})">👹 Boss rematch</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Built from your new group school slides · psycho.pdf · memory slides · MED PSY · Intelligence · KSP 107 · <a href="index.html">← Lobby</a></footer>
+<script src="js/engine.js"></script>
+<script>
+const FC = [
+  {q:"Who proposed the Biopsychosocial Model & in what year?",a:"George Engel, 1977"},
+  {q:"Freud’s 5 stages in order?",a:"Oral → Anal → Phallic → Latency → Genital"},
+  {q:"Who proposed the Sick Role (1951)?",a:"Talcott Parsons (functionalism)"},
+  {q:"Foster & Anderson’s 3 disease causation theories?",a:"Personalistic, Naturalistic, Emotionalistic"},
+  {q:"Twumasi’s 3 disease management systems?",a:"Traditional, Orthodox/Western, Chinese"},
+  {q:"Iconic vs Echoic vs Haptic memory?",a:"Iconic=sight, Echoic=sound, Haptic=touch"},
+  {q:"STM duration? How to increase capacity?",a:"~20–30 seconds; chunking"},
+  {q:"Declarative vs Procedural LTM?",a:"Declarative=facts (explicit); Procedural=skills (implicit)"},
+  {q:"Recall vs Recognition?",a:"Recall produces info; Recognition accepts/rejects shown info"},
+  {q:"What is fixation (Freud)?",a:"Getting stuck at a stage from overindulgence or frustration"},
+  {q:"Oedipus complex — which stage & ages?",a:"Phallic stage, ages 3–6"},
+  {q:"Vygotsky’s key idea?",a:"ZPD — tasks doable with guidance from a more knowledgeable other"},
+  {q:"Piaget’s 4 stages?",a:"Sensorimotor, Preoperational, Concrete Operational, Formal Operational"},
+  {q:"Peter Conrad is known for?",a:"Medicalization (deviance → medical problems)"},
+  {q:"Foucault’s medical gaze?",a:"Objectifying the body as disease site; social control"},
+  {q:"McIntire (1991) medical sociology facets?",a:"Doctors as social class + rules of medical community–society interaction"},
+  {q:"Disease vs Illness vs Sickness?",a:"Disease=pathology; Illness=subjective experience; Sickness=social role"},
+  {q:"4 components of Parsons’ Sick Role?",a:"2 rights (exempt duties; not blamed) + 2 duties (want recovery; seek help)"},
+  {q:"Appiah-Kubi (1979) linked witchcraft to?",a:"Infertility / misfortune (personalistic)"},
+  {q:"Mueller: religion affects health via which 3 mechanisms?",a:"Psychosocial, behavioral, physiological"},
+  {q:"3 fundamental characteristics of memory?",a:"Input, Storage, Output"},
+  {q:"4 process steps of memory?",a:"Encoding, Storage, Retrieval/Recall, Recognition"},
+  {q:"Who said humans are inherently biopsychosocial organisms?",a:"Melchert (2007)"},
+  {q:"Guttmacher (1979) critique of biomedical model?",a:"Rejects psychological & emotional variables in illness"},
+  {q:"Erikson vs Freud lifespan?",a:"Erikson = whole lifespan (8 stages); Freud focused early life more"},
+  {q:"Latency stage key feature?",a:"Sexual interest suppressed; social & academic skills develop"},
+  {q:"Genital stage goal?",a:"Balance across life areas; mature relationships outside family"},
+  {q:"Sensory memory duration?",a:"Less than one second"},
+  {q:"Memory span increases between which ages?",a:"16–26 years"},
+  {q:"Opoku (1978) on traditional healing?",a:"Herbs, roots, ritual cleansing, sacrifices; knowledge from nature observation"},
+  {q:"Irving Zola’s idea?",a:"Medicine as institution of social control"},
+  {q:"WHO definition of health?",a:"Complete physical, mental & social well-being — not merely absence of disease"},
+  {q:"Functionalism view of illness?",a:"Disrupts society; healthcare restores equilibrium"},
+  {q:"Conflict theory on health?",a:"Inequality → unequal illness risk & care quality"},
+  {q:"Encoding creates what coded form?",a:"Engrams / codes for storage"},
+  // NEW — schools / psycho.pdf / group slides
+  {q:"Who founded the first psychology lab (1879, Leipzig)?",a:"Wilhelm Wundt — start of modern experimental psychology (structuralism/introspection)."},
+  {q:"Structuralism’s method was…?",a:"Introspection — subjects describe their own mental processes (hard to verify)."},
+  {q:"Functionalism’s core question?",a:"What does the mind DO? How does behaviour help adapt to the environment? (William James)"},
+  {q:"Who coined ‘stream of consciousness’?",a:"William James"},
+  {q:"Gestalt slogan?",a:"The whole is greater than the sum of its parts."},
+  {q:"Gestalt three founders?",a:"Max Wertheimer (phi phenomenon), Wolfgang Köhler (insight), Kurt Koffka (perception/development)"},
+  {q:"Name 5 Gestalt laws of organization.",a:"Proximity, Similarity, Closure, Continuity, Figure–Ground"},
+  {q:"Who is founder of behaviourism?",a:"John B. Watson — observable measurable behaviour only"},
+  {q:"Classical vs Operant conditioning?",a:"Classical = learning by association (Pavlov). Operant = learning by consequences (Skinner)."},
+  {q:"Law of Effect — who?",a:"Edward Thorndike — satisfying outcomes → behaviour repeated"},
+  {q:"Positive vs negative reinforcement?",a:"Both INCREASE behaviour. + adds pleasant; − removes unpleasant."},
+  {q:"Humanistic key figures?",a:"Carl Rogers (client-centred) and Abraham Maslow (growth/potential)"},
+  {q:"Cognitive psychology studies?",a:"Mental processes: perception, memory, attention, language, problem-solving, reasoning"},
+  {q:"Atkinson & Shiffrin multi-store model?",a:"Sensory → Short-term → Long-term memory stores (1968)"},
+  {q:"Miller’s magical number?",a:"7 ± 2 — limited working memory capacity (1956)"},
+  {q:"Schema theory — memory is…?",a:"Reconstructive (Bartlett), shaped by prior knowledge frameworks"},
+  {q:"Constructivism in one line?",a:"Learners actively construct knowledge; not empty containers (Piaget, Vygotsky, Bruner)"},
+  {q:"Bruner’s 3 modes of representation?",a:"Enactive (action) → Iconic (images) → Symbolic (language/symbols)"},
+  {q:"Sternberg’s 3 components of successful intelligence?",a:"Analytical, Creative, Practical"},
+  {q:"Gardner’s 8 intelligences?",a:"Visual-spatial, Bodily-kinesthetic, Musical, Linguistic, Logical-mathematical, Intrapersonal, Interpersonal, Naturalistic"},
+  {q:"Emotional intelligence (Mayer & Salovey)?",a:"Monitor own & others’ emotions, discriminate them, use to guide thinking/action"},
+  {q:"Wechsler’s definition of intelligence?",a:"Global capacity to think rationally, act purposefully, deal effectively with environment"},
+  {q:"Little Albert experiment showed?",a:"Watson — classical conditioning of fear in humans (rat + loud noise)"},
+  {q:"Phi phenomenon?",a:"Wertheimer — illusion of movement from successive flashing lights (Gestalt)"},
+];
+
+const QUIZ = [
+  // ── Development / Freud ──
+  {type:"obj",q:"Human development’s THREE domains are:",opts:["Biological, chemical, social","Physical, cognitive, psychosocial","Genetic, hormonal, cultural","Oral, anal, phallic"],ans:1},
+  {type:"obj",q:"Heredity (nature) is best defined as:",opts:["All external conditions affecting a person","Transmission of traits from parents via genes","Peer influence only","Culture alone"],ans:1},
+  {type:"obj",q:"Freud believed adult personality problems mainly result from:",opts:["Genetics only","Early life experiences & unresolved stages","School failure","Diet"],ans:1},
+  {type:"obj",q:"Oral stage lasts approximately:",opts:["0–1.5 years","1.5–3 years","3–6 years","6–puberty"],ans:0},
+  {type:"obj",q:"Anal stage primary focus is:",opts:["Mouth & feeding","Bladder & bowel control / toilet training","Peer friendships","Abstract logic"],ans:1},
+  {type:"obj",q:"Phallic stage ages:",opts:["0–1.5","1.5–3","3–6","Puberty onward"],ans:2},
+  {type:"obj",q:"The Oedipus complex is characteristic of which stage?",opts:["Oral","Anal","Phallic","Latency"],ans:2},
+  {type:"obj",q:"Resolving Oedipus complex (~5–6 yrs) involves the child:",opts:["Rejecting both parents","Identifying with the same-sex parent","Leaving home","Entering formal operations"],ans:1},
+  {type:"obj",q:"During Latency, libido is mostly:",opts:["Focused on feeding","Focused on toilet training","Suppressed / redirected to social & academic skills","Fully mature genital"],ans:2},
+  {type:"obj",q:"Genital stage begins:",opts:["At birth","At age 3","At puberty","Only after marriage"],ans:2},
+  {type:"obj",q:"Oral fixation may show as:",opts:["Perfect organization only","Smoking, nail-biting, overeating issues","Inability to walk","Colour blindness"],ans:1},
+  {type:"obj",q:"Erikson’s theory is best summarized as:",opts:["5 body-zone stages only","8 psychosocial stages across the lifespan","4 cognitive stages only","Moral dilemmas only"],ans:1},
+  {type:"obj",q:"Piaget’s stage with abstract & hypothetical thinking (12+) is:",opts:["Sensorimotor","Preoperational","Concrete operational","Formal operational"],ans:3},
+  {type:"obj",q:"Vygotsky emphasized cognitive growth through:",opts:["Genetics alone","Libido fixation","Social interaction and culture (ZPD)","Toilet training"],ans:2},
+  {type:"obj",q:"Kohlberg’s theory mainly addresses:",opts:["Motor skills","Moral reasoning levels","Sensory memory","Prescription writing"],ans:1},
+  {type:"obj",q:"“Erogenous zone” means:",opts:["A legal district","Body area that is the stage’s pleasure focus","A type of neuron","A disease theory"],ans:1},
+  {type:"obj",q:"Fixation means:",opts:["Perfect stage completion","Getting stuck at a stage due to overindulgence or frustration","Forgetting everything","Chunking data"],ans:1},
+  {type:"obj",q:"Electra complex refers to:",opts:["Boys’ rivalry with father","Girls’ parallel dynamic to Oedipus","Adult career choice","Iconic memory"],ans:1},
+
+  // ── Memory ──
+  {type:"obj",q:"Memory, per Woodworth & Marquis (1948), consists in:",opts:["Only dreaming","Remembering what was previously learned","Only genetic recall","Ignoring past experience"],ans:1},
+  {type:"obj",q:"Sensory (immediate) memory typically lasts:",opts:["Less than 1 second","20–30 minutes","Years","Lifelong only"],ans:0},
+  {type:"obj",q:"Iconic memory stores:",opts:["Sounds","Touch","Visual information","Facts only"],ans:2},
+  {type:"obj",q:"Echoic memory stores:",opts:["Visual images","Auditory information","Touch only","Motor skills"],ans:1},
+  {type:"obj",q:"Haptic memory is for:",opts:["Smell","Taste","Touch stimuli","Vision"],ans:2},
+  {type:"obj",q:"Short-term memory lasts about:",opts:["1 ms","20–30 seconds","2 hours","Forever"],ans:1},
+  {type:"obj",q:"Chunking primarily improves:",opts:["Eye colour","Short-term memory capacity/duration","Bone density","Blood type"],ans:1},
+  {type:"obj",q:"Declarative (explicit) memory is memory for:",opts:["How to ride a bike","Specific facts/information","Muscle stretch only","Heart rate"],ans:1},
+  {type:"obj",q:"Procedural (implicit) memory examples include:",opts:["What you ate for breakfast","Class lecture facts only","Riding a bicycle / reading skill","Listing capitals only"],ans:2},
+  {type:"obj",q:"Encoding/Registration means:",opts:["Deleting memories","Translating sensory info into a coded form (engrams)","Only recognition","Only sleep"],ans:1},
+  {type:"obj",q:"RECALL vs RECOGNITION — which is true?",opts:["They are identical","Recall produces material; recognition accepts/rejects it","Recognition always fails","Recall only works for smells"],ans:1},
+  {type:"obj",q:"Memory span increases between ages:",opts:["1–5","16–26","40–50","70–80"],ans:1},
+  {type:"obj",q:"Which is an INTRINSIC factor influencing memory?",opts:["Distraction in the hall","Amount of material printed","Rest and sleep","Monotonous textbook layout"],ans:2},
+  {type:"obj",q:"Which is an EXTRINSIC factor?",opts:["Intelligence","Will to learn","Distraction","Age"],ans:2},
+  {type:"obj",q:"Three fundamental characteristics of memory are:",opts:["Oral, anal, phallic","Input, storage, output","CNS, PNS, ANS","Trust, hope, will"],ans:1},
+
+  // ── Medical Sociology ──
+  {type:"obj",q:"Talcott Parsons proposed the Sick Role in:",opts:["1948","1951","1975","1977"],ans:1},
+  {type:"obj",q:"Which is a DUTY in Parsons’ Sick Role?",opts:["Be exempt from work","Not be blamed for illness","Must want to recover & seek medical help","Ignore the doctor"],ans:2},
+  {type:"obj",q:"George Engel’s Biopsychosocial Model year:",opts:["1951","1965","1977","1991"],ans:2},
+  {type:"obj",q:"Biopsychosocial model integrates:",opts:["Only cells","Biological, psychological, and social dimensions","Only economics","Only genetics"],ans:1},
+  {type:"obj",q:"Guttmacher (1979) said the biomedical model rejects:",opts:["Surgery","Psychological and emotional variables in illness","Germs","X-rays"],ans:1},
+  {type:"obj",q:"Foster & Anderson (1978) — illness blamed on a witch is:",opts:["Naturalistic","Emotionalistic","Personalistic","Techno-oriented"],ans:2},
+  {type:"obj",q:"Naturalistic disease theory emphasizes:",opts:["Ancestral curses only","Impersonal/systemic causes e.g. germs","Only envy","Only grief"],ans:1},
+  {type:"obj",q:"Emotionalistic theories claim disease can come from:",opts:["Only bacteria","Intense emotional experiences","Vitamin C alone","Gravity"],ans:1},
+  {type:"obj",q:"Twumasi (1975) disease management systems include all EXCEPT:",opts:["Traditional","Orthodox/scientific","Chinese method","Martian crystal healing"],ans:3},
+  {type:"obj",q:"Traditional African healing is described as holistic because it considers:",opts:["Only the organ","Social, psychological AND physical aspects","Only lab values","Only insurance"],ans:1},
+  {type:"obj",q:"Peter Conrad is associated with:",opts:["Sick role","Medicalization","ZPD","TCA cycle"],ans:1},
+  {type:"obj",q:"Foucault’s “medical gaze” refers to:",opts:["Compassionate listening only","Objectifying the body as a site of disease","Pharmacy inventory","Internet browsing"],ans:1},
+  {type:"obj",q:"Disease vs Illness — Disease is:",opts:["Only feelings","Objective pathological condition","Social role only","Always fake"],ans:1},
+  {type:"obj",q:"Sickness in sociology mainly means:",opts:["Lab diagnosis alone","The social role society recognizes when someone is ill","Only pain score","Only fever"],ans:1},
+  {type:"obj",q:"Functionalism views good health as:",opts:["Irrelevant to society","Essential for society’s smooth functioning","Only a private luxury","A fashion trend"],ans:1},
+  {type:"obj",q:"Conflict theory on health emphasizes:",opts:["Everyone has equal care","Inequality shapes health and healthcare quality","Only genes matter","Only weather"],ans:1},
+  {type:"obj",q:"Appiah-Kubi (1979) discussed witchcraft in relation to:",opts:["Malaria vaccines","Infertility / misfortune (personalistic)","CPU design","IUPAC naming"],ans:1},
+  {type:"obj",q:"Mueller et al.: religion may affect health through:",opts:["Only superstition","Psychosocial, behavioral, and physiological mechanisms","Only surgery","Only placebo sugar"],ans:1},
+  {type:"obj",q:"Spiritual history is best taken:",opts:["Every 5 minutes","At new patient evaluation or hospital admission","Never","Only on birthdays"],ans:1},
+  {type:"obj",q:"McIntire (1991) said medical sociology studies doctors as:",opts:["Only technicians","A social class + medical community–society interactions","Only surgeons","Only nurses"],ans:1},
+  {type:"obj",q:"Melchert (2007) argued biopsychosocial dimensions are:",opts:["Fully separate","Inextricably intertwined","Irrelevant","Alphabetical"],ans:1},
+  {type:"obj",q:"Opoku (1978): traditional prevention/cure includes:",opts:["Only MRI","Herbs, roots, ritual cleansing, sacrifices","Only antibiotics","Only chemotherapy"],ans:1},
+  {type:"obj",q:"In functionalism, poor medical care is “dysfunctional” because:",opts:["It looks bad on TV","Ill people struggle to return to roles; healthy may become ill","Doctors dislike holidays","Hospitals are too quiet"],ans:1},
+  {type:"obj",q:"Social constructionism argues illness is:",opts:["Only bacteria","Also defined by society/culture, not purely biology","Never real","Only genetic"],ans:1},
+  {type:"obj",q:"Irving Zola is a proponent of ideas about:",opts:["Alkene stability","Medicine as social control / expanding medical definitions","Nephron filtration only","Echoic memory only"],ans:1},
+
+  // ── Schools of thought (NEW group slides + psycho.pdf) ──
+  {type:"obj",q:"Modern psychology’s formal start is usually dated to 1879 when:",opts:["Freud published Interpretation of Dreams","Wundt opened the first psychology lab in Leipzig","Watson published Behaviourism","Rogers invented client-centred therapy"],ans:1},
+  {type:"obj",q:"Structuralists studied the mind mainly using:",opts:["fMRI","Introspection","Skinner boxes only","Gene sequencing"],ans:1},
+  {type:"obj",q:"William James is most associated with which school?",opts:["Structuralism","Functionalism","Behaviourism","Gestalt"],ans:1},
+  {type:"obj",q:"Functionalists mainly ask:",opts:["What chemicals make dreams?","What does the mind DO / how does behaviour help adaptation?","How many neurons exist?","What is the atomic number of carbon?"],ans:1},
+  {type:"obj",q:"‘Stream of consciousness’ is linked to:",opts:["B.F. Skinner","William James","Ivan Pavlov","Max Wertheimer"],ans:1},
+  {type:"obj",q:"John Dewey is a major proponent of:",opts:["Radical behaviourism only","Functionalism (learning through experience)","Only psychoanalysis","Only neuroscience"],ans:1},
+  {type:"obj",q:"Gestalt psychology’s key claim is:",opts:["Only reinforcement matters","The whole is greater than the sum of its parts","Mind has only three boxes","There is no perception"],ans:1},
+  {type:"obj",q:"The phi phenomenon (apparent motion) is associated with:",opts:["Skinner","Max Wertheimer","Pavlov","Engel"],ans:1},
+  {type:"obj",q:"Wolfgang Köhler is known for studying:",opts:["Toilet training only","Insight learning in chimpanzees","NHIS policy","Urea cycle"],ans:1},
+  {type:"obj",q:"Which is a Gestalt law of perceptual organization?",opts:["Extinction","Closure","Id","Superscription"],ans:1},
+  {type:"obj",q:"Figure–ground organization means:",opts:["Only hearing music","Brain separates focal object (figure) from surrounding (ground)","Only punishment works","Genes ignore environment"],ans:1},
+  {type:"obj",q:"Founder of behaviourism is:",opts:["Freud","John B. Watson","Rogers","Wertheimer"],ans:1},
+  {type:"obj",q:"Pavlov is famous for:",opts:["Operant lever pressing","Classical conditioning (dogs / association)","Client-centred therapy","Multiple intelligences"],ans:1},
+  {type:"obj",q:"In classical conditioning, extinction means:",opts:["First learning stage","Conditioned response weakens over time","Adding punishment always","IQ test creation"],ans:1},
+  {type:"obj",q:"Thorndike’s Law of Effect states:",opts:["Only genetics matter","Behaviours followed by satisfying outcomes are likely repeated","Mind has no structure","Memory lasts 1 ms only"],ans:1},
+  {type:"obj",q:"Operant conditioning is most associated with:",opts:["Wundt","B.F. Skinner","Wertheimer","Maslow only"],ans:1},
+  {type:"obj",q:"Giving praise for good grades is an example of:",opts:["Positive punishment","Positive reinforcement","Negative punishment","Extinction only"],ans:1},
+  {type:"obj",q:"Taking away a phone to reduce bad behaviour is:",opts:["Positive reinforcement","Negative reinforcement","Negative punishment","Classical acquisition"],ans:2},
+  {type:"obj",q:"Little Albert experiment demonstrated:",opts:["Insight in chimps","Classical conditioning of fear in a child (Watson)","Urea toxicity","ZPD only"],ans:1},
+  {type:"obj",q:"A major WEAKNESS of behaviourism is that it:",opts:["Is never scientific","Ignores thoughts and emotions","Only studies dreams","Rejects all experiments"],ans:1},
+  {type:"obj",q:"Freud’s psychoanalysis emphasizes:",opts:["Only observable lever presses","Unconscious desires and conflicts","Only IQ scores","Only nutrition"],ans:1},
+  {type:"obj",q:"In Freud’s model, the Superego represents:",opts:["Immediate pleasure only","Morals and values","Only muscle memory","Only sensory icons"],ans:1},
+  {type:"obj",q:"Humanistic psychology is associated with:",opts:["Watson & Pavlov only","Carl Rogers and Abraham Maslow","Only Wundt","Only Twumasi"],ans:1},
+  {type:"obj",q:"Cognitive psychology is best defined as the study of:",opts:["Only bones","Mental processes (memory, attention, language, problem-solving…)","Only family income","Only bacteria"],ans:1},
+  {type:"obj",q:"George Miller (1956) is famous for:",opts:["Sick Role","Magical number 7±2 working memory limit","Ottawa Charter","HMG-CoA"],ans:1},
+  {type:"obj",q:"Atkinson & Shiffrin’s multi-store model includes:",opts:["Only dreams","Sensory, short-term, and long-term stores","Only id/ego/superego","Only 8 Gardner types"],ans:1},
+  {type:"obj",q:"Ulric Neisser is known for:",opts:["Coining/promoting cognitive psychology; perception as active construction","Urea cycle steps","Naming alkenes","Parsons’ sick role"],ans:1},
+  {type:"obj",q:"Bartlett’s schema idea says memory is:",opts:["A perfect tape recorder","Reconstructive and shaped by prior knowledge","Impossible","Only genetic"],ans:1},
+  {type:"obj",q:"Constructivism claims learners:",opts:["Are empty containers filled by lectures only","Actively construct knowledge from experience & interaction","Never use prior knowledge","Learn only by punishment"],ans:1},
+  {type:"obj",q:"Bruner’s three modes of representation in order are:",opts:["Symbolic → Iconic → Enactive","Enactive → Iconic → Symbolic","Only formal operational","Oral → Anal → Phallic"],ans:1},
+  {type:"obj",q:"Vygotsky’s constructivism is especially:",opts:["Only biological stages with zero social input","Social — culture, language, MKO, ZPD","Only radical solipsism with no teachers","Only operant boxes"],ans:1},
+  {type:"obj",q:"Sternberg’s successful intelligence has three components:",opts:["Oral, anal, phallic","Analytical, creative, practical","Id, ego, id again","LAN, WAN, MAN"],ans:1},
+  {type:"obj",q:"Gardner proposed approximately how many multiple intelligences?",opts:["2","4","At least 8","20 exactly always"],ans:2},
+  {type:"obj",q:"An architect strongest in mental maps likely shows high:",opts:["Musical intelligence only","Visual-spatial intelligence","Only naturalistic","Only punishment sensitivity"],ans:1},
+  {type:"obj",q:"Emotional intelligence (Mayer & Salovey) involves:",opts:["Only solving algebra","Monitoring own/others’ emotions and using them to guide thinking/action","Only muscle mass","Only blood type"],ans:1},
+  {type:"obj",q:"Wechsler defined intelligence as capacity to:",opts:["Only memorize lists","Think rationally, act purposefully, deal effectively with environment","Only dream","Only salivate to bells"],ans:1},
+  {type:"obj",q:"A weakness of functionalism noted in your Group 2 slides is:",opts:["It only uses fMRI","Teleological fallacy / may ignore structure of mind","It never discusses adaptation","It rejects all methods"],ans:1},
+  {type:"obj",q:"Gestalt therapy (Fritz Perls) emphasizes:",opts:["Only childhood toilet training","Here-and-now awareness and personal responsibility","Only classical extinction curves","Only NHIS forms"],ans:1},
+  {type:"obj",q:"According to psycho.pdf, psychology studies three linked ideas:",opts:["Only bones, blood, bile","Mental processes, experiences, and behaviour","Only income, tax, GDP","Only alkanes, alkenes, alkynes"],ans:1},
+  {type:"obj",q:"Cognitive neuroscience grounds cognition in:",opts:["Only folklore","Neural/brain mechanisms (imaging, lesions, plasticity)","Only astrology","Only reinforcement schedules"],ans:1},
+
+  // ── Sub-objective type answers ──
+  {type:"sub",q:"Type the theorist who proposed the Sick Role in 1951.",ans:"talcott parsons",alts:["parsons","t parsons"],hint:"Talcott Parsons"},
+  {type:"sub",q:"Type the year Engel proposed the Biopsychosocial Model.",ans:"1977",hint:"Nineteen seventy-seven"},
+  {type:"sub",q:"Type Freud’s third psychosexual stage (ages 3–6).",ans:"phallic",hint:"Phallic stage"},
+  {type:"sub",q:"Type the sensory memory for VISION.",ans:"iconic",alts:["iconic memory"],hint:"Iconic"},
+  {type:"sub",q:"Type the sensory memory for SOUND (correct spelling).",ans:"echoic",alts:["echoic memory","econic"],hint:"Echoic (slides may say Econic)"},
+  {type:"sub",q:"Type the process that boosts short-term memory capacity.",ans:"chunking",hint:"Chunking"},
+  {type:"sub",q:"Type Vygotsky’s famous learning zone acronym/name.",ans:"zone of proximal development",alts:["zpd","zone of proximal development (zpd)"],hint:"ZPD"},
+  {type:"sub",q:"Type Foster & Anderson theory: disease from witches/spirits.",ans:"personalistic",alts:["personalistic theory","personalistic disease theory"],hint:"Personalistic"},
+  {type:"sub",q:"Type the Ghanaian sociologist (1975) of 3 disease management systems.",ans:"twumasi",alts:["patrick twumasi"],hint:"Twumasi"},
+  {type:"sub",q:"Type the term for defining more human problems as medical.",ans:"medicalization",alts:["medicalisation"],hint:"Medicalization (Conrad)"},
+  {type:"sub",q:"Type: LTM for skills/how-to (bike riding).",ans:"procedural",alts:["procedural memory","implicit","implicit memory"],hint:"Procedural / implicit"},
+  {type:"sub",q:"Type the complex: boy wants mother, rivals father.",ans:"oedipus complex",alts:["oedipus"],hint:"Oedipus complex"},
+  {type:"sub",q:"Type the 4th memory process step (accept/reject recalled experience).",ans:"recognition",hint:"Recognition"},
+  {type:"sub",q:"Type Freud stage where sexuality is repressed for school/peers.",ans:"latency",alts:["latent","latency stage"],hint:"Latency"},
+  {type:"sub",q:"Type WHO’s 3 well-being parts of health.",ans:"physical mental social",alts:["physical, mental and social","physical mental and social"],hint:"Physical, mental and social"},
+,
+  {type:"sub",q:"Type the founder of the first psychology lab (1879).",ans:"wilhelm wundt",alts:["wundt"],hint:"Wilhelm Wundt"},
+  {type:"sub",q:"Type the year of Wundt Leipzig lab.",ans:"1879",hint:"1879"},
+  {type:"sub",q:"Type the American stream of consciousness functionalist.",ans:"william james",alts:["james"],hint:"William James"},
+  {type:"sub",q:"Type the founder of behaviourism.",ans:"john b. watson",alts:["john watson","watson","john b watson"],hint:"John B. Watson"},
+  {type:"sub",q:"Type the scientist of classical conditioning with dogs.",ans:"ivan pavlov",alts:["pavlov"],hint:"Ivan Pavlov"},
+  {type:"sub",q:"Type the psychologist of operant conditioning / Skinner box.",ans:"b.f. skinner",alts:["bf skinner","skinner","b f skinner"],hint:"B.F. Skinner"},
+  {type:"sub",q:"Type the Gestalt founder linked to the phi phenomenon.",ans:"max wertheimer",alts:["wertheimer"],hint:"Max Wertheimer"},
+  {type:"sub",q:"Type Freud pleasure-seeking structure of personality.",ans:"id",hint:"Id"},
+  {type:"sub",q:"Type Freud moral structure of personality.",ans:"superego",alts:["super-ego","super ego"],hint:"Superego"},
+  {type:"sub",q:"Type Gardner intelligence for empathy/teamwork with others.",ans:"interpersonal",alts:["interpersonal intelligence"],hint:"Interpersonal"},
+  {type:"sub",q:"Type Sternberg three successful-intelligence parts (space separated).",ans:"analytical creative practical",alts:["analytical, creative, practical","analytic creative practical"],hint:"Analytical creative practical"},
+  {type:"sub",q:"Type Bruner mode: knowledge stored as language/symbols.",ans:"symbolic",alts:["symbolic mode"],hint:"Symbolic"},
+  {type:"sub",q:"Type the Gestalt law: mind fills gaps to complete shapes.",ans:"closure",hint:"Closure"},
+  {type:"sub",q:"Type Thorndike famous law name.",ans:"law of effect",alts:["the law of effect"],hint:"Law of Effect"},
+  {type:"sub",q:"Type humanistic psychologist of client-centred therapy.",ans:"carl rogers",alts:["rogers"],hint:"Carl Rogers"},
+];
+
+initFlashcards(FC);
+// auto-start practice quietly so card isn't empty if they open quiz tab
+initQuiz(QUIZ, {mode:'practice', subjectId:'med_psychology', shuffle:true});
+</script>
+</body>
+</html>

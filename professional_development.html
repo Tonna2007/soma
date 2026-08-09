@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Development — KAAF Study Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-subject="professional_development">
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
+  <a class="nav-back visible" href="index.html">← Lobby</a>
+</nav>
+<div class="container">
+
+  <div class="subj-header">
+    <div class="subj-hdr-icon">💼</div>
+    <div>
+      <div class="subj-hdr-title" style="color:#ef4444">Professional Development Studies</div>
+      <div class="subj-hdr-sub">PDS PharmD · Exam: Wednesday 19 August 2026</div>
+      <span class="subj-hdr-badge" style="background:rgba(239,68,68,0.15);color:#f87171">🔥 LECTURER TIP: Every BOLD & HIGHLIGHTED concept below is a MUST-KNOW EXAM QUESTION!</span>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'professional_development'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill · infinite lives</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'professional_development'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs · combo farm</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'professional_development'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'professional_development'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank</span></button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tabNotes')">📖 High-Yield Bolded Notes</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabCounsel')">💬 Patient Counselling & Scripts</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabQuiz')">✏️ Practice Quiz</button>
+  </div>
+
+  <!-- NOTES WITH HIGHLIGHTS -->
+  <div class="tab-pane active" id="tabNotes">
+
+    <div class="note-card">
+      <h3>🔥 1. Diabetes Mellitus & Classification (MUST KNOW)</h3>
+      <p><strong>Diabetes Mellitus (DM)</strong> is a group of metabolic disorders characterized by <strong>chronic hyperglycemia</strong> resulting from defects in insulin secretion, insulin action, or both.</p>
+      <ul>
+        <li><span class="hl"><strong>Type 1 DM:</strong> Absolute insulin deficiency</span> due to autoimmune destruction of pancreatic beta cells (usually onset in children/young adults). Key risk: <strong>Diabetic Ketoacidosis (DKA)</strong>.</li>
+        <li><span class="hl"><strong>Type 2 DM:</strong> Progressive insulin secretory defect</span> on the background of insulin resistance. Associated with obesity and metabolic syndrome.</li>
+        <li><span class="hl"><strong>Gestational DM (GDM):</strong> Diabetes diagnosed in 2nd or 3rd trimester</span> of pregnancy that was not clearly overt diabetes prior to gestation.</li>
+      </ul>
+      <div class="hl-warn"><strong>Diagnostic Criteria (ADA Guidelines):</strong><br>
+      • Fasting Plasma Glucose (FPG) ≥ <strong>7.0 mmol/L (126 mg/dL)</strong><br>
+      • 2-hr PG during 75g OGTT ≥ <strong>11.1 mmol/L (200 mg/dL)</strong><br>
+      • HbA1c ≥ <strong>6.5% (48 mmol/mol)</strong><br>
+      • Random PG ≥ <strong>11.1 mmol/L (200 mg/dL)</strong> + classic symptoms (polyuria, polydipsia, unexplained weight loss).</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🔥 2. Antidiabetic Pharmacotherapy Summary</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Drug Class</th><th>Primary Examples</th><th>Mechanism of Action</th><th>Key High-Yield Clinical Notes</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Biguanides</strong></td>
+            <td><span class="hl">Metformin</span></td>
+            <td>Decreases hepatic gluconeogenesis; increases peripheral insulin sensitivity</td>
+            <td><span class="hl-warn"><strong>1st-line for T2DM</strong>. Does NOT cause hypoglycemia. Side effect: GI upset, B12 deficiency, lactic acidosis. Weight neutral/loss.</span></td>
+          </tr>
+          <tr>
+            <td><strong>Sulfonylureas</strong></td>
+            <td><span class="hl">Glibenclamide, Gliclazide, Glimepiride</span></td>
+            <td>Stimulate pancreatic β-cells to release insulin (insulin secretagogues)</td>
+            <td><span class="hl-warn"><strong>High risk of HYPOGLYCEMIA</strong> and weight gain. Take with food.</span></td>
+          </tr>
+          <tr>
+            <td><strong>TZDs (Thiazolidinediones)</strong></td>
+            <td><span class="hl">Pioglitazone, Rosiglitazone</span></td>
+            <td>PPAR-gamma agonists; improve insulin sensitivity in adipose & muscle</td>
+            <td>Contraindicated in <strong>Heart Failure (NYHA III/IV)</strong> due to fluid retention. Risk of fractures.</td>
+          </tr>
+          <tr>
+            <td><strong>DPP-4 Inhibitors</strong></td>
+            <td><span class="hl">Sitagliptin, Linagliptin, Vildagliptin</span></td>
+            <td>Inhibit DPP-4 enzyme → prolong incretin hormone (GLP-1, GIP) activity</td>
+            <td>Weight neutral. Low hypoglycemia risk. Linagliptin requires <strong>no renal dose adjustment</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>SGLT-2 Inhibitors</strong></td>
+            <td><span class="hl">Empagliflozin, Dapagliflozin, Canagliflozin</span></td>
+            <td>Inhibit sodium-glucose co-transporter 2 in proximal renal tubules → glucosuria</td>
+            <td><span class="hl"><strong>Cardioprotective & Renal protective</strong>. Side effects: Mycotic genital infections, UTIs, euglycemic DKA.</span></td>
+          </tr>
+          <tr>
+            <td><strong>GLP-1 Receptor Agonists</strong></td>
+            <td><span class="hl">Liraglutide, Semaglutide, Dulaglutide</span></td>
+            <td>Enhance glucose-dependent insulin secretion, slow gastric emptying, reduce glucagon</td>
+            <td><span class="hl">Significant <strong>weight loss</strong> and CV benefit. Administered subcutaneously.</span></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>🔥 3. Insulin Therapy Regimens & Storage</h3>
+      <ul>
+        <li><span class="hl"><strong>Rapid-acting insulins:</strong> Lispro, Aspart, Glulisine</span> (Onset: 10-15 mins; peak: 1-2 hrs; inject immediately before meal).</li>
+        <li><span class="hl"><strong>Short-acting (Regular) insulin:</strong> Soluble/Regular</span> (Onset: 30 mins; inject 30 mins before meal; ONLY insulin for IV infusion in DKA).</li>
+        <li><span class="hl"><strong>Intermediate-acting:</strong> NPH (Isophane)</span> (Cloudy appearance; onset 1-2 hrs; peak 4-12 hrs).</li>
+        <li><span class="hl"><strong>Long-acting:</strong> Glargine, Detemir, Degludec</span> (Peakless basal coverage; 24-hr duration).</li>
+      </ul>
+      <div class="hl"><strong>Storage Rules:</strong> Unopened insulin vials/pens MUST be stored in a refrigerator (<strong>2°C to 8°C</strong>). In-use insulin can be kept at room temperature (below 25-30°C) for up to <strong>28 days</strong> (do not freeze!).</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🔥 4. Cerebrovascular Accident (Stroke) Essentials</h3>
+      <p>A stroke is a neurological deficit of sudden onset due to vascular cause lasting &gt;24 hours (or leading to death).</p>
+      <ul>
+        <li><span class="hl"><strong>Ischemic Stroke (~85%):</strong> Caused by thrombus or embolus</span> occluding cerebral blood flow.</li>
+        <li><span class="hl"><strong>Hemorrhagic Stroke (~15%):</strong> Rupture of blood vessel</span> leading to intracerebral or subarachnoid bleeding.</li>
+        <li><span class="hl"><strong>F.A.S.T. Warning Signs:</strong> F = Face drooping, A = Arm weakness, S = Speech difficulty, T = Time to call emergency.</span></li>
+        <li><span class="hl"><strong>Acute Thrombolytic Therapy:</strong> Alteplase (rt-PA)</span> must be administered within <strong>4.5 hours</strong> of symptom onset for ischemic stroke (AFTER ruling out hemorrhage with Non-contrast CT scan!).</li>
+        <li><span class="hl-warn"><strong>Secondary Prevention:</strong> Antiplatelet (Aspirin 75-100mg), Statin (Atorvastatin 80mg), BP control, Anticoagulants (Warfarin/DOACs if Atrial Fibrillation present).</span></li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🔥 5. Prescription Analysis & Dispensing Ethics</h3>
+      <ul>
+        <li><span class="hl"><strong>Legal Requirements of a Prescription:</strong> Prescriber details & signature, Patient name, age/DOB & address, Date of issue, Drug name (generic preferred), Strength, Dosage form, Dose, Frequency, Route, Duration, and Supercription (Rx symbol).</span></li>
+        <li><span class="hl"><strong>5 Rights of Medication Administration:</strong> Right Patient, Right Drug, Right Dose, Right Route, Right Time.</span></li>
+        <li><span class="hl"><strong>Medication Errors:</strong> Prescribing error, Transcription error, Dispensing error, Administration error.</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- COUNSELLING -->
+  <div class="tab-pane" id="tabCounsel">
+
+    <div class="note-card">
+      <h3>💬 Step-by-Step Insulin Administration Counselling</h3>
+      <ol>
+        <li><strong>Preparation:</strong> Wash hands thoroughly. Check insulin type, expiry date, and clear vs cloudy appearance. NPH (cloudy) must be gently rolled between palms (DO NOT SHAKE).</li>
+        <li><strong>Injection Sites:</strong> Abdomen (fastest absorption; 2 inches away from navel), outer thighs, upper outer arms, buttocks. <span class="hl"><strong>Rotate injection sites</strong> to prevent lipohypertrophy!</span></li>
+        <li><strong>Pinch & Inject:</strong> Pinch a fold of skin, insert needle at <strong>90° angle</strong> (or 45° if thin), push plunger completely, hold for <strong>10 seconds</strong> before removing needle.</li>
+        <li><strong>Disposal:</strong> Dispose of needle immediately in a puncture-proof sharps container. Never recap used needles.</li>
+      </ol>
+    </div>
+
+    <div class="note-card">
+      <h3>💬 Hypoglycemia Management — Rule of 15</h3>
+      <p>Hypoglycemia is defined as blood glucose &lt; <strong>3.9 mmol/L (70 mg/dL)</strong>.</p>
+      <div class="hl-warn"><strong>Rule of 15 Protocol:</strong><br>
+      1. Consume <strong>15g of fast-acting simple carbohydrates</strong> (e.g. 3-4 glucose tablets, ½ cup fruit juice, 3-4 teaspoons of sugar/honey).<br>
+      2. Wait <strong>15 minutes</strong> and retest blood glucose.<br>
+      3. If still &lt;3.9 mmol/L, repeat with another 15g carbs.<br>
+      4. Once normalized, eat a snack containing complex carbs + protein (e.g. bread/sandwich) to maintain glucose levels.</div>
+    </div>
+
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-pane" id="tabFlash">
+    <div class="fc-wrapper">
+      <div class="fc-counter" id="fcCounter">Card 1 of 25</div>
+      <div class="fc-scene" id="fcScene" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">❓ Question — click to flip</div>
+            <div class="fc-q" id="fcQ">Loading…</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">✅ Answer</div>
+            <div class="fc-a" id="fcA">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <button class="btn btn-primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-pane" id="tabQuiz">
+    <div id="modeBanner">Pick a battle mode above 👆</div>
+    <div id="gameHUD"></div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta" id="qMeta">Question 1 of 25 · Score: 0</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill" style="width:0%"></div></div>
+      <div id="qCard"></div>
+      <div class="result-box" id="qResult">
+        <h2>🎉 Quiz Complete!</h2>
+        <div class="result-score" id="resScore"></div>
+        <div class="result-msg" id="resMsg"></div>
+        <button class="btn btn-primary" onclick="startMode('practice', QUIZ, {subjectId:'professional_development'})">🔄 Retry</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<footer>Professional Development Studies · PharmD · <a href="index.html" style="color:#ef4444">← Lobby</a></footer>
+<script src="js/engine.js"></script>
+<script>
+const FC = [
+  {q:"What is the diagnostic threshold for Fasting Plasma Glucose (FPG) for Diabetes?",a:"≥ 7.0 mmol/L (126 mg/dL)"},
+  {q:"What is the diagnostic threshold for HbA1c in Diabetes?",a:"≥ 6.5% (48 mmol/mol)"},
+  {q:"What is the first-line oral antidiabetic drug for Type 2 Diabetes?",a:"Metformin (Biguanide)"},
+  {q:"Which major antidiabetic drug class carries the highest risk of Hypoglycemia?",a:"Sulfonylureas (e.g. Glibenclamide, Gliclazide)"},
+  {q:"Why should insulin injection sites be rotated regularly?",a:"To prevent lipohypertrophy (lumpy fat accumulation impairing absorption)"},
+  {q:"At what temperature range must UNOPENED insulin be stored?",a:"2°C to 8°C (refrigerated)"},
+  {q:"How long can IN-USE insulin be kept at room temperature?",a:"Up to 28 days (below 25-30°C)"},
+  {q:"What is the 'Rule of 15' for hypoglycemia?",a:"Give 15g simple carbs → wait 15 mins → recheck glucose → repeat if still < 3.9 mmol/L"},
+  {q:"What blood glucose value defines hypoglycemia?",a:"< 3.9 mmol/L (70 mg/dL)"},
+  {q:"Which insulin is the ONLY type suitable for intravenous (IV) infusion in DKA?",a:"Short-acting Regular (Soluble) Insulin"},
+  {q:"What is the window of time to give Alteplase (rt-PA) in acute ischemic stroke?",a:"Within 4.5 hours of symptom onset"},
+  {q:"What diagnostic scan MUST be performed immediately before giving thrombolytics for stroke?",a:"Non-contrast Head CT scan (to rule out hemorrhagic stroke)"},
+  {q:"What does F.A.S.T. stand for in stroke awareness?",a:"F = Face drooping, A = Arm weakness, S = Speech difficulty, T = Time to call emergency"},
+  {q:"Which antidiabetic drug class is contraindicated in NYHA Class III/IV Heart Failure?",a:"Thiazolidinediones / TZDs (e.g., Pioglitazone, Rosiglitazone)"},
+  {q:"Which SGLT-2 inhibitor benefit makes them ideal for patients with chronic kidney disease?",a:"Renoprotective & Cardioprotective benefits"},
+  {q:"What common side effect is associated with SGLT-2 inhibitors?",a:"Genital mycotic infections (thrush) and UTIs due to glucosuria"},
+  {q:"Which DPP-4 inhibitor does NOT require renal dose adjustment?",a:"Linagliptin"},
+  {q:"What angle of injection is recommended for subcutaneous insulin in normal weight individuals?",a:"90° angle (or 45° if very thin)"},
+  {q:"How long should you hold the insulin pen plunger down after depressing it?",a:"10 seconds"},
+  {q:"What is Gestational Diabetes Mellitus (GDM)?",a:"Glucose intolerance first recognized during pregnancy (2nd/3rd trimester)"},
+  {q:"What is the Rx symbol in a prescription called?",a:"The Superscription"},
+  {q:"Name the 5 Rights of Medication Administration.",a:"Right Patient, Right Drug, Right Dose, Right Route, Right Time"},
+  {q:"What secondary stroke prevention drug is indicated for non-valvular atrial fibrillation?",a:"Oral Anticoagulant (Warfarin or DOAC like Apixaban/Rivaroxaban)"},
+  {q:"What primary mechanism describes Metformin?",a:"Inhibits hepatic gluconeogenesis and increases peripheral insulin sensitivity"},
+  {q:"What is the standard secondary prevention dose of Aspirin following ischemic stroke?",a:"75 mg to 100 mg daily"},
+];
+
+const QUIZ = [
+  {type:"obj",q:"Fasting Plasma Glucose (FPG) diagnostic of diabetes is:",opts:["≥ 5.6 mmol/L","≥ 6.1 mmol/L","≥ 7.0 mmol/L (126 mg/dL)","≥ 11.1 mmol/L"],ans:2},
+  {type:"obj",q:"HbA1c diagnostic threshold for diabetes mellitus is:",opts:["≥ 5.7%","≥ 6.0%","≥ 6.5% (48 mmol/mol)","≥ 7.0%"],ans:2},
+  {type:"obj",q:"First-line oral monotherapy for Type 2 Diabetes is:",opts:["Glibenclamide","Metformin","Pioglitazone","Sitagliptin"],ans:1},
+  {type:"obj",q:"Which antidiabetic drug class carries the HIGHEST risk of hypoglycemia?",opts:["Biguanides","DPP-4 inhibitors","Sulfonylureas","SGLT-2 inhibitors"],ans:2},
+  {type:"obj",q:"Unopened insulin vials must be stored at what temperature?",opts:["-2°C to 0°C","2°C to 8°C (refrigerated)","15°C to 25°C","30°C to 35°C"],ans:1},
+  {type:"obj",q:"After opening/starting an insulin pen, how long can it be stored at room temperature?",opts:["7 days","14 days","Up to 28 days","60 days"],ans:2},
+  {type:"obj",q:"Which insulin type can be administered INTRAVENOUSLY (IV) in diabetic ketoacidosis (DKA)?",opts:["Insulin Lispro","Regular / Soluble Insulin","NPH Insulin","Insulin Glargine"],ans:1},
+  {type:"obj",q:"The time window for IV Alteplase (rt-PA) administration in acute ischemic stroke is:",opts:["1.5 hours","3.0 hours","Within 4.5 hours of onset","6.0 hours"],ans:2},
+  {type:"obj",q:"Before administering rt-PA for acute stroke, what diagnostic test is MANDATORY?",opts:["ECG","Non-contrast CT scan","Chest X-ray","Echocardiogram"],ans:1},
+  {type:"obj",q:"Which antidiabetic drug class is contraindicated in NYHA Class III/IV Heart Failure?",opts:["Biguanides","Thiazolidinediones (TZDs)","DPP-4 Inhibitors","GLP-1 Agonists"],ans:1},
+  {type:"obj",q:"In the Rule of 15 for hypoglycemia, how many grams of simple carbs are given initially?",opts:["5 grams","10 grams","15 grams","30 grams"],ans:2},
+  {type:"obj",q:"Hypoglycemia is defined as a blood glucose less than:",opts:["3.0 mmol/L","3.9 mmol/L (70 mg/dL)","4.5 mmol/L","5.0 mmol/L"],ans:1},
+  {type:"obj",q:"Which DPP-4 inhibitor requires NO renal dose adjustment?",opts:["Sitagliptin","Saxagliptin","Linagliptin","Alogliptin"],ans:2},
+  {type:"obj",q:"What common side effect is specifically linked to SGLT-2 inhibitors due to glucosuria?",opts:["Lactic acidosis","Genital mycotic infections & UTIs","Pancreatitis","Cough"],ans:1},
+  {type:"obj",q:"Rotating insulin injection sites prevents which anatomical complication?",opts:["Lipohypertrophy","Lactic acidosis","Hypokalemia","Peripheral neuropathy"],ans:0},
+  {type:"obj",q:"Which GLP-1 receptor agonist is administered once weekly and promotes significant weight loss?",opts:["Metformin","Semaglutide","Gliclazide","Sitagliptin"],ans:1},
+  {type:"obj",q:"What is the primary action of Metformin on hepatic glucose production?",opts:["Increases glycogen breakdown","Inhibits hepatic gluconeogenesis","Stimulates insulin secretion","Inhibits DPP-4"],ans:1},
+  {type:"obj",q:"Random plasma glucose diagnostic of DM when accompanied by classic symptoms is:",opts:["≥ 7.0 mmol/L","≥ 8.5 mmol/L","≥ 11.1 mmol/L (200 mg/dL)","≥ 15.0 mmol/L"],ans:2},
+  {type:"obj",q:"Which of these insulins has a peakless 24-hour basal action profile?",opts:["Lispro","Regular","NPH","Glargine"],ans:3},
+  {type:"obj",q:"What is the appearance of NPH (Isophane) insulin?",opts:["Crystal clear","Cloudy suspension","Pink solution","Yellowish"],ans:1},
+  {type:"obj",q:"When administering NPH insulin, what action must be taken immediately before drawing up?",opts:["Vaporize it","Shake vigorously","Gently roll the vial between palms","Heat in warm water"],ans:2},
+  {type:"obj",q:"What standard dose of Aspirin is recommended daily for secondary prevention of ischemic stroke?",opts:["300-600 mg","75-100 mg","10-25 mg","1000 mg"],ans:1},
+  {type:"obj",q:"What secondary stroke prevention drug is indicated if the patient has Atrial Fibrillation?",opts:["Aspirin alone","Clopidogrel alone","Oral Anticoagulant (Warfarin/DOAC)","Simvastatin 10mg"],ans:2},
+  {type:"obj",q:"What is the Rx symbol on a prescription legally known as?",opts:["Inscription","Subscription","Superscription","Signatura"],ans:2},
+  {type:"obj",q:"Which of the following is NOT one of the 5 Rights of Medication Administration?",opts:["Right Patient","Right Drug","Right Price","Right Dose"],ans:2},
+
+  // Sub-Objective Drills
+  {type:"sub",q:"What does the 'F' stand for in the stroke warning acronym F.A.S.T.?",ans:"face",hint:"Face drooping"},
+  {type:"sub",q:"What does the 'A' stand for in the stroke acronym F.A.S.T.?",ans:"arm",hint:"Arm weakness"},
+  {type:"sub",q:"What does the 'S' stand for in the stroke acronym F.A.S.T.?",ans:"speech",hint:"Speech difficulty"},
+  {type:"sub",q:"What does the 'T' stand for in the stroke acronym F.A.S.T.?",ans:"time",hint:"Time to call emergency"},
+  {type:"sub",q:"What is the primary target organ where Metformin reduces glucose output?",ans:"liver",hint:"Hepatic gluconeogenesis"},
+  {type:"sub",q:"Name the rapid-acting insulin starting with L.",ans:"lispro",hint:"Lispro"},
+  {type:"sub",q:"Name the long-acting basal insulin starting with G.",ans:"glargine",hint:"Glargine (Lantus)"},
+  {type:"sub",q:"What is the legal name for the Rx symbol on a prescription?",ans:"superscription",hint:"Superscription"},
+  {type:"sub",q:"What blood glucose threshold in mmol/L defines hypoglycemia?",ans:"3.9",hint:"3.9 mmol/L"},
+  {type:"sub",q:"What is the time window in hours to give Alteplase in ischemic stroke?",ans:"4.5",hint:"4.5 hours"},
+  {type:"sub",q:"Name the condition caused by unrotated insulin injections.",ans:"lipohypertrophy",hint:"Lipohypertrophy"},
+  {type:"sub",q:"What drug class does Empagliflozin belong to?",ans:"sglt-2 inhibitor",hint:"SGLT-2 inhibitor"},
+  {type:"sub",q:"What drug class does Sitagliptin belong to?",ans:"dpp-4 inhibitor",hint:"DPP-4 inhibitor"},
+  {type:"sub",q:"What drug class does Glibenclamide belong to?",ans:"sulfonylurea",hint:"Sulfonylurea"},
+  {type:"sub",q:"What diagnostic scan rules out brain hemorrhage before giving rt-PA?",ans:"ct scan",hint:"Non-contrast CT scan"},
+];
+
+initFlashcards(FC);
+initQuiz(QUIZ, {mode:'practice', subjectId:'professional_development'});
+</script>
+</body>
+</html>
+
+
+

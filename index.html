@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAAF Exam Arena — Semester Study Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <span class="nav-logo">⚔️ KAAF Exam Arena</span>
+  <span style="font-size:0.8rem;color:var(--dim)">Offline · From YOUR slides</span>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <h1>Semester Exam Arena</h1>
+    <p class="hero-sub">
+      Built from your real lecture slides &amp; study docs — not random internet fluff.
+      Earn XP, stack combos, fight 60-question bosses. Boring study mode is cancelled.
+    </p>
+  </div>
+
+  <div id="playerCard"></div>
+
+  <div class="alert-banner">
+    🔥 DO-OR-DIE WEEK — Medical Psychology is NEXT. Open it → Boss Fight → then sleep (maybe).
+  </div>
+
+  <div class="tip-box">
+    <strong>How to play (and actually pass):</strong>
+    1) Open tomorrow’s subject first ·
+    2) Skim the Notes tabs (from your slides) ·
+    3) Flip flashcards 1 round ·
+    4) Run <em>Arena</em> then <em>Boss Fight</em> ·
+    5) Revenge-list the questions you missed ·
+    XP saves in this browser even offline.
+  </div>
+
+  <div class="sec-label">⏱️ Days Until Each Exam</div>
+  <div class="countdown-strip" id="cdStrip"></div>
+
+  <div class="sec-label">🎮 Choose Your Battlefield</div>
+  <div class="subject-grid" id="subjectGrid"></div>
+
+  <div class="sec-label">📦 Sources baked in</div>
+  <div class="note-card" style="margin-top:0">
+    <p style="margin:0;font-size:0.85rem;color:var(--muted)">
+      Content pulled from your folder: <strong>MED PSY SLIDES</strong>, memory slides (Dr Dei),
+      KSP 107 Medical Sociology, Organic Chemistry study guide, IT lectures + CIA Triad,
+      Urinary/Nervous/Ear physiology notes, Anowa &amp; Second Class Citizen essays,
+      Biochemistry II (TCA, PPP, Urea, AA metabolism), Health Promotion Pharm slides,
+      PDS Diabetes / Insulin / Prescription decks. Quizzes are exam-style MCQ + type-the-answer drills.
+    </p>
+  </div>
+</div>
+
+<footer>
+  KAAF University PharmD · Fully offline HTML · Open <code>StudyHub/index.html</code> any time
+</footer>
+
+<script src="js/engine.js"></script>
+<script>
+const EXAMS = [
+  { name:"Medical Psychology", short:"Med Psych", date:"2026-08-10", icon:"🧠", color:"#6366f1", file:"med_psychology.html",
+    hint:"NEW: Functionalism/Gestalt/Behaviourism/Cognitive/Constructivism/Intelligence + Memory + Freud + Sociology" },
+  { name:"Organic Chemistry", short:"Org Chem", date:"2026-08-11", icon:"⚗️", color:"#f97316", file:"organic_chemistry.html",
+    hint:"IUPAC naming (spelling = life) · Alkenes/Alkynes · E/Z · Halogenation · Combustion · Pyrolysis" },
+  { name:"Information Technology", short:"IT", date:"2026-08-12", icon:"💻", color:"#06b6d4", file:"it.html",
+    hint:"Data vs Info · Generations · Hardware · Software · Networks · CIA Triad" },
+  { name:"Human Physiology", short:"Physiology", date:"2026-08-13", icon:"🫀", color:"#10b981", file:"human_physiology.html",
+    hint:"Urinary/nephron · Nervous system · Ear · Homeostasis · Fluid & electrolytes" },
+  { name:"Communication Skills", short:"Comm Skills", date:"2026-08-14", icon:"✍️", color:"#f59e0b", file:"comm_skills.html",
+    hint:"Anowa · Second Class Citizen · Article & letter writing · Academic writing" },
+  { name:"Biochemistry 2", short:"Biochem 2", date:"2026-08-17", icon:"🔬", color:"#8b5cf6", file:"biochemistry2.html",
+    hint:"ENZYMES: when & why · TCA · PPP · Urea cycle · AA metabolism · Lipids" },
+  { name:"Health Education & Promotion", short:"Health Ed", date:"2026-08-18", icon:"❤️", color:"#ec4899", file:"health_education.html",
+    hint:"Ottawa Charter · Prevention levels · Pharmacist roles · Health promotion principles" },
+  { name:"Professional Development", short:"Prof Dev", date:"2026-08-19", icon:"🩺", color:"#14b8a6", file:"professional_development.html",
+    hint:"BOLD slides win · Diabetes types · Glucose cut-offs · Insulin · Stroke FAST · Rx parts" },
+];
+
+function render() {
+  renderPlayerCard('playerCard');
+  const strip = document.getElementById('cdStrip');
+  const grid = document.getElementById('subjectGrid');
+  const now = new Date();
+  const st = getArenaState();
+
+  strip.innerHTML = EXAMS.map(e => {
+    const d = new Date(e.date + 'T08:00:00');
+    const diff = Math.ceil((d - now) / 86400000);
+    const col = diff <= 0 ? '#ef4444' : diff === 1 ? '#f59e0b' : e.color;
+    const lbl = diff <= 0 ? 'TODAY!' : diff === 1 ? 'Tomorrow' : diff + ' days';
+    const urgent = diff <= 1 ? ' urgent' : '';
+    return `<div class="cd-tile${urgent}" onclick="location.href='${e.file}'" style="border-color:${col}33">
+      <div class="cd-days" style="color:${col}">${Math.max(0,diff)}</div>
+      <div class="cd-label">${lbl}</div>
+      <div class="cd-name" style="color:${e.color}">${e.icon} ${e.short}</div>
+    </div>`;
+  }).join('');
+
+  grid.innerHTML = EXAMS.map(e => {
+    const d = new Date(e.date + 'T08:00:00');
+    const diff = Math.ceil((d - now) / 86400000);
+    const badge = diff <= 0 ? '⚔️ EXAM TODAY' : diff === 1 ? '🔥 TOMORROW' : diff + ' days out';
+    const best = st.subjects[e.file.replace('.html','')]?.best;
+    const bestBit = best != null ? ` · Best ${best}%` : '';
+    return `<a class="subj-card" href="${e.file}" style="--c:${e.color}">
+      <div class="card-icon">${e.icon}</div>
+      <div class="card-name">${e.name}</div>
+      <div class="card-date">📅 ${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}${bestBit}</div>
+      <div class="card-hint">${e.hint}</div>
+      <span class="card-badge">${badge}</span>
+    </a>`;
+  }).join('');
+}
+render();
+</script>
+</body>
+</html>

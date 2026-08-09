@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biochemistry 2 — KAAF Study Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-subject="biochemistry2">
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
+  <a class="nav-back visible" href="index.html">← Lobby</a>
+</nav>
+<div class="container">
+
+  <div class="subj-header">
+    <div class="subj-hdr-icon">🧪</div>
+    <div>
+      <div class="subj-hdr-title" style="color:#eab308">Biochemistry II</div>
+      <div class="subj-hdr-sub">KSP 104 / KSP 121 · Exam: Monday, 17 August 2026</div>
+      <span class="subj-hdr-badge" style="background:rgba(234,179,8,0.15);color:#facc15">⚡ LECTURER HINT FOCUS: Master every single Enzyme, Substrate, Product & Regulation point!</span>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill · infinite lives</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs · combo farm</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank</span></button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tabEnzymes')">⚡ Master Enzyme Masterlist</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabTCA')">🔄 TCA & Pentose Phosphate</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabUrea')">🧬 Urea Cycle & Amino Acids</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabLipid')">🧈 Lipids & Cholesterol</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabQuiz')">✏️ Practice Quiz</button>
+  </div>
+
+  <!-- ENZYMES MASTERLIST -->
+  <div class="tab-pane active" id="tabEnzymes">
+
+    <div class="note-card">
+      <h3>⚡ THE MASTER ENZYME DIRECTORY (MUST MEMORISE FOR EXAM)</h3>
+      <p>The lecturer explicitly highlighted that exam questions will test <strong>enzyme names, substrates, products, cellular locations, and regulatory conditions (WHEN active)</strong>.</p>
+      
+      <div class="t-wrap"><table>
+        <thead>
+          <tr>
+            <th>Pathway</th>
+            <th>Enzyme Name</th>
+            <th>Substrate → Product</th>
+            <th>Cofactors / Notes</th>
+            <th>Regulation & Clinical Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- TCA -->
+          <tr>
+            <td rowspan="4"><strong>TCA Cycle</strong></td>
+            <td><span class="hl">Citrate Synthase</span></td>
+            <td>Acetyl-CoA + Oxaloacetate → Citrate</td>
+            <td>CoA-SH released</td>
+            <td>Step 1 (irreversible); Inhibited by ATP, NADH, Succinyl-CoA.</td>
+          </tr>
+          <tr>
+            <td><span class="hl">Isocitrate Dehydrogenase</span></td>
+            <td>Isocitrate → α-Ketoglutarate + CO₂</td>
+            <td>NAD⁺ → NADH + H⁺</td>
+            <td><span class="hl-warn"><strong>Rate-limiting step of TCA cycle</strong>. Activated by ADP; inhibited by ATP/NADH.</span></td>
+          </tr>
+          <tr>
+            <td><span class="hl">α-Ketoglutarate Dehydrogenase</span></td>
+            <td>α-Ketoglutarate → Succinyl-CoA + CO₂</td>
+            <td>NAD⁺, TPP, Lipoate, FAD, CoA</td>
+            <td>Requires 5 coenzymes (same as PDH). Inhibited by Succinyl-CoA & NADH.</td>
+          </tr>
+          <tr>
+            <td><span class="hl">Succinate Dehydrogenase</span></td>
+            <td>Succinate → Fumarate</td>
+            <td>FAD → FADH₂</td>
+            <td>Bound to inner mitochondrial membrane (Complex II of ETC). Inhibited by Malonate.</td>
+          </tr>
+
+          <!-- PPP -->
+          <tr>
+            <td rowspan="2"><strong>Pentose Phosphate (PPP)</strong></td>
+            <td><span class="hl">Glucose-6-Phosphate Dehydrogenase (G6PD)</span></td>
+            <td>Glucose-6-Phosphate → 6-Phosphoglucono-δ-lactone</td>
+            <td>NADP⁺ → NADPH</td>
+            <td><span class="hl-warn"><strong>Rate-limiting step of PPP</strong>. Deficiency causes favism/hemolytic anemia under oxidative stress (primaquine, fava beans).</span></td>
+          </tr>
+          <tr>
+            <td>Transketolase</td>
+            <td>Xylulose-5-P + Ribose-5-P → Sedoheptulose-7-P + GAP</td>
+            <td><strong>Thiamine Pyrophosphate (TPP / Vit B1)</strong></td>
+            <td>Assay used to diagnose Wernicke-Korsakoff thiamine deficiency!</td>
+          </tr>
+
+          <!-- UREA CYCLE -->
+          <tr>
+            <td rowspan="3"><strong>Urea Cycle</strong></td>
+            <td><span class="hl">Carbamoyl Phosphate Synthetase I (CPS-I)</span></td>
+            <td>NH₄⁺ + HCO₃⁻ + 2 ATP → Carbamoyl Phosphate</td>
+            <td>Mitochondria; 2 ATP used</td>
+            <td><span class="hl-warn"><strong>Rate-limiting enzyme of Urea Cycle</strong>. Absolutely requires <strong>N-acetylglutamate (NAG)</strong> as obligate allosteric activator!</span></td>
+          </tr>
+          <tr>
+            <td>Ornithine Transcarbamylase (OTC)</td>
+            <td>Carbamoyl Phosphate + Ornithine → Citrulline</td>
+            <td>Mitochondria</td>
+            <td>Most common urea cycle defect (X-linked recessive). Causes hyperammonemia & elevated orotic acid.</td>
+          </tr>
+          <tr>
+            <td>Arginase</td>
+            <td>Arginine + H₂O → Urea + Ornithine</td>
+            <td>Cytosol; Mn²⁺</td>
+            <td>Final step releasing Urea. Ornithine re-enters mitochondria.</td>
+          </tr>
+
+          <!-- LIPIDS -->
+          <tr>
+            <td rowspan="3"><strong>Lipid & Cholesterol</strong></td>
+            <td><span class="hl">HMG-CoA Reductase</span></td>
+            <td>HMG-CoA + 2 NADPH → Mevalonate</td>
+            <td>2 NADPH</td>
+            <td><span class="hl-warn"><strong>Rate-limiting step of Cholesterol Synthesis</strong>. Target of STATIN drugs (Atorvastatin, Simvastatin). Inhibited by cholesterol & glucagon; activated by insulin.</span></td>
+          </tr>
+          <tr>
+            <td>Carnitine Palmitoyltransferase-1 (CPT-1)</td>
+            <td>Fatty Acyl-CoA + Carnitine → Acylcarnitine</td>
+            <td>Outer mitochondrial membrane</td>
+            <td>Rate-limiting for β-oxidation. Inhibited by Malonyl-CoA (prevents futile cycle).</td>
+          </tr>
+          <tr>
+            <td>Acetyl-CoA Carboxylase (ACC)</td>
+            <td>Acetyl-CoA + CO₂ + ATP → Malonyl-CoA</td>
+            <td>Biotin (Vit B7) + ATP</td>
+            <td>Rate-limiting for Fatty Acid Synthesis. Activated by Citrate & Insulin; inhibited by Palmitoyl-CoA & Glucagon.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+
+  <!-- TCA & PPP -->
+  <div class="tab-pane" id="tabTCA">
+    <div class="note-card">
+      <h3>🔄 1. Tricarboxylic Acid (TCA) Cycle Summary</h3>
+      <p><strong>Location:</strong> Mitochondrial Matrix. <strong>Function:</strong> Final common pathway for oxidation of carbohydrates, lipids, and amino acids.</p>
+      <p><strong>Net Yield per Acetyl-CoA:</strong> 3 NADH, 1 FADH₂, 1 GTP (ATP), 2 CO₂.</p>
+      <p><strong>Key Steps:</strong></p>
+      <ol>
+        <li>Condensation: Acetyl-CoA (2C) + OAA (4C) → Citrate (6C) [Citrate Synthase]</li>
+        <li>Isomerization: Citrate → Isocitrate [Aconitase]</li>
+        <li>1st Oxidative Decarboxylation: Isocitrate → α-Ketoglutarate + CO₂ + NADH [Isocitrate DH - Rate Limiting]</li>
+        <li>2nd Oxidative Decarboxylation: α-KG → Succinyl-CoA + CO₂ + NADH [α-KG DH]</li>
+        <li>Substrate-Level Phosphorylation: Succinyl-CoA → Succinate + GTP [Succinyl-CoA Synthetase]</li>
+        <li>Dehydrogenation: Succinate → Fumarate + FADH₂ [Succinate DH - Complex II]</li>
+        <li>Hydration: Fumarate → L-Malate [Fumarase]</li>
+        <li>Dehydrogenation: L-Malate → Oxaloacetate + NADH [Malate DH]</li>
+      </ol>
+    </div>
+
+    <div class="note-card">
+      <h3>🔄 2. Pentose Phosphate Pathway (PPP / HMP Shunt)</h3>
+      <p><strong>Location:</strong> Cytosol (liver, adipose, adrenal cortex, RBCs). <strong>Does NOT generate or consume ATP directly!</strong></p>
+      <p><strong>Two Main Functions:</strong></p>
+      <ul>
+        <li><span class="hl">Produce <strong>NADPH</strong>:</span> Required for reductive biosynthesis (fatty acids, steroids) and maintaining reduced Glutathione in RBCs to prevent hemolysis.</li>
+        <li><span class="hl">Produce <strong>Ribose-5-Phosphate</strong>:</span> Required for nucleotide/DNA/RNA synthesis.</li>
+      </ul>
+      <div class="hl-warn"><strong>G6PD Deficiency:</strong> X-linked recessive disorder. Lack of G6PD → deficient NADPH → inability to regenerate reduced Glutathione in RBCs. Oxidative drugs (Primaquine, Sulfa drugs) or Fava beans lead to Heinz bodies and acute hemolytic anemia!</div>
+    </div>
+  </div>
+
+  <!-- UREA & AMINO ACIDS -->
+  <div class="tab-pane" id="tabUrea">
+    <div class="note-card">
+      <h3>🧬 Urea Cycle & Nitrogen Metabolism</h3>
+      <p><strong>Purpose:</strong> Detoxification of toxic ammonia (NH₄⁺) produced by amino acid catabolism into excretable <strong>Urea</strong>.</p>
+      <p><strong>Location:</strong> Liver (First 2 steps in <em>Mitochondria</em>; last 3 steps in <em>Cytosol</em>).</p>
+      <div class="hl"><strong>Steps in Order:</strong><br>
+      1. CO₂ + NH₄⁺ + 2 ATP → <strong>Carbamoyl Phosphate</strong> [CPS-I in Mitochondria; requires N-acetylglutamate]<br>
+      2. Carbamoyl Phosphate + Ornithine → <strong>Citrulline</strong> [OTC in Mitochondria]<br>
+      3. Citrulline + Aspartate + ATP → <strong>Argininosuccinate</strong> [Argininosuccinate Synthetase in Cytosol]<br>
+      4. Argininosuccinate → <strong>Arginine</strong> + Fumarate [Argininosuccinate Lyase]<br>
+      5. Arginine + H₂O → <strong>Urea</strong> + Ornithine [Arginase in Cytosol]</div>
+    </div>
+  </div>
+
+  <!-- LIPIDS -->
+  <div class="tab-pane" id="tabLipid">
+    <div class="note-card">
+      <h3>🧈 Plasma Lipoproteins & Cholesterol Synthesis</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Lipoprotein</th><th>Primary Core Lipid</th><th>Apolipoprotein</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Chylomicrons</strong></td><td>Dietary Dietary Triglycerides</td><td>Apo B-48, Apo C-II, Apo E</td><td>Transports dietary lipids from intestines to peripheral tissues.</td></tr>
+          <tr><td><strong>VLDL</strong></td><td>Endogenous Triglycerides</td><td>Apo B-100, Apo C-II, Apo E</td><td>Transports liver-synthesized triglycerides to adipose & muscle.</td></tr>
+          <tr><td><strong>LDL</strong></td><td>Cholesteryl Esters</td><td>Apo B-100</td><td>"Bad Cholesterol". Delivers cholesterol to peripheral tissues. High levels → Atherosclerosis.</td></tr>
+          <tr><td><strong>HDL</strong></td><td>Phospholipids & Cholesterol</td><td>Apo A-I</td><td>"Good Cholesterol". Reverse cholesterol transport (takes cholesterol from tissues back to liver).</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-pane" id="tabFlash">
+    <div class="fc-wrapper">
+      <div class="fc-counter" id="fcCounter">Card 1 of 25</div>
+      <div class="fc-scene" id="fcScene" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">❓ Question — click to flip</div>
+            <div class="fc-q" id="fcQ">Loading…</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">✅ Answer</div>
+            <div class="fc-a" id="fcA">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <button class="btn btn-primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-pane" id="tabQuiz">
+    <div id="modeBanner">Pick a battle mode above 👆</div>
+    <div id="gameHUD"></div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta" id="qMeta">Question 1 of 20 · Score: 0</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill" style="width:0%"></div></div>
+      <div id="qCard"></div>
+      <div class="result-box" id="qResult">
+        <h2>🎉 Quiz Complete!</h2>
+        <div class="result-score" id="resScore"></div>
+        <div class="result-msg" id="resMsg"></div>
+        <button class="btn btn-primary" onclick="startMode('practice', QUIZ, {subjectId:'biochemistry2'})">🔄 Retry</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<footer>Biochemistry II · KSP 104 · Exam: Monday 17 Aug · <a href="index.html" style="color:#eab308">← Lobby</a></footer>
+<script src="js/engine.js"></script>
+<script>
+const FC = [
+  {q:"What is the rate-limiting enzyme of the TCA cycle?",a:"Isocitrate Dehydrogenase"},
+  {q:"What is the rate-limiting enzyme of the Pentose Phosphate Pathway (PPP)?",a:"Glucose-6-Phosphate Dehydrogenase (G6PD)"},
+  {q:"What is the rate-limiting enzyme of the Urea Cycle?",a:"Carbamoyl Phosphate Synthetase I (CPS-I)"},
+  {q:"What obligate allosteric activator is required for CPS-I activity?",a:"N-acetylglutamate (NAG)"},
+  {q:"What is the rate-limiting enzyme of Cholesterol Synthesis?",a:"HMG-CoA Reductase"},
+  {q:"Which drug class competitively inhibits HMG-CoA Reductase?",a:"Statins (e.g., Atorvastatin, Simvastatin)"},
+  {q:"What is the rate-limiting enzyme of Fatty Acid Synthesis?",a:"Acetyl-CoA Carboxylase (ACC)"},
+  {q:"What coenzyme is required for Acetyl-CoA Carboxylase (ACC)?",a:"Biotin (Vitamin B7)"},
+  {q:"Which enzyme converts Succinate to Fumarate in the TCA cycle and is also Complex II of ETC?",a:"Succinate Dehydrogenase"},
+  {q:"What coenzyme is required for Transketolase in the non-oxidative PPP?",a:"Thiamine Pyrophosphate (TPP / Vitamin B1)"},
+  {q:"What condition is caused by G6PD deficiency when exposed to oxidative stress?",a:"Acute Hemolytic Anemia (Heinz bodies)"},
+  {q:"How many NADH, FADH₂, and GTP are produced per turn of the TCA cycle?",a:"3 NADH, 1 FADH₂, 1 GTP"},
+  {q:"Where in the hepatocyte do the first two steps of the Urea Cycle occur?",a:"Mitochondrial matrix"},
+  {q:"Which lipoprotein carries dietary triglycerides from intestines to tissues?",a:"Chylomicrons"},
+  {q:"Which lipoprotein is known as 'Good Cholesterol' and performs reverse cholesterol transport?",a:"HDL (High-Density Lipoprotein)"},
+  {q:"Which apolipoprotein is present on LDL and VLDL?",a:"Apo B-100"},
+  {q:"Which apolipoprotein activates Lipoprotein Lipase (LPL)?",a:"Apo C-II"},
+  {q:"What molecule carries fatty acyl-CoA into the mitochondria for β-oxidation?",a:"Carnitine (via CPT-1)"},
+  {q:"What molecule inhibits CPT-1 to prevent simultaneous fatty acid synthesis and oxidation?",a:"Malonyl-CoA"},
+  {q:"What is the final enzyme of the Urea Cycle that releases urea?",a:"Arginase"},
+  {q:"What amino acid donates the second nitrogen atom in the Urea Cycle?",a:"Aspartate"},
+  {q:"What two products are formed by G6PD in the first step of PPP?",a:"6-Phosphoglucono-δ-lactone + NADPH"},
+  {q:"Does the Pentose Phosphate Pathway produce or consume ATP directly?",a:"NO. Neither generates nor consumes ATP directly."},
+  {q:"Which enzyme deficiency is the most common urea cycle disorder (X-linked)?",a:"Ornithine Transcarbamylase (OTC) deficiency"},
+  {q:"What metabolite condenses with Acetyl-CoA in the first step of the TCA cycle?",a:"Oxaloacetate (OAA)"},
+];
+
+const QUIZ = [
+  {type:"obj",q:"The rate-limiting enzyme of the TCA cycle is:",opts:["Citrate Synthase","Isocitrate Dehydrogenase","α-Ketoglutarate DH","Malate DH"],ans:1},
+  {type:"obj",q:"The rate-limiting enzyme of the Pentose Phosphate Pathway (PPP) is:",opts:["Transketolase","Transaldolase","Glucose-6-Phosphate Dehydrogenase (G6PD)","6-Phosphogluconate DH"],ans:2},
+  {type:"obj",q:"Carbamoyl Phosphate Synthetase I (CPS-I) in the Urea Cycle absolutely requires which obligate allosteric activator?",opts:["ADP","ATP","N-acetylglutamate (NAG)","Citrate"],ans:2},
+  {type:"obj",q:"Statin drugs (e.g. Atorvastatin) lower serum cholesterol by inhibiting which enzyme?",opts:["Acetyl-CoA Carboxylase (ACC)","CPT-1","HMG-CoA Reductase","Lipoprotein Lipase (LPL)"],ans:2},
+  {type:"obj",q:"G6PD deficiency impairs the production of which essential reducing equivalent?",opts:["NADH","FADH₂","NADPH","ATP"],ans:2},
+  {type:"obj",q:"Transketolase in the non-oxidative branch of PPP requires which vitamin derivative coenzyme?",opts:["Biotin (B7)","Thiamine Pyrophosphate (TPP / B1)","Pyridoxal Phosphate (PLP / B6)","Niacin (B3)"],ans:1},
+  {type:"obj",q:"Which lipoprotein is responsible for Reverse Cholesterol Transport?",opts:["VLDL","LDL","HDL","Chylomicrons"],ans:2},
+  {type:"obj",q:"Which enzyme of the TCA cycle is bound directly to the inner mitochondrial membrane (Complex II)?",opts:["Isocitrate DH","Succinate Dehydrogenase","Fumarase","Citrate Synthase"],ans:1},
+  {type:"obj",q:"How many NADH molecules are produced per turn of the TCA cycle?",opts:["1","2","3","4"],ans:2},
+  {type:"obj",q:"The transport carrier required to move long-chain fatty acyl-CoA into mitochondria for β-oxidation is:",opts:["Citrate","Carnitine","Malate","Oxaloacetate"],ans:1},
+  {type:"obj",q:"What is the rate-limiting enzyme of Fatty Acid Synthesis?",opts:["HMG-CoA Reductase","Acetyl-CoA Carboxylase (ACC)","Fatty Acid Synthase","CPT-1"],ans:1},
+  {type:"obj",q:"Acetyl-CoA Carboxylase (ACC) requires which vitamin coenzyme for CO₂ fixation?",opts:["Thiamine (B1)","Biotin (B7)","Riboflavin (B2)","Folic Acid (B9)"],ans:1},
+  {type:"obj",q:"What molecule acts as an allosteric inhibitor of CPT-1 to prevent simultaneous fatty acid synthesis and oxidation?",opts:["Citrate","Acetyl-CoA","Malonyl-CoA","Succinyl-CoA"],ans:2},
+  {type:"obj",q:"Where in the hepatocyte do the FIRST TWO steps of the Urea Cycle take place?",opts:["Cytosol","Mitochondrial Matrix","Endoplasmic Reticulum","Golgi Apparatus"],ans:1},
+  {type:"obj",q:"Where in the hepatocyte do the LAST THREE steps of the Urea Cycle take place?",opts:["Cytosol","Mitochondrial Matrix","Lysosomes","Peroxisomes"],ans:0},
+  {type:"obj",q:"Which lipoprotein carries dietary (exogenous) triglycerides from the intestine to peripheral tissues?",opts:["LDL","VLDL","Chylomicrons","HDL"],ans:2},
+  {type:"obj",q:"Which apolipoprotein acts as an essential cofactor for Lipoprotein Lipase (LPL)?",opts:["Apo A-I","Apo B-100","Apo C-II","Apo E"],ans:2},
+  {type:"obj",q:"Which apolipoprotein is the primary structural protein found on LDL particles?",opts:["Apo A-I","Apo B-100","Apo B-48","Apo E"],ans:1},
+  {type:"obj",q:"Which apolipoprotein is specific to Chylomicrons synthesized in intestinal enterocytes?",opts:["Apo B-48","Apo B-100","Apo A-I","Apo C-II"],ans:0},
+  {type:"obj",q:"The final reaction of the Urea Cycle hydrolyzes Arginine into Urea and:",opts:["Citrulline","Aspartate","Ornithine","Fumarate"],ans:2},
+  {type:"obj",q:"Which amino acid donates the SECOND nitrogen atom to form Urea?",opts:["Glutamate","Alanine","Aspartate","Glutamine"],ans:2},
+  {type:"obj",q:"What is the most common hereditary defect of the Urea Cycle (X-linked recessive)?",opts:["CPS-I deficiency","Ornithine Transcarbamylase (OTC) deficiency","Arginase deficiency","G6PD deficiency"],ans:1},
+  {type:"obj",q:"Isocitrate Dehydrogenase is allosterically ACTIVATED by high cellular levels of:",opts:["ATP","NADH","ADP","Succinyl-CoA"],ans:2},
+  {type:"obj",q:"Isocitrate Dehydrogenase is allosterically INHIBITED by high cellular levels of:",opts:["ADP","AMP","ATP and NADH","CoA-SH"],ans:2},
+  {type:"obj",q:"α-Ketoglutarate Dehydrogenase complex requires how many coenzymes?",opts:["1","3","5 (TPP, Lipoate, FAD, NAD⁺, CoA)","7"],ans:2},
+
+  // Sub-Objective Drills
+  {type:"sub",q:"What is the rate-limiting enzyme of cholesterol synthesis?",ans:"hmg-coa reductase",hint:"HMG-CoA Reductase"},
+  {type:"sub",q:"Name the lipoprotein known as 'bad cholesterol'.",ans:"ldl",hint:"LDL"},
+  {type:"sub",q:"Name the lipoprotein known as 'good cholesterol'.",ans:"hdl",hint:"HDL"},
+  {type:"sub",q:"What is the rate-limiting enzyme of fatty acid synthesis?",ans:"acetyl-coa carboxylase",hint:"Acetyl-CoA Carboxylase (ACC)"},
+  {type:"sub",q:"Name the rate-limiting enzyme of the urea cycle.",ans:"carbamoyl phosphate synthetase i",hint:"CPS-I"},
+  {type:"sub",q:"Name the rate-limiting enzyme of the pentose phosphate pathway.",ans:"glucose-6-phosphate dehydrogenase",hint:"G6PD"},
+  {type:"sub",q:"What molecule condenses with Acetyl-CoA in Step 1 of the TCA cycle?",ans:"oxaloacetate",hint:"Oxaloacetate (OAA)"},
+  {type:"sub",q:"Name the enzyme that converts Acetyl-CoA + Oxaloacetate into Citrate.",ans:"citrate synthase",hint:"Citrate Synthase"},
+  {type:"sub",q:"Name the amino acid precursor that donates the 2nd nitrogen in urea.",ans:"aspartate",hint:"Aspartate"},
+  {type:"sub",q:"What final enzyme in the cytosol releases free Urea?",ans:"arginase",hint:"Arginase"},
+  {type:"sub",q:"What organelle stores the first two enzymes of the urea cycle?",ans:"mitochondria",hint:"Mitochondrial matrix"},
+  {type:"sub",q:"What compound inhibits CPT-1 to block fatty acid entry into mitochondria?",ans:"malonyl-coa",hint:"Malonyl-CoA"},
+  {type:"sub",q:"Name the vitamin (B7) required by Acetyl-CoA Carboxylase.",ans:"biotin",hint:"Biotin"},
+  {type:"sub",q:"Name the vitamin (B1) required by Transketolase.",ans:"thiamine",hint:"Thiamine / TPP"},
+  {type:"sub",q:"What hereditary X-linked enzyme deficiency causes favism and hemolytic anemia?",ans:"g6pd deficiency",hint:"G6PD deficiency"},
+  {type:"obj",q:"Primary gastric protease active at pH ~2 is:",opts:["Trypsin","Chymotrypsin","Pepsin","Elastase"],ans:2},
+  {type:"obj",q:"Trypsin preferentially cleaves at:",opts:["Phe, Tyr, Trp","Arg and Lys","Ala, Gly, Ser","Any proline"],ans:1},
+  {type:"obj",q:"Chymotrypsin preferentially cleaves at:",opts:["Arg and Lys","Phe, Tyr, Trp","Only Met","Only Gly"],ans:1},
+  {type:"obj",q:"Zymogens are:",opts:["Active vitamins","Inactive enzyme precursors","DNA fragments","Ketone bodies"],ans:1},
+  {type:"obj",q:"Ubiquitin tags proteins for destruction by the:",opts:["Ribosome","26S proteasome","Golgi only","Mitochondrial matrix only"],ans:1},
+  {type:"obj",q:"The ONLY two purely ketogenic amino acids are:",opts:["Ala and Ser","Lysine and Leucine","Glu and Gln","Gly and Pro"],ans:1},
+  {type:"obj",q:"Amino acid catabolism in mammals occurs mainly in the:",opts:["Skin","Liver","Bone","Lens of eye only"],ans:1},
+  {type:"obj",q:"First step of AA degradation is usually:",opts:["Glycolysis","Deamination (remove amino group)","DNA replication","β-oxidation only"],ans:1},
+  {type:"obj",q:"Pepsin works WHEN/WHERE?",opts:["Small intestine at pH 8","Stomach acid environment (~pH 2)","Blood plasma only","Mitochondria only"],ans:1},
+  {type:"obj",q:"Pancreatic proteases are secreted as zymogens to protect:",opts:["The pancreas from self-digestion","DNA from UV","Bones from calcium","Only RBCs"],ans:0},
+  {type:"sub",q:"Type the two purely ketogenic amino acids (and).",ans:"lysine and leucine",alts:["leucine and lysine","lys & leu","lysine & leucine"],hint:"Both start with L"},
+  {type:"sub",q:"Type the primary stomach protease.",ans:"pepsin",hint:"Pepsin"},
+  {type:"sub",q:"Type the active enzyme from trypsinogen.",ans:"trypsin",hint:"Trypsin"},
+  {type:"sub",q:"Type the complex that degrades ubiquitin-tagged proteins.",ans:"26s proteasome",alts:["proteasome","26s proteosome"],hint:"26S proteasome"},
+  {type:"sub",q:"Type the toxic nitrogen product before urea.",ans:"ammonia",alts:["nh3","ammonium","nh4+"],hint:"Ammonia"}
+];
+
+initFlashcards(FC);
+initQuiz(QUIZ, {mode:'practice', subjectId:'biochemistry2'});
+</script>
+</body>
+</html>
+
+
+
+
+

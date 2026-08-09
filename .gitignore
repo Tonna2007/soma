@@ -1,0 +1,7 @@
+﻿_extracted/
+*.pyc
+.DS_Store
+Thumbs.db
+_chk*.js
+_test*
+_patch*

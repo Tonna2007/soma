@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic Chemistry Arena — KAAF</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-subject="organic_chemistry">
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
+  <a class="nav-back visible" href="index.html">← Lobby</a>
+</nav>
+<div class="container">
+
+  <div class="subj-header">
+    <div class="subj-hdr-icon">⚗️</div>
+    <div>
+      <div class="subj-hdr-title" style="color:#f97316">Organic Chemistry</div>
+      <div class="subj-hdr-sub">KSP 102 · From YOUR Organic study guide · Exam: Tuesday 11 Aug</div>
+      <span class="subj-hdr-badge" style="background:rgba(249,115,22,0.15);color:#fb923c">⚠️ Lecturer: naming alkenes/alkynes + predict reactions · SUB-OBJECTIVE = type exact name (1 typo = fail)</span>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill drills</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs combo</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank · exam mode</span></button>
+  </div>
+
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tabRules')">📖 Naming Rules</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabReactions')">⚡ Reactions</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
+    <button class="tab-btn" data-tab="tabQuiz" onclick="switchTab(this,'tabQuiz')">🎯 Naming Arena</button>
+  </div>
+
+  <!-- RULES -->
+  <div class="tab-pane active" id="tabRules">
+
+    <div class="note-card">
+      <h3>⚗️ THE MASTER PATTERN — Every Organic Name</h3>
+      <div class="hl"><strong>PREFIX + LOCANT + PARENT + SUFFIX</strong><br>
+      PREFIX = substituents attached (e.g. 2-chloro-, 5-methyl-)<br>
+      LOCANT = carbon-chain numbers pinning down WHERE<br>
+      PARENT = how many carbons in the main chain<br>
+      SUFFIX = main functional group (-ane, -ene, -ol, etc.)</div>
+      <p>Four questions every time: <em>How many carbons in the longest chain? What's attached, and where? What functional group? In what order do I write it?</em></p>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Parent Chain Roots — MEMORISE</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>#C</th><th>Root</th><th>Alkane</th><th>Alkene</th><th>Alkyne</th><th>Cycloalkane</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>meth</td><td>methane</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>2</td><td>eth</td><td>ethane</td><td>ethene</td><td>ethyne</td><td>—</td></tr>
+          <tr><td>3</td><td>prop</td><td>propane</td><td>propene</td><td>propyne</td><td>cyclopropane</td></tr>
+          <tr><td>4</td><td>but</td><td>butane</td><td>butene</td><td>butyne</td><td>cyclobutane</td></tr>
+          <tr><td>5</td><td>pent</td><td>pentane</td><td>pentene</td><td>pentyne</td><td>cyclopentane</td></tr>
+          <tr><td>6</td><td>hex</td><td>hexane</td><td>hexene</td><td>hexyne</td><td>cyclohexane</td></tr>
+          <tr><td>7</td><td>hept</td><td>heptane</td><td>heptene</td><td>heptyne</td><td>cycloheptane</td></tr>
+          <tr><td>8</td><td>oct</td><td>octane</td><td>octene</td><td>octyne</td><td>cyclooctane</td></tr>
+          <tr><td>9</td><td>non</td><td>nonane</td><td>nonene</td><td>nonyne</td><td>—</td></tr>
+          <tr><td>10</td><td>dec</td><td>decane</td><td>decene</td><td>decyne</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hl-warn">Memory hook: <strong>Meth-Eth-Prop-But</strong> — just drill it. From 5 up, use the geometry roots: pent=pentagon, hex=hexagon, oct=octagon, dec=decade.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkane Naming — 4 Steps</h3>
+      <ol>
+        <li><strong>Find the LONGEST continuous carbon chain</strong> (it can bend/zig-zag). If two chains tie, pick the one with MORE substituents.</li>
+        <li><strong>Number from the END</strong> that gives the FIRST substituent the LOWEST locant. Tie-break: lowest set at 2nd substituent, then alphabetically.</li>
+        <li><strong>Name every substituent</strong>: alkyl group = parent alkane minus "-ane" + "-yl" (methyl, ethyl, propyl…). Two identical = di-, three = tri-.</li>
+        <li><strong>Assemble alphabetically</strong>: ignore di-/tri-/tetra- when alphabetising. BUT count "iso-" (isopropyl → "i"). No spaces — commas between numbers, hyphens between numbers and letters.</li>
+      </ol>
+      <div class="hl-green">Example: 8C chain + methyl@C2 + ethyl@C5 + methyl@C6 → <strong>5-ethyl-2,6-dimethyloctane</strong> (ethyl before methyl alphabetically)</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkyl Groups (Substituent Names)</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Group</th><th>IUPAC Name</th><th>Abbreviation</th></tr></thead>
+        <tbody>
+          <tr><td>CH₃–</td><td>methyl</td><td>Me</td></tr>
+          <tr><td>CH₃CH₂–</td><td>ethyl</td><td>Et</td></tr>
+          <tr><td>CH₃CH₂CH₂–</td><td>n-propyl</td><td>n-Pr</td></tr>
+          <tr><td>(CH₃)₂CH–</td><td>isopropyl</td><td>i-Pr</td></tr>
+          <tr><td>CH₃CH₂CH₂CH₂–</td><td>n-butyl</td><td>n-Bu</td></tr>
+          <tr><td>(CH₃)₂CHCH₂–</td><td>isobutyl</td><td>i-Bu</td></tr>
+          <tr><td>CH₃CH₂CH(CH₃)–</td><td>sec-butyl</td><td>s-Bu</td></tr>
+          <tr><td>(CH₃)₃C–</td><td>tert-butyl</td><td>t-Bu</td></tr>
+          <tr><td>C₆H₅–</td><td>phenyl</td><td>Ph</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkene Naming — Extra Rules</h3>
+      <ul>
+        <li>Change suffix: "-ane" → <strong>"-ene"</strong> (hexane → hexene)</li>
+        <li><strong>RULE 1:</strong> Number so the C=C double bond gets the LOWEST locant (overrides substituent rule)</li>
+        <li><strong>RULE 2:</strong> Write the LOWER-numbered carbon of the double bond before "-ene" (2-hexene = bond between C2–C3)</li>
+        <li><strong>RULE 3:</strong> Parent chain MUST contain the double bond even if a longer chain exists</li>
+        <li><strong>Diene:</strong> Two C=C bonds → "-adiene" (1,3-butadiene)</li>
+      </ul>
+      <div class="hl-green">Examples: 2-ethyl-1-pentene | 2-methyl-1,3-butadiene (common name: <em>isoprene</em>)</div>
+      <div class="t-wrap"><table>
+        <thead><tr><th>IUPAC</th><th>Common Name</th></tr></thead>
+        <tbody>
+          <tr><td>ethene</td><td>Ethylene</td></tr>
+          <tr><td>propene</td><td>Propylene</td></tr>
+          <tr><td>2-methylpropene</td><td>Isobutylene</td></tr>
+          <tr><td>2-methyl-1,3-butadiene</td><td>Isoprene</td></tr>
+          <tr><td>CH₂=CH– (ethenyl)</td><td>vinyl group</td></tr>
+          <tr><td>CH₂=CHCH₂– (prop-2-en-1-yl)</td><td>allyl group</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkyne Naming</h3>
+      <ul>
+        <li>Contains a C≡C triple bond. Suffix: <strong>"-yne"</strong></li>
+        <li>Same rules as alkenes: number chain from end nearest triple bond</li>
+        <li>Examples: ethyne (acetylene), propyne, but-1-yne, but-2-yne</li>
+        <li>When both C=C and C≡C in one molecule: "-en-yne" (ene before yne, lower locant set wins)</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Cis/Trans and E/Z Nomenclature</h3>
+      <p><strong>Cis:</strong> two SIMILAR groups on the SAME side of the double bond.<br>
+      <strong>Trans:</strong> two similar groups on OPPOSITE sides.<br>
+      ⚠️ Only works cleanly when each alkene carbon has ONE H + ONE other group.</p>
+      <hr style="border-color:var(--border);margin:0.7rem 0">
+      <p><strong>E/Z (CIP Rules)</strong> — works for ANY alkene:</p>
+      <ol>
+        <li>Assign priority to each group on each double-bond carbon: higher atomic number = higher priority (Br &gt; Cl &gt; O &gt; N &gt; C &gt; H)</li>
+        <li>If tied, look one bond further out</li>
+        <li><strong>Z (zusammen = "same"):</strong> two HIGH-priority groups on the SAME side</li>
+        <li><strong>E (entgegen = "opposite"):</strong> two HIGH-priority groups on OPPOSITE sides</li>
+      </ol>
+      <div class="hl-warn">⚠️ Z ≠ cis and E ≠ trans — they often match but not always.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkyl Halide Naming</h3>
+      <ul>
+        <li>Halogens are named as substituents: fluoro-, chloro-, bromo-, iodo-</li>
+        <li>Treated exactly like alkyl groups — no special priority</li>
+        <li>Number from whichever end gives the FIRST substituent the lowest locant (halogen vs alkyl compete equally)</li>
+      </ul>
+      <div class="hl-green">Example: 7C chain + Cl@C2 + methyl@C5 → <strong>2-chloro-5-methylheptane</strong> (chloro before methyl alphabetically)</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Cycloalkane Naming</h3>
+      <ul>
+        <li>Add "cyclo-" before the parent: cyclopropane, cyclobutane, cyclopentane, cyclohexane…</li>
+        <li>One substituent → no locant needed: <strong>methylcyclohexane</strong></li>
+        <li>Two+ substituents → number around ring giving alphabetically-first substituent the lower number</li>
+        <li>Ring vs. chain: MORE carbons = parent. 6-ring + 4C chain → butylcyclohexane. 4-ring + 6C chain → 1-cyclobutylhexane.</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkene Stability Order</h3>
+      <p><strong>More substituted = MORE STABLE</strong> (more alkyl groups around the C=C)</p>
+      <div class="hl">Stability: tetrasubstituted &gt; trisubstituted &gt; disubstituted (trans) &gt; disubstituted (cis) &gt; monosubstituted &gt; unsubstituted (ethylene)</div>
+      <p><strong>Heat of hydrogenation:</strong> More stable alkene → LESS heat released. Less stable → MORE heat. Trans-2-butene releases ~5 kJ/mol LESS than cis-2-butene on hydrogenation to butane.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Common Mistakes Checklist</h3>
+      <ul>
+        <li>❌ Space in name: "2 methyl hexane" — ✅ "2-methylhexane" (one word)</li>
+        <li>❌ Comma between number and letter: "2-3-dimethyl" — ✅ "2,3-dimethyl"</li>
+        <li>❌ Choosing chain that doesn't contain double bond for alkenes</li>
+        <li>❌ Numbering for lowest SUM instead of lowest set digit-by-digit</li>
+        <li>❌ Halogen getting C1 automatically — halogens compete equally with alkyl groups</li>
+        <li>❌ Counting di-/tri- when alphabetising (don't count); but DO count "iso-"</li>
+        <li>❌ Forgetting to write heteroatom H's in skeletal structures (C–H hidden; O–H must be drawn)</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- REACTIONS -->
+  <div class="tab-pane" id="tabReactions">
+
+    <div class="note-card">
+      <h3>⚡ Reaction 1: Halogenation of Alkanes (Free Radical)</h3>
+      <p><strong>Equation:</strong> Alkane + X₂ → Alkyl halide + HX (light hν or heat required)</p>
+      <p>Example: CH₄ + Cl₂ → CH₃Cl + HCl</p>
+      <p><strong>3 Stages:</strong></p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Stage</th><th>What Happens</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Initiation</strong></td><td>Light splits Cl₂ into 2 Cl• radicals (homolytic cleavage)</td><td>Cl₂ → 2 Cl•</td></tr>
+          <tr><td><strong>Propagation</strong></td><td>Cl• abstracts H from alkane → HCl + carbon radical → carbon radical + Cl₂ → alkyl chloride + new Cl•</td><td>CH₄ + Cl• → •CH₃ + HCl; •CH₃ + Cl₂ → CH₃Cl + Cl•</td></tr>
+          <tr><td><strong>Termination</strong></td><td>Two radicals combine → stable molecule (chain ends)</td><td>2 Cl• → Cl₂; Cl• + •CH₃ → CH₃Cl</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚡ Reaction 2: Combustion of Alkanes</h3>
+      <p>Alkane + O₂ → CO₂ + H₂O + <strong>heat</strong></p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Alkane</th><th>Balanced Equation</th></tr></thead>
+        <tbody>
+          <tr><td>Methane</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td></tr>
+          <tr><td>Ethane</td><td>2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O</td></tr>
+          <tr><td>Propane</td><td>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</td></tr>
+          <tr><td>Butane</td><td>2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O</td></tr>
+          <tr><td>Pentane</td><td>C₅H₁₂ + 8O₂ → 5CO₂ + 6H₂O</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚡ Reaction 3: Pyrolysis (Thermal Cracking)</h3>
+      <p><strong>Condition:</strong> 400–600°C, no other reagent</p>
+      <p><strong>Equation:</strong> Alkane → H₂ + smaller alkane + alkene</p>
+      <p>Industrial use: cracking petroleum to make ethene, propene (plastic feedstocks)</p>
+      <div class="hl-warn">This is the ONLY reaction of alkanes that doesn't require a halogen or oxygen.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚡ Bonding Fundamentals</h3>
+      <p><strong>Predicted bonds</strong> = 8 − (valence electrons)</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Atom</th><th>Valence e⁻</th><th>Bonds</th><th>Lone pairs</th></tr></thead>
+        <tbody>
+          <tr><td>C</td><td>4</td><td>4</td><td>0</td></tr>
+          <tr><td>N</td><td>5</td><td>3</td><td>1</td></tr>
+          <tr><td>O</td><td>6</td><td>2</td><td>2</td></tr>
+          <tr><td>F/Cl/Br/I</td><td>7</td><td>1</td><td>3</td></tr>
+          <tr><td>H</td><td>1</td><td>1</td><td>0</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Formal charge</strong> = valence e⁻ − lone pair e⁻ − ½(bonding e⁻)</p>
+    </div>
+
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-pane" id="tabFlash">
+    <div class="fc-wrapper">
+      <div class="fc-counter" id="fcCounter">Card 1 of 25</div>
+      <div class="fc-scene" id="fcScene" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">❓ Question — click to flip</div>
+            <div class="fc-q" id="fcQ">Loading…</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">✅ Answer</div>
+            <div class="fc-a" id="fcA">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <button class="btn btn-primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ (MCQ + Sub-Obj) -->
+  <div class="tab-pane" id="tabQuiz">
+    <div id="modeBanner">Pick a mode above — spelling is the final boss 😈</div>
+    <div id="gameHUD"></div>
+    <div class="hl-warn" style="margin-bottom:1rem">Lecturer format: MCQ + sub-objective. Sub-objective = you TYPE the IUPAC name. One small error can fail the item — train your fingers.</div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta" id="qMeta">Ready</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill" style="width:0%"></div></div>
+      <div id="qCard"></div>
+      <div class="result-box" id="qResult">
+        <div class="result-score" id="resScore"></div>
+        <div class="result-msg" id="resMsg"></div>
+        <button class="btn btn-primary" onclick="startMode('practice', QUIZ, {subjectId:'organic_chemistry'})">🔄 Again</button>
+        <button class="btn" style="margin-left:0.5rem" onclick="startMode('boss', QUIZ, {subjectId:'organic_chemistry'})">👹 Boss</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<footer>From your Organic Chemistry Study Guide · <a href="index.html" style="color:#f97316">← Lobby</a></footer>
+<script src="js/engine.js"></script>
+<script>
+const FC = [
+  {q:"What is the IUPAC suffix for alkanes, alkenes, and alkynes?",a:"-ane (alkane), -ene (alkene), -yne (alkyne)"},
+  {q:"What is the IUPAC name for a 6-carbon straight-chain alkane?",a:"Hexane"},
+  {q:"Name this group: (CH₃)₂CH–",a:"Isopropyl (i-Pr)"},
+  {q:"Name this group: (CH₃)₃C–",a:"tert-butyl (t-Bu)"},
+  {q:"What does the locant in '2-hexene' indicate?",a:"The C=C double bond is between carbons 2 and 3"},
+  {q:"What is cis-2-butene vs trans-2-butene — which is MORE stable?",a:"trans-2-butene is more stable (less steric strain; substituents point away from each other)"},
+  {q:"What does Z mean in E/Z nomenclature?",a:"Z = zusammen = 'same' — two HIGH-priority groups on the SAME side"},
+  {q:"What does E mean in E/Z nomenclature?",a:"E = entgegen = 'opposite' — two HIGH-priority groups on OPPOSITE sides"},
+  {q:"What are the 3 stages of free-radical halogenation?",a:"Initiation → Propagation → Termination"},
+  {q:"What is the product of alkane combustion?",a:"CO₂ + H₂O + heat (energy)"},
+  {q:"What is pyrolysis and what does it produce?",a:"Thermal cracking (400–600°C): alkane → H₂ + smaller alkane + alkene"},
+  {q:"Two identical substituents need what prefix?",a:"di- (e.g. 2,2-dimethyl)"},
+  {q:"Does di-/tri- count when alphabetising substituents?",a:"NO. di-/tri-/tetra- are ignored. But 'iso' DOES count."},
+  {q:"What is the common name for 2-methyl-1,3-butadiene?",a:"Isoprene (building block of natural rubber)"},
+  {q:"What is the common name for ethene?",a:"Ethylene"},
+  {q:"What is the 'vinyl' group in IUPAC?",a:"Ethenyl (CH₂=CH–)"},
+  {q:"When a ring and a chain compete for 'parent', what wins?",a:"Whichever has MORE carbons becomes the parent"},
+  {q:"What is the formal charge formula?",a:"Formal charge = valence e⁻ − lone pair e⁻ − ½(bonding e⁻)"},
+  {q:"In alkene naming, what takes priority for numbering — double bond or substituents?",a:"The C=C double bond ALWAYS wins the numbering decision first"},
+  {q:"How many bonds does carbon always form?",a:"4 bonds (tetravalent)"},
+  {q:"What is 3-methylpentane's parent chain?",a:"Pentane (5 carbons); methyl substituent at C3"},
+  {q:"Name: CH₂=CHCH₂– in IUPAC",a:"Prop-2-en-1-yl (common name: allyl)"},
+  {q:"What halogen substituent names are used?",a:"fluoro-, chloro-, bromo-, iodo-"},
+  {q:"In skeletal structures, are O–H bonds hidden like C–H?",a:"NO. Only C–H bonds are hidden. Heteroatom hydrogens (–OH, –NH) must be drawn explicitly."},
+  {q:"What is the stability order for alkenes?",a:"tetrasubstituted > trisubstituted > disubstituted (trans) > disubstituted (cis) > monosubstituted > unsubstituted"},
+];
+
+const QUIZ = [
+  // MCQ (Objective)
+  {type:"obj",q:"Which suffix indicates an alkene in IUPAC nomenclature?",opts:["–ane","–ene","–yne","–ol"],ans:1},
+  {type:"obj",q:"The root 'hept-' refers to a main carbon chain of how many carbons?",opts:["6","7","8","9"],ans:1},
+  {type:"obj",q:"What determines the PARENT chain in alkene naming?",opts:["The longest chain overall","The chain containing the C=C double bond","The chain with most alkyl groups","The chain with halogens"],ans:1},
+  {type:"obj",q:"Which disubstituted alkene isomer is generally MORE stable?",opts:["Cis","Trans","Both are equal","Depends on temperature"],ans:1},
+  {type:"obj",q:"In E/Z nomenclature based on Cahn-Ingold-Prelog priority rules, 'Z' (zusammen) means:",opts:["High-priority groups on opposite sides","High-priority groups on the same side","Low-priority groups on opposite sides","Triple bond present"],ans:1},
+  {type:"obj",q:"What is the initial stage of free-radical halogenation of alkanes?",opts:["Propagation","Initiation","Termination","Elimination"],ans:1},
+  {type:"obj",q:"What reagent/condition is required to initiate halogenation of alkanes?",opts:["Water","Light (hν) or high heat","Sodium hydroxide","Acid catalyst"],ans:1},
+  {type:"obj",q:"The multiplying prefix used for 3 identical substituents is:",opts:["di-","tri-","tetra-","penta-"],ans:1},
+  {type:"obj",q:"When alphabetising substituents, which prefix IS included in the alphabetical order?",opts:["di-","tri-","iso-","sec-"],ans:2},
+  {type:"obj",q:"Complete combustion of methane yields which products?",opts:["CO + H₂","CO₂ + H₂O","C + H₂O","CH₃OH + H₂"],ans:1},
+  {type:"obj",q:"An alkane containing 4 carbons in its parent chain is named:",opts:["Propane","Butane","Pentane","Ethane"],ans:1},
+  {type:"obj",q:"The alkyl group (CH₃)₃C– is named:",opts:["Isopropyl","sec-butyl","tert-butyl","n-butyl"],ans:2},
+  {type:"obj",q:"In a cycloalkane with only ONE substituent, is a locant number required?",opts:["Yes, always","No, not required","Only for halogens","Only if 6 carbons"],ans:1},
+  {type:"obj",q:"Pyrolysis (thermal cracking) of alkanes occurs at what temperature range?",opts:["100–200°C","400–600°C","800–1000°C","20–25°C"],ans:1},
+  {type:"obj",q:"In IUPAC, how are halogens named as substituents?",opts:["fluoride, chloride, bromide","fluoro, chloro, bromo, iodo","halogeno-","haloalkane-"],ans:1},
+  {type:"obj",q:"Which alkene has the HIGHEST thermodynamic stability?",opts:["Monosubstituted","Disubstituted (cis)","Trisubstituted","Tetrasubstituted"],ans:3},
+  {type:"obj",q:"What heat of hydrogenation value indicates a MORE stable alkene?",opts:["Higher heat released","Lower heat released","Zero heat released","Negative pressure"],ans:1},
+  {type:"obj",q:"What is the common name for 2-methyl-1,3-butadiene?",opts:["Vinyl chloride","Isoprene","Acetylene","Ethylene"],ans:1},
+  {type:"obj",q:"What is the common name for ethene?",opts:["Acetylene","Ethylene","Propylene","Vinyl"],ans:1},
+  {type:"obj",q:"What is the IUPAC ethenyl group commonly called?",opts:["Allyl","Vinyl","Phenyl","Benzyl"],ans:1},
+  {type:"obj",q:"The group CH₂=CHCH₂– is IUPAC prop-2-en-1-yl. What is its common name?",opts:["Vinyl","Allyl","Isopropyl","Isobutyl"],ans:1},
+  {type:"obj",q:"Formal charge formula is:",opts:["Valence e⁻ − lone pair e⁻ − ½(bonding e⁻)","Valence e⁻ + bonding e⁻","Lone pair e⁻ − ½(valence e⁻)","Bonds − lone pairs"],ans:0},
+  {type:"obj",q:"When numbering a carbon chain with both a C=C bond and substituents, which takes priority for lowest number?",opts:["Substituents","The C=C double bond","Halogens","Alkyl groups"],ans:1},
+  {type:"obj",q:"In structural formulas, which hydrogens MUST be drawn explicitly?",opts:["Hydrogens on carbons","Hydrogens on heteroatoms (e.g. –OH, –NH)","Hydrogens on methyl groups","All hydrogens"],ans:1},
+
+  // Sub-Objective (Exact Naming & Reaction Prediction Drills)
+  {type:"sub",q:"Type the IUPAC name for a 7-carbon straight-chain alkane with no branches.",ans:"heptane",hint:"7 carbons = hept + ane"},
+  {type:"sub",q:"Type the IUPAC name: 5-carbon chain, double bond at C1, ethyl group at C2.",ans:"2-ethyl-1-pentene",hint:"2-ethyl + 1-pentene"},
+  {type:"sub",q:"Type the IUPAC name: 4-carbon chain, double bonds at C1 and C3, methyl at C2.",ans:"2-methyl-1,3-butadiene",hint:"Also known as isoprene"},
+  {type:"sub",q:"Type the IUPAC name: 6-carbon ring with one methyl substituent.",ans:"methylcyclohexane",hint:"Single substituent on ring needs no number"},
+  {type:"sub",q:"Type the IUPAC name: 8C chain + methyl@C2 + ethyl@C5 + methyl@C6.",ans:"5-ethyl-2,6-dimethyloctane",hint:"Alphabetical: ethyl before dimethyl"},
+  {type:"sub",q:"Type the IUPAC name: 7C chain + Cl at C2 + methyl at C5.",ans:"2-chloro-5-methylheptane",hint:"chloro before methyl"},
+  {type:"sub",q:"Type the IUPAC name: 6C chain + double bond at C2.",ans:"2-hexene",alts:["hex-2-ene"],hint:"6 carbons + double bond at C2"},
+  {type:"sub",q:"Type the IUPAC name for the substituent CH₃CH₂–",ans:"ethyl",hint:"Ethane minus H"},
+  {type:"sub",q:"Type the IUPAC name for acetylene (HC≡CH).",ans:"ethyne",hint:"2 carbons + triple bond"},
+  {type:"sub",q:"Type the IUPAC name: 3-carbon chain with a C≡C triple bond.",ans:"propyne",hint:"3 carbons + yne"},
+  {type:"sub",q:"Type the IUPAC name: 4-carbon chain with a C≡C triple bond at C1.",ans:"1-butyne",alts:["but-1-yne"],hint:"but-1-yne or 1-butyne"},
+  {type:"sub",q:"Type the IUPAC name: cyclopentane + ethyl@1 + methyl@3.",ans:"1-ethyl-3-methylcyclopentane",hint:"ethyl gets C1 alphabetically"},
+  {type:"sub",q:"Type the IUPAC name: 2-carbon chain with a C=C double bond.",ans:"ethene",hint:"Ethylene = ethene"},
+  {type:"sub",q:"Type the IUPAC name: 3-carbon chain with a C=C double bond.",ans:"propene",hint:"Propylene = propene"},
+  {type:"sub",q:"Predict the inorganic byproduct: CH₄ + Cl₂ / UV light.",ans:"hcl",alts:["hydrogen chloride"],hint:"HCl"},
+  {type:"sub",q:"Predict carbon product: CH₄ + Cl₂ / UV light.",ans:"chloromethane",alts:["ch3cl","methyl chloride"],hint:"CH₃Cl / chloromethane"},
+  {type:"sub",q:"Type IUPAC: 5C straight alkane.",ans:"pentane",hint:"pent + ane"},
+  {type:"sub",q:"Type IUPAC: 6C straight alkane.",ans:"hexane",hint:"hex + ane"},
+  {type:"sub",q:"Type IUPAC: 8C straight alkane.",ans:"octane",hint:"oct + ane"},
+  {type:"sub",q:"Type IUPAC: 4C straight alkane.",ans:"butane",hint:"but + ane"},
+  {type:"sub",q:"Type name for (CH₃)₂CH– group.",ans:"isopropyl",alts:["1-methylethyl"],hint:"isopropyl"},
+  {type:"sub",q:"Type name for (CH₃)₃C– group.",ans:"tert-butyl",alts:["t-butyl","tertiary-butyl","1,1-dimethylethyl"],hint:"tert-butyl"},
+  {type:"sub",q:"Type IUPAC: 5C chain, methyl branch on middle carbon.",ans:"3-methylpentane",hint:"3-methylpentane"},
+  {type:"sub",q:"Type common name of ethene.",ans:"ethylene",hint:"ethylene"},
+  {type:"sub",q:"Type common name of ethyne.",ans:"acetylene",hint:"acetylene"},
+  {type:"sub",q:"Type common name of 2-methyl-1,3-butadiene.",ans:"isoprene",hint:"isoprene"},
+  {type:"sub",q:"Type the 3 free-radical stages in order (use →).",ans:"initiation → propagation → termination",alts:["initiation,propagation,termination","initiation propagation termination"],hint:"Initiation → Propagation → Termination"},
+  {type:"sub",q:"Combustion products of complete alkane burn?",ans:"co2 + h2o",alts:["carbon dioxide and water","co2 and h2o","co2+h2o"],hint:"CO₂ + H₂O (+ heat)"},
+  {type:"sub",q:"Pyrolysis temperature range (°C) for alkanes?",ans:"400-600",alts:["400–600","400 to 600"],hint:"400–600°C"},
+  {type:"sub",q:"Type suffix for triple bond compounds.",ans:"yne",alts:["-yne"],hint:"-yne"},
+  {type:"sub",q:"Type suffix for double bond compounds.",ans:"ene",alts:["-ene"],hint:"-ene"},
+  {type:"sub",q:"Type formal charge formula words: valence minus lone pairs minus half bonding.",ans:"valence - lone pair - 1/2 bonding",alts:["valence electrons - lone pair electrons - 1/2 bonding electrons"],hint:"FC = valence − LP − ½(bonding e⁻)"},
+  {type:"sub",q:"Type IUPAC: 6-ring with TWO methyls separated by one carbon (1,3).",ans:"1,3-dimethylcyclohexane",hint:"1,3-dimethylcyclohexane"},
+  {type:"sub",q:"Type halogen substituent names order F Cl Br I as prefixes.",ans:"fluoro chloro bromo iodo",alts:["fluoro, chloro, bromo, iodo"],hint:"fluoro-, chloro-, bromo-, iodo-"},
+  {type:"sub",q:"Type IUPAC vinyl group modern name.",ans:"ethenyl",alts:["ethenyl group"],hint:"ethenyl (vinyl)"},
+  {type:"obj",q:"Master pattern slots for every organic name:",opts:["Only suffix","PREFIX + LOCANT + PARENT + SUFFIX","Colour + smell","Only molecular weight"],ans:1},
+  {type:"obj",q:"If two chains tie for longest, pick the one with:",opts:["Fewer substituents","MORE substituents","More hydrogens","Fewer branches always"],ans:1},
+  {type:"obj",q:"For alkenes, parent chain MUST:",opts:["Ignore the double bond","Contain the C=C even if a longer chain exists","Always be 6 carbons","Start with halogen"],ans:1},
+  {type:"obj",q:"‘iso-’ when alphabetising substituents:",opts:["Is ignored like di-","COUNTS (isopropyl under i)","Is illegal","Only for rings"],ans:1},
+  {type:"obj",q:"Complete combustion of propane (C₃H₈) needs how many O₂ in the balanced equation C₃H₈ + ?O₂ → 3CO₂ + 4H₂O?",opts:["3","4","5","6"],ans:2},
+  {type:"obj",q:"In free-radical halogenation, light causes:",opts:["Heterolytic water split","Homolytic cleavage of X₂ into radicals","Ionic precipitation","Only melting"],ans:1},
+  {type:"obj",q:"Trans alkenes are generally more stable than cis because:",opts:["They are heavier","Less steric strain (groups farther apart)","They have more H always","They are gases"],ans:1},
+  {type:"obj",q:"CIP priority is based primarily on:",opts:["Alphabetical name","Atomic number (higher = higher priority)","Colour","Smell"],ans:1},
+  {type:"obj",q:"Carbon always forms how many bonds in stable organic molecules (tetravalent)?",opts:["2","3","4","6"],ans:2},
+  {type:"obj",q:"Predicted bonds for oxygen (6 valence e⁻) = 8 − 6 =",opts:["1","2","3","4"],ans:1},
+];
+
+initFlashcards(FC);
+initQuiz(QUIZ, {mode:'practice', subjectId:'organic_chemistry'});
+</script>
+</body>
+</html>
+

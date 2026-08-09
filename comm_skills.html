@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communication Skills — KAAF Study Hub</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-subject="comm_skills">
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
+  <a class="nav-back visible" href="index.html">← Lobby</a>
+</nav>
+<div class="container">
+
+  <div class="subj-header">
+    <div class="subj-hdr-icon">🗣️</div>
+    <div>
+      <div class="subj-hdr-title" style="color:#8b5cf6">Communication Skills</div>
+      <div class="subj-hdr-sub">KAF 109 · Academic Writing & Literary Essays · Exam: Friday, 14 August 2026</div>
+      <span class="subj-hdr-badge" style="background:rgba(139,92,246,0.15);color:#a78bfa">📖 Includes Literature Analysis ("Anowa" & "Second Class Citizen") + Essay Writing</span>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'comm_skills'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill · infinite lives</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'comm_skills'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs · combo farm</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'comm_skills'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'comm_skills'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank</span></button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tabAnowa')">🎭 Novel: "Anowa"</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabAdah')">📖 Novel: "Second Class Citizen"</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabEssay')">✍️ Academic Writing & APA</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabQuiz')">✏️ Practice Quiz</button>
+  </div>
+
+  <!-- ANOWA -->
+  <div class="tab-pane active" id="tabAnowa">
+
+    <div class="note-card">
+      <h3>🎭 "Anowa" by Ama Ata Aidoo — Overview & Plot</h3>
+      <p><strong>Setting:</strong> 1870s Gold Coast (colonial Ghana), after the Bond of 1844.</p>
+      <p><strong>Plot Summary:</strong> Anowa, a headstrong, beautiful young woman from Yebi, rejects all suitors chosen by her parents (Badua & Osam). She insists on marrying Kofi Ako, a man considered weak and lazy by her community. They leave Yebi and start a trading business. Through Anowa's hard work, they grow wealthy. However, Kofi Ako secretly buys enslaved human beings to expand their wealth—a practice Anowa fiercely despises. Their marriage collapses as Kofi Ako becomes impotent and obsessed with material status. When Anowa publicly exposes his impotence, a humiliated Kofi Ako shoots himself, and Anowa drowns herself in the river.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🎭 Key Characters in "Anowa"</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Character</th><th>Role & Traits</th><th>Significance</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Anowa</strong></td>
+            <td>Protagonist; independent, morally upright, rebellious, visionary. Born after 6 priestesses.</td>
+            <td>Refuses traditional female submission; symbol of moral purity resisting slave trade corruption.</td>
+          </tr>
+          <tr>
+            <td><strong>Kofi Ako</strong></td>
+            <td>Anowa's husband; initially lazy, later greedy, materialistic, insecure.</td>
+            <td>Represents African complicity in slavery & materialism; trade of human dignity for money leads to impotence.</td>
+          </tr>
+          <tr>
+            <td><strong>Badua</strong></td>
+            <td>Anowa's mother; conventional, practical, traditional.</td>
+            <td>Wants Anowa to be a "normal woman" (marry, have children, cook); continuously clashes with Anowa.</td>
+          </tr>
+          <tr>
+            <td><strong>Osam</strong></td>
+            <td>Anowa's father; passive, detached.</td>
+            <td>Suggests making Anowa a priestess (Okomfo) to tame her wild spirit.</td>
+          </tr>
+          <tr>
+            <td><strong>The Being-The-Mouth-That-Eats-Salt-And-Pepper</strong></td>
+            <td>The Old Man & Old Woman (Greek Chorus function).</td>
+            <td>Commentators who reflect societal norms, gossip, and moral commentary on the tragedy.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>🎭 Major Themes & Symbols in "Anowa"</h3>
+      <ul>
+        <li><span class="hl"><strong>Complicity in Slavery:</strong> Kofi Ako's wealth built on human enslavement.</span> Anowa views slave trade as an unnatural curse that destroys the soul.</li>
+        <li><span class="hl"><strong>Gender & Female Independence:</strong> Anowa challenges 19th-century Fante patriarchal expectations.</span></li>
+        <li><span class="hl"><strong>Impotence (Literal & Symbolic):</strong> Kofi Ako's physical impotence symbolizes moral decay and loss of manhood</span> brought on by acquiring slaves rather than working with his hands.</li>
+        <li><span class="hl"><strong>Childlessness:</strong> Their failure to produce children symbolizes a barren, corrupt union</span> built on tainted wealth.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- SECOND CLASS CITIZEN -->
+  <div class="tab-pane" id="tabAdah">
+
+    <div class="note-card">
+      <h3>📖 "Second Class Citizen" by Buchi Emecheta — Overview</h3>
+      <p><strong>Setting:</strong> Lagos, Nigeria & London, UK (1960s post-independence era).</p>
+      <p><strong>Plot Summary:</strong> Adah Ofili, an ambitious Nigerian girl, fights against gender bias to obtain an education. She marries Francis Obi because it provides a path to pursue her dreams. Francis moves to London for studies, and Adah later joins him with their children. In London, Adah faces double oppression: racial discrimination in 1960s Britain and severe domestic abuse, control, and laziness from Francis. Despite Francis burning her manuscript ("The Bride Price") and refusing to support her, Adah stays resilient, works as a librarian, earns money, and eventually leaves Francis to forge an independent life for her children.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>📖 Character Comparison & Themes</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Character</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Adah Ofili</strong></td><td>Protagonist; determined, intelligent, resilient African woman fighting double marginalization.</td></tr>
+          <tr><td><strong>Francis Obi</strong></td><td>Adah's husband; lazy, abusive, narrow-minded, accepts "second class citizen" status in UK.</td></tr>
+          <tr><td><strong>Mr. & Mrs. Noble</strong></td><td>Landlords in London representing the compromised African diaspora.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hl"><strong>Core Themes:</strong> Double Colonization (Racism in UK + Patriarchal Oppression at home), Importance of Education, Resilience & Female Self-Determination.</div>
+    </div>
+
+  </div>
+
+  <!-- ACADEMIC WRITING -->
+  <div class="tab-pane" id="tabEssay">
+
+    <div class="note-card">
+      <h3>✍️ 1. Academic Essay Structure</h3>
+      <ul>
+        <li><span class="hl"><strong>Introduction:</strong> Hook + Background Context + <strong>Thesis Statement</strong>.</span> The thesis statement MUST be the final sentence of the introduction, outlining the essay's core argument.</li>
+        <li><span class="hl"><strong>Body Paragraphs (MEAL Plan):</strong>
+          <br>• <strong>M</strong>ain Idea (Topic Sentence)
+          <br>• <strong>E</strong>vidence / Example (Citations, quotes, data)
+          <br>• <strong>A</strong>nalysis (Explanation of how evidence supports the point)
+          <br>• <strong>L</strong>ink (Transition sentence connecting back to thesis)</span></li>
+        <li><span class="hl"><strong>Conclusion:</strong> Restate Thesis (in new words) + Summarize key body points + Final thought/implication. NEVER introduce NEW evidence in the conclusion!</span></li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>✍️ 2. Referencing & APA 7th Edition Rules</h3>
+      <p><strong>In-text Citations:</strong></p>
+      <ul>
+        <li>One author: <code>(Aidoo, 1970)</code> or <code>According to Aidoo (1970)...</code></li>
+        <li>Two authors: <code>(Emecheta &amp; Smith, 2018)</code></li>
+        <li>Three+ authors: <code>(Taylor et al., 2021)</code></li>
+      </ul>
+      <p><strong>Plagiarism Types:</strong> Direct (copy-paste without quotes), Paraphrasing without citation, Self-plagiarism, Patchwork (stitching sources together).</p>
+    </div>
+
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-pane" id="tabFlash">
+    <div class="fc-wrapper">
+      <div class="fc-counter" id="fcCounter">Card 1 of 25</div>
+      <div class="fc-scene" id="fcScene" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">❓ Question — click to flip</div>
+            <div class="fc-q" id="fcQ">Loading…</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">✅ Answer</div>
+            <div class="fc-a" id="fcA">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <button class="btn btn-primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="tab-pane" id="tabQuiz">
+    <div id="modeBanner">Pick a battle mode above 👆</div>
+    <div id="gameHUD"></div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta" id="qMeta">Question 1 of 20 · Score: 0</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill" style="width:0%"></div></div>
+      <div id="qCard"></div>
+      <div class="result-box" id="qResult">
+        <h2>🎉 Quiz Complete!</h2>
+        <div class="result-score" id="resScore"></div>
+        <div class="result-msg" id="resMsg"></div>
+        <button class="btn btn-primary" onclick="startMode('practice', QUIZ, {subjectId:'comm_skills'})">🔄 Retry</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<footer>Communication Skills · KAF 109 · Exam: Friday 14 Aug · <a href="index.html" style="color:#8b5cf6">← Lobby</a></footer>
+<script src="js/engine.js"></script>
+<script>
+const FC = [
+  {q:"Who wrote the play 'Anowa'?",a:"Ama Ata Aidoo"},
+  {q:"Who wrote the novel 'Second Class Citizen'?",a:"Buchi Emecheta"},
+  {q:"What is the setting of 'Anowa'?",a:"1870s Gold Coast (colonial Ghana)"},
+  {q:"Name Anowa's husband.",a:"Kofi Ako"},
+  {q:"What practice by Kofi Ako causes the deep moral rift in their marriage?",a:"Buying and trading enslaved human beings"},
+  {q:"What physical condition of Kofi Ako is exposed at the end of the play?",a:"Impotence"},
+  {q:"How do Kofi Ako and Anowa die?",a:"Kofi Ako shoots himself; Anowa drowns herself in the river."},
+  {q:"Who are Badua and Osam?",a:"Anowa's mother (Badua) and father (Osam)"},
+  {q:"What is the setting of 'Second Class Citizen'?",a:"Lagos, Nigeria and London, UK (1960s)"},
+  {q:"Who is the protagonist of 'Second Class Citizen'?",a:"Adah Ofili"},
+  {q:"What cruel act does Francis do to Adah's manuscript in 'Second Class Citizen'?",a:"He burns her manuscript ('The Bride Price')"},
+  {q:"What does the MEAL plan stand for in academic paragraph writing?",a:"Main idea, Evidence, Analysis, Link"},
+  {q:"Where should a thesis statement ideally be placed in an academic essay?",a:"At the very end of the introductory paragraph"},
+  {q:"How do you cite a work by 3 or more authors in-text in APA 7th edition?",a:"(Author et al., Year)"},
+  {q:"Is it acceptable to introduce brand new evidence in the conclusion of an essay?",a:"NO! Never introduce new evidence in the conclusion."},
+  {q:"What do the Old Man and Old Woman represent in 'Anowa'?",a:"The 'Being-The-Mouth-That-Eats-Salt-And-Pepper' — societal chorus/gossip"},
+  {q:"In 'Second Class Citizen', what job does Adah work in London to support her family?",a:"Librarian"},
+  {q:"What main theme is symbolized by Kofi Ako's impotence?",a:"Moral decay, spiritual emptiness, and loss of true manhood caused by enslaving others."},
+  {q:"What is the term for presenting someone else's ideas as your own without credit?",a:"Plagiarism"},
+  {q:"In the communication process, what converts thoughts into a sendable message?",a:"Encoding (by the Sender)"},
+  {q:"What is any interference that distorts a message called?",a:"Noise"},
+  {q:"What is the receiver's response to a message called?",a:"Feedback"},
+  {q:"What village is Anowa originally from?",a:"Yebi"},
+  {q:"What did Osam suggest doing to Anowa when she was a young girl?",a:"Making her a priestess (Okomfo)"},
+  {q:"What term describes the double oppression of racism and sexism faced by women like Adah?",a:"Double Colonization / Double Marginalization"},
+];
+
+const QUIZ = [
+  {type:"obj",q:"'Anowa' was written by which prominent Ghanaian playwright?",opts:["Efua Sutherland","Ama Ata Aidoo","Buchi Emecheta","Wole Soyinka"],ans:1},
+  {type:"obj",q:"In 'Anowa', what practice by Kofi Ako causes Anowa's deep moral repulsion?",opts:["He stole tribal gold","He bought and traded enslaved human beings","He lied to her father","He bought European clothes"],ans:1},
+  {type:"obj",q:"How does Kofi Ako die after being publicly exposed as impotent?",opts:["Drowns in the river","Dies of fever","Shoots himself","Poisoned by villagers"],ans:2},
+  {type:"obj",q:"How does Anowa die at the end of the play?",opts:["Hangs herself","Shoots herself","Drowns herself in the river","Starves"],ans:2},
+  {type:"obj",q:"In 'Second Class Citizen', Adah Ofili's abusive husband is named:",opts:["Kofi Ako","Francis Obi","Tunde","Okonkwo"],ans:1},
+  {type:"obj",q:"What cruel act does Francis commit against Adah's manuscript 'The Bride Price'?",opts:["Publishes it under his name","Burns it to ashes","Loses it on a train","Sells it to a landlord"],ans:1},
+  {type:"obj",q:"The MEAL plan acronym for academic paragraph structure stands for:",opts:["Main idea, Evidence, Analysis, Link","Topic, Example, Argument, Logic","Message, Emotion, Action, Language","Meaning, Exposition, Assertion, Summary"],ans:0},
+  {type:"obj",q:"In APA 7th edition, how is an in-text citation for 3 or more authors formatted?",opts:["(Smith, Jones, & Taylor, 2020)","(Smith et al., 2020)","(Smith & others, 2020)","(Smith et. al., 2020)"],ans:1},
+  {type:"obj",q:"Where MUST the thesis statement ideally be located in an academic essay?",opts:["First sentence of conclusion","Final sentence of the introductory paragraph","Beginning of first body paragraph","Title page"],ans:1},
+  {type:"obj",q:"What role do the Old Man and Old Woman serve in 'Anowa'?",opts:["Villains","Greek Chorus / Societal commentary ('The Being-The-Mouth-That-Eats-Salt-And-Pepper')","Anowa's aunt and uncle","Priests"],ans:1},
+  {type:"obj",q:"What job does Adah work in London to support her family while Francis studies?",opts:["Teacher","Nurse","Librarian","Secretary"],ans:2},
+  {type:"obj",q:"What village is Anowa originally from?",opts:["Cape Coast","Yebi","Elmina","Kumasi"],ans:1},
+  {type:"obj",q:"What did Anowa's father Osam suggest doing to Anowa when she was young?",opts:["Marrying her off immediately","Making her a priestess (Okomfo)","Sending her to Europe","Making her a trader"],ans:1},
+  {type:"obj",q:"In the communication model, what component refers to converting thoughts into a sendable message?",opts:["Decoding","Encoding","Feedback","Noise"],ans:1},
+  {type:"obj",q:"Any environmental or psychological interference that distorts a message is termed:",opts:["Feedback","Channel","Noise","Decoding"],ans:2},
+  {type:"obj",q:"What is the term for presenting someone else's written work or ideas as your own without citation?",opts:["Paraphrasing","Synthesis","Plagiarism","Analysis"],ans:2},
+
+  // Sub-Objective Drills
+  {type:"sub",q:"What river does Anowa drown herself in?",ans:"river",hint:"Drowns in the river"},
+  {type:"sub",q:"Name the protagonist of Buchi Emecheta's 'Second Class Citizen'.",ans:"adah",hint:"Adah Ofili"},
+  {type:"sub",q:"What is the term for converting an idea into a sendable message?",ans:"encoding",hint:"Encoding"},
+  {type:"sub",q:"Name Anowa's mother.",ans:"badua",hint:"Badua"},
+  {type:"sub",q:"Name Anowa's father.",ans:"osam",hint:"Osam"},
+  {type:"sub",q:"Name Anowa's husband.",ans:"kofi ako",hint:"Kofi Ako"},
+  {type:"sub",q:"Name Adah's husband in Second Class Citizen.",ans:"francis",hint:"Francis Obi"},
+  {type:"sub",q:"What is the title of Adah's manuscript that Francis burned?",ans:"the bride price",hint:"The Bride Price"},
+  {type:"sub",q:"In the MEAL plan, what does 'M' stand for?",ans:"main idea",hint:"Main idea"},
+  {type:"sub",q:"In the MEAL plan, what does 'E' stand for?",ans:"evidence",hint:"Evidence"},
+  {type:"sub",q:"In the MEAL plan, what does 'A' stand for?",ans:"analysis",hint:"Analysis"},
+  {type:"sub",q:"In the MEAL plan, what does 'L' stand for?",ans:"link",hint:"Link"},
+];
+
+initFlashcards(FC);
+initQuiz(QUIZ, {mode:'practice', subjectId:'comm_skills'});
+</script>
+</body>
+</html>
+
+
+
