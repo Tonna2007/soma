@@ -277,8 +277,8 @@ const FC = [
   {q:"What two products are formed by G6PD in the first step of PPP?",a:"6-Phosphoglucono-δ-lactone + NADPH"},
   {q:"Does the Pentose Phosphate Pathway produce or consume ATP directly?",a:"NO. Neither generates nor consumes ATP directly."},
   {q:"Which enzyme deficiency is the most common urea cycle disorder (X-linked)?",a:"Ornithine Transcarbamylase (OTC) deficiency"},
-  {q:"What metabolite condenses with Acetyl-CoA in the first step of the TCA cycle?",a:"Oxaloacetate (OAA)"},
-];
+  {q:"What metabolite condenses with Acetyl-CoA in the first step of the TCA cycle?",a:"Oxaloacetate (OAA)"}
+];;
 
 const QUIZ = [
   {type:"obj",q:"The rate-limiting enzyme of the TCA cycle is:",opts:["Citrate Synthase","Isocitrate Dehydrogenase","α-Ketoglutarate DH","Malate DH"],ans:1},
@@ -306,23 +306,6 @@ const QUIZ = [
   {type:"obj",q:"Isocitrate Dehydrogenase is allosterically ACTIVATED by high cellular levels of:",opts:["ATP","NADH","ADP","Succinyl-CoA"],ans:2},
   {type:"obj",q:"Isocitrate Dehydrogenase is allosterically INHIBITED by high cellular levels of:",opts:["ADP","AMP","ATP and NADH","CoA-SH"],ans:2},
   {type:"obj",q:"α-Ketoglutarate Dehydrogenase complex requires how many coenzymes?",opts:["1","3","5 (TPP, Lipoate, FAD, NAD⁺, CoA)","7"],ans:2},
-
-  // Sub-Objective Drills
-  {type:"sub",q:"What is the rate-limiting enzyme of cholesterol synthesis?",ans:"hmg-coa reductase",hint:"HMG-CoA Reductase"},
-  {type:"sub",q:"Name the lipoprotein known as 'bad cholesterol'.",ans:"ldl",hint:"LDL"},
-  {type:"sub",q:"Name the lipoprotein known as 'good cholesterol'.",ans:"hdl",hint:"HDL"},
-  {type:"sub",q:"What is the rate-limiting enzyme of fatty acid synthesis?",ans:"acetyl-coa carboxylase",hint:"Acetyl-CoA Carboxylase (ACC)"},
-  {type:"sub",q:"Name the rate-limiting enzyme of the urea cycle.",ans:"carbamoyl phosphate synthetase i",hint:"CPS-I"},
-  {type:"sub",q:"Name the rate-limiting enzyme of the pentose phosphate pathway.",ans:"glucose-6-phosphate dehydrogenase",hint:"G6PD"},
-  {type:"sub",q:"What molecule condenses with Acetyl-CoA in Step 1 of the TCA cycle?",ans:"oxaloacetate",hint:"Oxaloacetate (OAA)"},
-  {type:"sub",q:"Name the enzyme that converts Acetyl-CoA + Oxaloacetate into Citrate.",ans:"citrate synthase",hint:"Citrate Synthase"},
-  {type:"sub",q:"Name the amino acid precursor that donates the 2nd nitrogen in urea.",ans:"aspartate",hint:"Aspartate"},
-  {type:"sub",q:"What final enzyme in the cytosol releases free Urea?",ans:"arginase",hint:"Arginase"},
-  {type:"sub",q:"What organelle stores the first two enzymes of the urea cycle?",ans:"mitochondria",hint:"Mitochondrial matrix"},
-  {type:"sub",q:"What compound inhibits CPT-1 to block fatty acid entry into mitochondria?",ans:"malonyl-coa",hint:"Malonyl-CoA"},
-  {type:"sub",q:"Name the vitamin (B7) required by Acetyl-CoA Carboxylase.",ans:"biotin",hint:"Biotin"},
-  {type:"sub",q:"Name the vitamin (B1) required by Transketolase.",ans:"thiamine",hint:"Thiamine / TPP"},
-  {type:"sub",q:"What hereditary X-linked enzyme deficiency causes favism and hemolytic anemia?",ans:"g6pd deficiency",hint:"G6PD deficiency"},
   {type:"obj",q:"Primary gastric protease active at pH ~2 is:",opts:["Trypsin","Chymotrypsin","Pepsin","Elastase"],ans:2},
   {type:"obj",q:"Trypsin preferentially cleaves at:",opts:["Phe, Tyr, Trp","Arg and Lys","Ala, Gly, Ser","Any proline"],ans:1},
   {type:"obj",q:"Chymotrypsin preferentially cleaves at:",opts:["Arg and Lys","Phe, Tyr, Trp","Only Met","Only Gly"],ans:1},
@@ -332,13 +315,8 @@ const QUIZ = [
   {type:"obj",q:"Amino acid catabolism in mammals occurs mainly in the:",opts:["Skin","Liver","Bone","Lens of eye only"],ans:1},
   {type:"obj",q:"First step of AA degradation is usually:",opts:["Glycolysis","Deamination (remove amino group)","DNA replication","β-oxidation only"],ans:1},
   {type:"obj",q:"Pepsin works WHEN/WHERE?",opts:["Small intestine at pH 8","Stomach acid environment (~pH 2)","Blood plasma only","Mitochondria only"],ans:1},
-  {type:"obj",q:"Pancreatic proteases are secreted as zymogens to protect:",opts:["The pancreas from self-digestion","DNA from UV","Bones from calcium","Only RBCs"],ans:0},
-  {type:"sub",q:"Type the two purely ketogenic amino acids (and).",ans:"lysine and leucine",alts:["leucine and lysine","lys & leu","lysine & leucine"],hint:"Both start with L"},
-  {type:"sub",q:"Type the primary stomach protease.",ans:"pepsin",hint:"Pepsin"},
-  {type:"sub",q:"Type the active enzyme from trypsinogen.",ans:"trypsin",hint:"Trypsin"},
-  {type:"sub",q:"Type the complex that degrades ubiquitin-tagged proteins.",ans:"26s proteasome",alts:["proteasome","26s proteosome"],hint:"26S proteasome"},
-  {type:"sub",q:"Type the toxic nitrogen product before urea.",ans:"ammonia",alts:["nh3","ammonium","nh4+"],hint:"Ammonia"}
-];
+  {type:"obj",q:"Pancreatic proteases are secreted as zymogens to protect:",opts:["The pancreas from self-digestion","DNA from UV","Bones from calcium","Only RBCs"],ans:0}
+];;
 
 initFlashcards(FC);
 initQuiz(QUIZ, {mode:'practice', subjectId:'biochemistry2'});

@@ -257,8 +257,8 @@ const FC = [
   {q:"What is a WAN? Give the ultimate example.",a:"Wide Area Network — Example: The Internet"},
   {q:"What device converts digital signals to analog for transmission over telephone lines?",a:"Modem (Modulator-Demodulator)"},
   {q:"What is Ransomware?",a:"Malware that encrypts files and demands a ransom for the decryption key."},
-  {q:"What does DNS stand for and what is its role?",a:"Domain Name System — translates human domain names (google.com) to IP addresses."},
-];
+  {q:"What does DNS stand for and what is its role?",a:"Domain Name System — translates human domain names (google.com) to IP addresses."}
+];;
 
 const QUIZ = [
   {type:"obj",q:"1st Generation computers (1940–1956) used which core technological component?",opts:["Transistors","Vacuum Tubes","Integrated Circuits","Microprocessors"],ans:1},
@@ -280,25 +280,8 @@ const QUIZ = [
   {type:"obj",q:"Which software category directly manages hardware resources and provides a user interface?",opts:["Application Software","System Software / Operating System","Utility Software","Firmware only"],ans:1},
   {type:"obj",q:"Domain Name System (DNS) is responsible for:",opts:["Encrypting network traffic","Translating human domain names (google.com) to IP addresses","Formatting Web pages","Filtering spam emails"],ans:1},
   {type:"obj",q:"What does the 'S' in HTTPS stand for?",opts:["System","Secure","Standard","Server"],ans:1},
-  {type:"obj",q:"The 3 core tenets of computer security in the CIA Triad are:",opts:["Control, Inspection, Access","Confidentiality, Integrity, Availability","Computers, Internet, Algorithms","Code, Interface, Authentication"],ans:1},
-
-  // Sub-Objective Drills
-  {type:"sub",q:"What are the raw, unprocessed facts and figures called before organization?",ans:"data",hint:"Data"},
-  {type:"sub",q:"Name the primary non-volatile memory storing BIOS.",ans:"rom",hint:"ROM"},
-  {type:"sub",q:"What does the 'C' in CPU stand for?",ans:"central",hint:"Central Processing Unit"},
-  {type:"sub",q:"Name the malware disguised as legitimate software.",ans:"trojan",hint:"Trojan horse"},
-  {type:"sub",q:"What network category covers a whole city?",ans:"man",hint:"Metropolitan Area Network"},
-  {type:"sub",q:"What network category covers a single room or office?",ans:"lan",hint:"Local Area Network"},
-  {type:"sub",q:"What network topology uses a single backbone cable?",ans:"bus topology",hint:"Bus topology"},
-  {type:"sub",q:"What malware encrypts files and demands payment for decryption?",ans:"ransomware",hint:"Ransomware"},
-  {type:"sub",q:"Name the fraudulent attempt to steal credentials via fake emails.",ans:"phishing",hint:"Phishing"},
-  {type:"sub",q:"What component of CPU performs addition and logical comparisons?",ans:"alu",hint:"Arithmetic Logic Unit"},
-  {type:"sub",q:"What type of memory serves as a high-speed buffer between CPU and RAM?",ans:"cache",hint:"Cache memory"},
-  {type:"sub",q:"How many bits are in one byte?",ans:"8",hint:"8 bits"},
-  {type:"sub",q:"Name the 1st generation computer technology component.",ans:"vacuum tube",hint:"Vacuum tube"},
-  {type:"sub",q:"Name the 2nd generation computer technology component.",ans:"transistor",hint:"Transistor"},
-  {type:"sub",q:"Name the 3rd generation computer technology component.",ans:"integrated circuit",hint:"Integrated circuit"},
-];
+  {type:"obj",q:"The 3 core tenets of computer security in the CIA Triad are:",opts:["Control, Inspection, Access","Confidentiality, Integrity, Availability","Computers, Internet, Algorithms","Code, Interface, Authentication"],ans:1}
+];;
 
 initFlashcards(FC);
 initQuiz(QUIZ, {mode:'practice', subjectId:'it'});

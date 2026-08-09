@@ -262,7 +262,7 @@
     if (q.type === 'sub') {
       card.innerHTML = `
         ${flavor}
-        <span class="q-type q-type-sub">⌨️ TYPE THE ANSWER · spelling counts</span>
+        <span class="q-type q-type-sub">⌨️ ORGANIC NAMING · type exact IUPAC</span>
         <div class="q-text">${q.q}</div>
         <div class="sub-row">
           <input id="subIn" class="sub-in" placeholder="Type exact answer…" autocomplete="off" spellcheck="false"

@@ -230,8 +230,8 @@ const FC = [
   {q:"What neurotransmitter is released by postganglionic sympathetic fibers?",a:"Norepinephrine (Noradrenaline)"},
   {q:"What neurotransmitter is released by parasympathetic postganglionic fibers?",a:"Acetylcholine (ACh)"},
   {q:"Where does primary nutrient absorption occur in the gastrointestinal tract?",a:"Small Intestine (Jejunum & Duodenum)"},
-  {q:"What cranial nerve carries auditory and vestibular information to the brain?",a:"Cranial Nerve VIII (Vestibulocochlear Nerve)"},
-];
+  {q:"What cranial nerve carries auditory and vestibular information to the brain?",a:"Cranial Nerve VIII (Vestibulocochlear Nerve)"}
+];;
 
 const QUIZ = [
   {type:"obj",q:"In which nephron segment is 100% of filtered glucose and amino acids reabsorbed under normal conditions?",opts:["Loop of Henle","Proximal Convoluted Tubule (PCT)","Distal Convoluted Tubule (DCT)","Collecting Duct"],ans:1},
@@ -255,23 +255,8 @@ const QUIZ = [
   {type:"obj",q:"What causes polyuria and polydipsia in uncontrolled diabetes mellitus?",opts:["Lack of aldosterone","Osmotic diuresis due to unreabsorbed tubular glucose","Excess ADH","High protein intake"],ans:1},
   {type:"obj",q:"Which branch of the autonomic nervous system is responsible for 'Rest and Digest' functions?",opts:["Sympathetic","Parasympathetic","Somatic","Central"],ans:1},
   {type:"obj",q:"What neurotransmitter is released by postganglionic parasympathetic nerve endings?",opts:["Norepinephrine","Epinephrine","Acetylcholine (ACh)","Dopamine"],ans:2},
-  {type:"obj",q:"What neurotransmitter is released by postganglionic sympathetic nerve endings?",opts:["Acetylcholine","Norepinephrine","Serotonin","GABA"],ans:1},
-
-  // Sub-Objective Drills
-  {type:"sub",q:"What is the functional structural unit of the kidney?",ans:"nephron",hint:"Nephron"},
-  {type:"sub",q:"What inner ear fluid-filled structure converts sound waves into nerve impulses?",ans:"cochlea",hint:"Cochlea"},
-  {type:"sub",q:"Name the primary zymogen precursor secreted by stomach chief cells.",ans:"pepsinogen",hint:"Pepsinogen"},
-  {type:"sub",q:"Name the cranial nerve number VIII responsible for hearing and balance.",ans:"vestibulocochlear",hint:"Vestibulocochlear nerve"},
-  {type:"sub",q:"Name the hormone synthesized in the hypothalamus and stored in posterior pituitary that conserves water.",ans:"adh",hint:"ADH / Vasopressin"},
-  {type:"sub",q:"What enzyme released by kidney JG cells initiates Angiotensin I formation?",ans:"renin",hint:"Renin"},
-  {type:"sub",q:"Name the vitamin (B12) absorbed in the terminal ileum with intrinsic factor.",ans:"vitamin b12",hint:"Vitamin B12"},
-  {type:"sub",q:"Name the tube that connects the middle ear to the nasopharynx to equalize air pressure.",ans:"eustachian tube",hint:"Eustachian tube"},
-  {type:"sub",q:"Name the 1st auditory ossicle attached to eardrum.",ans:"malleus",hint:"Malleus"},
-  {type:"sub",q:"Name the 3rd auditory ossicle attached to oval window.",ans:"stapes",hint:"Stapes"},
-  {type:"sub",q:"What stomach acid is secreted by parietal cells?",ans:"hydrochloric acid",hint:"HCl / Hydrochloric acid"},
-  {type:"sub",q:"What ionic pump maintains the -70mV neuronal resting membrane potential?",ans:"na+/k+ atpases",hint:"Na+/K+ ATPase pump"},
-  {type:"sub",q:"What ion influx causes action potential depolarization?",ans:"sodium",hint:"Na+ / Sodium"},
-];
+  {type:"obj",q:"What neurotransmitter is released by postganglionic sympathetic nerve endings?",opts:["Acetylcholine","Norepinephrine","Serotonin","GABA"],ans:1}
+];;
 
 initFlashcards(FC);
 initQuiz(QUIZ, {mode:'practice', subjectId:'human_physiology'});

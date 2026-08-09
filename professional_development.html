@@ -228,8 +228,8 @@ const FC = [
   {q:"Name the 5 Rights of Medication Administration.",a:"Right Patient, Right Drug, Right Dose, Right Route, Right Time"},
   {q:"What secondary stroke prevention drug is indicated for non-valvular atrial fibrillation?",a:"Oral Anticoagulant (Warfarin or DOAC like Apixaban/Rivaroxaban)"},
   {q:"What primary mechanism describes Metformin?",a:"Inhibits hepatic gluconeogenesis and increases peripheral insulin sensitivity"},
-  {q:"What is the standard secondary prevention dose of Aspirin following ischemic stroke?",a:"75 mg to 100 mg daily"},
-];
+  {q:"What is the standard secondary prevention dose of Aspirin following ischemic stroke?",a:"75 mg to 100 mg daily"}
+];;
 
 const QUIZ = [
   {type:"obj",q:"Fasting Plasma Glucose (FPG) diagnostic of diabetes is:",opts:["≥ 5.6 mmol/L","≥ 6.1 mmol/L","≥ 7.0 mmol/L (126 mg/dL)","≥ 11.1 mmol/L"],ans:2},
@@ -256,25 +256,8 @@ const QUIZ = [
   {type:"obj",q:"What standard dose of Aspirin is recommended daily for secondary prevention of ischemic stroke?",opts:["300-600 mg","75-100 mg","10-25 mg","1000 mg"],ans:1},
   {type:"obj",q:"What secondary stroke prevention drug is indicated if the patient has Atrial Fibrillation?",opts:["Aspirin alone","Clopidogrel alone","Oral Anticoagulant (Warfarin/DOAC)","Simvastatin 10mg"],ans:2},
   {type:"obj",q:"What is the Rx symbol on a prescription legally known as?",opts:["Inscription","Subscription","Superscription","Signatura"],ans:2},
-  {type:"obj",q:"Which of the following is NOT one of the 5 Rights of Medication Administration?",opts:["Right Patient","Right Drug","Right Price","Right Dose"],ans:2},
-
-  // Sub-Objective Drills
-  {type:"sub",q:"What does the 'F' stand for in the stroke warning acronym F.A.S.T.?",ans:"face",hint:"Face drooping"},
-  {type:"sub",q:"What does the 'A' stand for in the stroke acronym F.A.S.T.?",ans:"arm",hint:"Arm weakness"},
-  {type:"sub",q:"What does the 'S' stand for in the stroke acronym F.A.S.T.?",ans:"speech",hint:"Speech difficulty"},
-  {type:"sub",q:"What does the 'T' stand for in the stroke acronym F.A.S.T.?",ans:"time",hint:"Time to call emergency"},
-  {type:"sub",q:"What is the primary target organ where Metformin reduces glucose output?",ans:"liver",hint:"Hepatic gluconeogenesis"},
-  {type:"sub",q:"Name the rapid-acting insulin starting with L.",ans:"lispro",hint:"Lispro"},
-  {type:"sub",q:"Name the long-acting basal insulin starting with G.",ans:"glargine",hint:"Glargine (Lantus)"},
-  {type:"sub",q:"What is the legal name for the Rx symbol on a prescription?",ans:"superscription",hint:"Superscription"},
-  {type:"sub",q:"What blood glucose threshold in mmol/L defines hypoglycemia?",ans:"3.9",hint:"3.9 mmol/L"},
-  {type:"sub",q:"What is the time window in hours to give Alteplase in ischemic stroke?",ans:"4.5",hint:"4.5 hours"},
-  {type:"sub",q:"Name the condition caused by unrotated insulin injections.",ans:"lipohypertrophy",hint:"Lipohypertrophy"},
-  {type:"sub",q:"What drug class does Empagliflozin belong to?",ans:"sglt-2 inhibitor",hint:"SGLT-2 inhibitor"},
-  {type:"sub",q:"What drug class does Sitagliptin belong to?",ans:"dpp-4 inhibitor",hint:"DPP-4 inhibitor"},
-  {type:"sub",q:"What drug class does Glibenclamide belong to?",ans:"sulfonylurea",hint:"Sulfonylurea"},
-  {type:"sub",q:"What diagnostic scan rules out brain hemorrhage before giving rt-PA?",ans:"ct scan",hint:"Non-contrast CT scan"},
-];
+  {type:"obj",q:"Which of the following is NOT one of the 5 Rights of Medication Administration?",opts:["Right Patient","Right Drug","Right Price","Right Dose"],ans:2}
+];;
 
 initFlashcards(FC);
 initQuiz(QUIZ, {mode:'practice', subjectId:'professional_development'});
