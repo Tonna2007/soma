@@ -344,13 +344,13 @@
   }
 
   function whyBox(q, extra) {
-    // Always teach: use author why, then hint, then a clear correct-answer restatement
-    let why = q.why || q.hint || '';
+    // Crash-course reason — never "go read notes"
+    let why = q.why || '';
     if (!why && q.type === 'obj' && q.opts && q.ans != null) {
-      why = `The correct option is ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}. Open the Notes tab if this concept is still fuzzy.`;
+      why = `${q.opts[q.ans]} is the standard fact for this question — lock the definition/theorist/number to that exact option.`;
     }
     if (!why && q.type === 'sub') {
-      why = `Exact answer: ${q.ans}. Spelling and hyphenation matter for IUPAC names.`;
+      why = `Write exactly: ${q.ans}. For organic names, every hyphen, comma, and letter can decide pass/fail.`;
     }
     if (extra) why = extra + (why ? ' ' + why : '');
     if (!why) return '';
