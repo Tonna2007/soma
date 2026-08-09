@@ -411,7 +411,19 @@ td strong { color: var(--text); }
 .q-feedback.show { display: block; }
 .q-feedback.correct { background: rgba(16,185,129,0.15); color: var(--green2); }
 .q-feedback.wrong { background: rgba(239,68,68,0.15); color: #fca5a5; }
-.q-feedback .why { margin-top: 0.4rem; font-size: 0.8rem; opacity: 0.9; color: var(--muted); }
+.q-feedback .why {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--r8);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  background: rgba(255,255,255,0.06);
+  border-left: 3px solid var(--cyan);
+  color: var(--text);
+}
+.q-feedback.correct .why { border-left-color: var(--green); }
+.q-feedback.wrong .why { border-left-color: var(--yellow); }
+.q-feedback .why strong { color: var(--cyan); }
 .q-footer { display: flex; justify-content: flex-end; margin-top: 1.1rem; gap: 0.6rem; align-items: center; }
 .q-footer-nav { justify-content: space-between; width: 100%; }
 .q-footer-nav .q-nav-hint {

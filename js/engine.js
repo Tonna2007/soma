@@ -343,6 +343,20 @@
     }
   }
 
+  function whyBox(q, extra) {
+    // Always teach: use author why, then hint, then a clear correct-answer restatement
+    let why = q.why || q.hint || '';
+    if (!why && q.type === 'obj' && q.opts && q.ans != null) {
+      why = `The correct option is ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}. Open the Notes tab if this concept is still fuzzy.`;
+    }
+    if (!why && q.type === 'sub') {
+      why = `Exact answer: ${q.ans}. Spelling and hyphenation matter for IUPAC names.`;
+    }
+    if (extra) why = extra + (why ? ' ' + why : '');
+    if (!why) return '';
+    return `<div class="why"><strong>💡 Why:</strong> ${why}</div>`;
+  }
+
   function pickOpt(i) {
     if (qLog[qIdx] || qAnswered) return; // already answered — review only
     qAnswered = true;
@@ -351,13 +365,14 @@
     const fb = document.getElementById('qFb');
     let feedbackHtml = '';
     let correct = false;
+    const letter = String.fromCharCode(65 + q.ans);
     if (i === q.ans) {
       correct = true;
       gainCombo();
       awardForCorrect();
       sfxCorrect();
       document.querySelectorAll('.opt')[i].classList.add('correct');
-      feedbackHtml = `✅ ${pick(HYPE)}${q.why ? `<div class="why">${q.why}</div>` : ''}`;
+      feedbackHtml = `✅ ${pick(HYPE)}<br><strong>You chose ${letter}. ${q.opts[q.ans]}</strong>${whyBox(q)}`;
       fb.innerHTML = feedbackHtml;
       fb.className = 'q-feedback show correct';
       spawnFloat('+XP');
@@ -368,7 +383,8 @@
       document.querySelectorAll('.opt')[i].classList.add('wrong');
       document.querySelectorAll('.opt')[q.ans]?.classList.add('correct');
       document.getElementById('qCard')?.classList.add('shake');
-      feedbackHtml = `❌ ${pick(ROAST)}<br><strong>Answer: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</strong>${q.why ? `<div class="why">${q.why}</div>` : ''}`;
+      const yours = String.fromCharCode(65 + i);
+      feedbackHtml = `❌ ${pick(ROAST)}<br><strong>You chose ${yours}. Correct: ${letter}. ${q.opts[q.ans]}</strong>${whyBox(q)}`;
       fb.innerHTML = feedbackHtml;
       fb.className = 'q-feedback show wrong';
     }
@@ -400,7 +416,7 @@
       awardForCorrect();
       sfxCorrect();
       inp.classList.add('ok');
-      feedbackHtml = `✅ ${pick(HYPE)} Spelling locked in.${q.why ? `<div class="why">${q.why}</div>` : ''}`;
+      feedbackHtml = `✅ ${pick(HYPE)} Spelling locked in.<br><strong>Answer: ${q.ans}</strong>${whyBox(q)}`;
       fb.innerHTML = feedbackHtml;
       fb.className = 'q-feedback show correct';
       spawnFloat('+XP');
@@ -410,7 +426,7 @@
       sfxWrong();
       inp.classList.add('bad');
       document.getElementById('qCard')?.classList.add('shake');
-      feedbackHtml = `❌ ${pick(ROAST)}<br>Correct: <strong style="font-family:monospace">${q.ans}</strong>${q.hint ? `<br><small>💡 ${q.hint}</small>` : ''}`;
+      feedbackHtml = `❌ ${pick(ROAST)}<br>You typed: <em>${escapeAttr(typed)}</em><br>Correct: <strong style="font-family:monospace">${q.ans}</strong>${whyBox(q)}`;
       fb.innerHTML = feedbackHtml;
       fb.className = 'q-feedback show wrong';
     }
