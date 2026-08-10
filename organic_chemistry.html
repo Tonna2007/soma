@@ -17,8 +17,8 @@
     <div class="subj-hdr-icon">⚗️</div>
     <div>
       <div class="subj-hdr-title" style="color:#f97316">Organic Chemistry</div>
-      <div class="subj-hdr-sub">KSP 102 · From YOUR Organic study guide · Exam: Tuesday 11 Aug</div>
-      <span class="subj-hdr-badge" style="background:rgba(249,115,22,0.15);color:#fb923c">⚠️ Lecturer: naming alkenes/alkynes + predict reactions · SUB-OBJECTIVE naming only: type exact IUPAC (1 typo can fail)</span>
+      <div class="subj-hdr-sub">KSP 102 · Naming + Alkanes/Alkenes + Alcohols &amp; Phenols (Mr. Otabil) · Exam: Tuesday 11 Aug</div>
+      <span class="subj-hdr-badge" style="background:rgba(249,115,22,0.15);color:#fb923c">⚠️ Naming alkenes/alkynes + alcohols/phenols + reactions · SUB-OBJECTIVE: type exact IUPAC (1 typo can fail)</span>
     </div>
   </div>
 
@@ -32,6 +32,7 @@
 
   <div class="tab-bar">
     <button class="tab-btn active" onclick="switchTab(this,'tabRules')">📖 Naming Rules</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabAlcohols')">🍷 Alcohols &amp; Phenols</button>
     <button class="tab-btn" onclick="switchTab(this,'tabReactions')">⚡ Reactions</button>
     <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
     <button class="tab-btn" data-tab="tabQuiz" onclick="switchTab(this,'tabQuiz')">🎯 Naming Arena</button>
@@ -190,6 +191,149 @@
 
   </div>
 
+  <!-- ALCOHOLS & PHENOLS (from ALCOHOLS & PHENOLS.pdf · Mr. Otabil · KSP 102) -->
+  <div class="tab-pane" id="tabAlcohols">
+
+    <div class="hl" style="margin-bottom:1rem">From your lecture: <strong>ALCOHOLS &amp; PHENOLS</strong> (KSP 102 · Mr. Otabil). Alcohols = OH on saturated C; Phenols = OH on benzene ring.</div>
+
+    <div class="note-card">
+      <h3>🍷 What Are Alcohols &amp; Phenols?</h3>
+      <ul>
+        <li><strong>Alcohols:</strong> OH group connected to a <em>saturated</em> carbon (alkyl group R–OH). Important solvents &amp; synthesis intermediates.</li>
+        <li><strong>Phenols:</strong> OH group connected to a carbon in a <em>benzene ring</em> (Ar–OH). Parent compound: phenol, C₆H₅OH.</li>
+        <li>Both can be viewed as organic derivatives of <strong>water</strong> (H–OH → R–OH or Ar–OH). Common functional group: <strong>hydroxyl (–OH)</strong>.</li>
+      </ul>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Name</th><th>Formula</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Methanol (methyl alcohol)</td><td>CH₃OH</td><td>Solvent, fuel additive; produced in large quantities</td></tr>
+          <tr><td>Ethanol (ethyl alcohol)</td><td>CH₃CH₂OH</td><td>Solvent, fuel, beverage</td></tr>
+          <tr><td>Phenol (“phenyl alcohol”)</td><td>C₆H₅OH</td><td>Names the whole phenol class</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Classification of Alcohols (1° / 2° / 3°)</h3>
+      <p>Class depends on how many alkyl groups are bonded to the <strong>carbinol carbon</strong> (the C that carries the –OH):</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Class</th><th>Alkyl groups on carbinol C</th><th>General form</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primary (1°)</strong></td><td>1 alkyl group</td><td>R–CH₂OH</td></tr>
+          <tr><td><strong>Secondary (2°)</strong></td><td>2 alkyl groups</td><td>R₂CHOH</td></tr>
+          <tr><td><strong>Tertiary (3°)</strong></td><td>3 alkyl groups</td><td>R₃COH</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hl-warn">Carbinol carbon = the carbon atom bearing the OH. Count alkyl groups on <em>that</em> carbon only.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Naming Alcohols — Common &amp; IUPAC</h3>
+      <p><strong>Common names:</strong> alkyl group + “alcohol” → methyl alcohol, ethyl alcohol, isopropyl alcohol.</p>
+      <p><strong>IUPAC rules:</strong></p>
+      <ol>
+        <li>Select the longest continuous chain that <strong>contains the –OH</strong>. Drop –e of the parent alkane → add suffix <strong>–ol</strong> (ethane → ethanol).</li>
+        <li>Number the chain so –OH gets the <strong>lowest possible number</strong>.</li>
+        <li>Name side chains alphabetically with locants. The OH position is given (often at the end of the name in older style, or as a locant before -ol).</li>
+        <li><strong>Cyclic alcohols:</strong> numbering always starts at the carbon bearing the –OH (that carbon is C1).</li>
+        <li>If both –OH and C=C / C≡C are present: <strong>–OH wins</strong> the lower number. Include both the hydroxyl and the unsaturation in the name if possible.</li>
+        <li><strong>Two OH groups:</strong> parent + <strong>-diol</strong>. <strong>Three:</strong> <strong>-triol</strong>. Two OH on adjacent carbons = <strong>1,2-glycols</strong>. More than three OH → <strong>polyols</strong>.</li>
+      </ol>
+      <div class="hl-green">Examples: methanol, ethanol, 2-propanol (isopropyl alcohol), cyclohexanol, ethane-1,2-diol (ethylene glycol)</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Naming Phenols</h3>
+      <ul>
+        <li>Generally named as derivatives of the parent <strong>phenol</strong>.</li>
+        <li>Important hydroxy-substituted phenols also have common names (e.g. catechol, resorcinol, hydroquinone, cresols — know lecturer’s list if given).</li>
+        <li>Substituted phenols: number ring positions; OH of phenol is position 1 when used as parent.</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Physical Properties</h3>
+      <ul>
+        <li>Simplest alcohol (methanol) is liquid at room temperature. <strong>Lower alcohols are completely miscible with water.</strong></li>
+        <li>As carbon chain grows → water solubility <strong>decreases</strong> (nonpolar alkyl dominates).</li>
+        <li>Boiling points ↑ with molecular weight; ↓ with branching (straight-chain isomers have more surface → higher b.p. than branched).</li>
+        <li><strong>Hydrogen bonding:</strong> δ+ H of one OH attracted to lone pair on O of another molecule → high b.p. vs alkanes; explains water solubility of lower alcohols.</li>
+        <li>Phenol: colorless crystalline low-melting solid, high b.p., moderately water-soluble.</li>
+      </ul>
+      <div class="hl">Key difference alcohol vs phenol physically/chemically stressed in lecture: <strong>acidity of phenols</strong>.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Acidity &amp; Basicity</h3>
+      <ul>
+        <li>Alcohols/phenols are <strong>weakly acidic and weakly basic</strong>.</li>
+        <li>Alcohols are weak Brønsted bases → protonated by strong acids → <strong>oxonium ions ROH₂⁺</strong>.</li>
+        <li>Can transfer a proton to water (very slightly) → H₃O⁺ + <strong>alkoxide RO⁻</strong> or <strong>phenoxide ArO⁻</strong>.</li>
+        <li>Simple alcohols ≈ as acidic as water. Alkyl groups make alcohol a <strong>weaker acid</strong>. Steric effects matter (solvation of alkoxide).</li>
+        <li><strong>Inductive effects:</strong> electron-withdrawing groups → stronger acid (stabilize RO⁻).</li>
+        <li><strong>Phenols are more acidic than alcohols</strong> because the <strong>phenoxide ion is resonance-stabilized</strong> — negative charge delocalized into the benzene ring. Cyclohexanol’s conjugate base cannot do this.</li>
+        <li><strong>Substituted phenols:</strong> e-withdrawing substituent → more acidic; e-donating → less acidic.</li>
+        <li><strong>Nitro-phenols:</strong> NO₂ at ortho/para → much stronger acids. <strong>2,4,6-trinitrophenol pKₐ ≈ 0.6</strong> (very strong acid for a phenol).</li>
+      </ul>
+      <div class="hl-warn">Exam hook: Why is phenol more acidic than cyclohexanol? → resonance stabilization of phenoxide.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Preparation of Alcohols</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Method</th><th>What happens</th><th>Key rule</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A. Hydration of alkenes</strong></td><td>H₂O + C=C with acid catalyst (H⁺)</td><td><strong>Markovnikov</strong> addition. Cannot make 1° alcohols this way except ethanol.</td></tr>
+          <tr><td><strong>B. Hydroboration–oxidation</strong></td><td>B₂H₆ then alkaline H₂O₂</td><td>Net anti-Markovnikov addition of H₂O across C=C</td></tr>
+          <tr><td><strong>C. Reduction of carbonyls</strong></td><td>Adds equivalent of H₂ to C=O</td><td>Carbonyl → alcohol (useful in synthesis)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Alcohols are central in synthesis: many compounds → alcohols, and the OH can be converted into many other functional groups.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Reactions of Alcohols — Two Sites</h3>
+      <p>Reactions occur either (1) at the carbon of the <strong>C–O</strong> bond, or (2) at the proton of the <strong>O–H</strong> bond.</p>
+      <p><strong>1. Dehydration → alkenes</strong> (loss of OH + H from neighboring C–H → π bond)</p>
+      <ul>
+        <li><strong>Acid-catalyzed:</strong> 3° alcohols dehydrate readily; 2° need harsh conditions (~75% H₂SO₄, 100°C); 1° need very harsh conditions (often impractical). Reactivity tracks carbocation stability.</li>
+        <li><strong>POCl₃ / pyridine:</strong> dehydrates 2° and 3° alcohols at low temperature.</li>
+      </ul>
+      <p><strong>2. Conversion to alkyl halides</strong></p>
+      <ul>
+        <li>OH replaced by Cl, Br, or I (not F from alcohols typically).</li>
+        <li>3° alcohols: HCl or HBr at low temperature.</li>
+        <li>1° (and often 2°): resistant to simple acid alone → use <strong>SOCl₂</strong> or <strong>PBr₃</strong> (SN2).</li>
+        <li>Rate with HX: <strong>3° &gt; 2° &gt; 1°</strong>.</li>
+      </ul>
+      <p><strong>3. Lucas test</strong> (distinguish 1° / 2° / 3° alcohols)</p>
+      <ul>
+        <li>Alcohol + conc. HCl + <strong>ZnCl₂</strong> (catalyst) at room temperature.</li>
+        <li>Alkyl chloride is insoluble → cloudiness, then layer separates.</li>
+        <li><strong>3°:</strong> almost immediately · <strong>2°:</strong> ~5 minutes · <strong>1°:</strong> no reaction under these conditions.</li>
+      </ul>
+      <p><strong>4. Oxidation</strong> (KMnO₄, CrO₃, Na₂Cr₂O₇, or selective reagents)</p>
+      <ul>
+        <li><strong>1° alcohols:</strong> → aldehyde with <strong>PCC</strong> (in CH₂Cl₂); stronger oxidants (KMnO₄, dichromate) often go all the way to <strong>carboxylic acid</strong>.</li>
+        <li><strong>2° alcohols:</strong> → ketone (e.g. Na₂Cr₂O₇ / acetic acid; PCC for sensitive alcohols).</li>
+        <li><strong>3° alcohols:</strong> generally do not oxidize easily (no H on carbinol C).</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Exam Checklist — Alcohols &amp; Phenols</h3>
+      <ul>
+        <li>Define alcohol vs phenol; classify 1°/2°/3°</li>
+        <li>IUPAC: -ol, OH lowest number, cyclic OH = C1, OH beats C=C for numbering</li>
+        <li>H-bonding → high b.p. + water solubility of lower alcohols</li>
+        <li>Phenol more acidic than alcohol (resonance of phenoxide)</li>
+        <li>Lucas test times; Markovnikov vs anti-Markovnikov prep</li>
+        <li>Dehydration ease: 3° &gt; 2° &gt; 1°; oxidation products of 1° vs 2°</li>
+      </ul>
+    </div>
+
+  </div>
+
   <!-- REACTIONS -->
   <div class="tab-pane" id="tabReactions">
 
@@ -292,7 +436,7 @@
   </div>
 
 </div>
-<footer>From your Organic Chemistry Study Guide · <a href="index.html" style="color:#f97316">← Lobby</a></footer>
+<footer>From your Organic study guide + ALCOHOLS &amp; PHENOLS.pdf (Mr. Otabil) · <a href="index.html" style="color:#f97316">← Lobby</a></footer>
 <script src="js/engine.js"></script>
 <script>
 const FC = [
@@ -321,6 +465,19 @@ const FC = [
   {q:"What halogen substituent names are used?",a:"fluoro-, chloro-, bromo-, iodo-"},
   {q:"In skeletal structures, are O–H bonds hidden like C–H?",a:"NO. Only C–H bonds are hidden. Heteroatom hydrogens (–OH, –NH) must be drawn explicitly."},
   {q:"What is the stability order for alkenes?",a:"tetrasubstituted > trisubstituted > disubstituted (trans) > disubstituted (cis) > monosubstituted > unsubstituted"},
+  // Alcohols & Phenols (Mr. Otabil lecture)
+  {q:"What is the difference between an alcohol and a phenol?",a:"Alcohol: OH on a saturated (alkyl) carbon. Phenol: OH attached to a benzene ring carbon."},
+  {q:"How are primary, secondary, and tertiary alcohols classified?",a:"By number of alkyl groups on the carbinol carbon (C bearing OH): 1°, 2°, 3° = 1, 2, or 3 alkyl groups."},
+  {q:"IUPAC suffix for alcohols? How is the chain numbered?",a:"Suffix -ol (drop -e of alkane). Number so OH gets the lowest possible locant."},
+  {q:"If a molecule has both OH and C=C, which gets the lower number?",a:"The –OH group takes preference over the double/triple bond for the lower number."},
+  {q:"Why do lower alcohols have high boiling points and dissolve in water?",a:"Hydrogen bonding: δ+ H of OH attracts lone pairs on O of another molecule or of water."},
+  {q:"Why are phenols more acidic than alcohols?",a:"Phenoxide ion is resonance-stabilized — negative charge delocalized into the benzene ring. Alkoxides cannot do this."},
+  {q:"What does the Lucas test distinguish, and what are the reagents?",a:"Distinguishes 1°/2°/3° alcohols. Reagents: conc. HCl + ZnCl₂ at room temperature."},
+  {q:"Lucas test times: 1° vs 2° vs 3°?",a:"3° almost immediate cloudiness; 2° ~5 minutes; 1° no reaction under Lucas conditions."},
+  {q:"Hydration of alkenes vs hydroboration–oxidation — regiochemistry?",a:"Acid hydration = Markovnikov. Hydroboration–oxidation = anti-Markovnikov addition of H₂O."},
+  {q:"Oxidation products: primary vs secondary alcohols?",a:"1° → aldehyde (PCC) or carboxylic acid (strong oxidant). 2° → ketone. 3° generally do not oxidize easily."},
+  {q:"Acid-catalyzed dehydration: which alcohols react most readily?",a:"Tertiary > secondary > primary (tracks carbocation stability). 1° often impractical."},
+  {q:"pKa of 2,4,6-trinitrophenol (picric acid) is about?",a:"≈ 0.6 — a very strong acid for a phenol (NO₂ groups stabilize phenoxide)."},
 ];
 
 const QUIZ = [
@@ -396,6 +553,46 @@ const QUIZ = [
   {type:"obj",q:"CIP priority is based primarily on:",opts:["Alphabetical name","Atomic number (higher = higher priority)","Colour","Smell"],ans:1,why:"CIP priority: higher atomic number atom attached to the double-bond carbon ranks higher (Br > Cl > O > C > H)."},
   {type:"obj",q:"Carbon always forms how many bonds in stable organic molecules (tetravalent)?",opts:["2","3","4","6"],ans:2,why:"Carbon is tetravalent in ordinary organic molecules: it forms 4 bonds."},
   {type:"obj",q:"Predicted bonds for oxygen (6 valence e⁻) = 8 − 6 =",opts:["1","2","3","4"],ans:1,why:"Rule of thumb: bonds ≈ 8 − valence e⁻. Oxygen has 6 valence e⁻ → typically 2 bonds + 2 lone pairs."},
+
+  // —— Alcohols & Phenols (from ALCOHOLS & PHENOLS.pdf · Mr. Otabil) ——
+  {type:"obj",q:"An alcohol has an OH group attached to which type of carbon?",opts:["A carbon in a benzene ring only","A saturated (alkyl) carbon","Only a carbonyl carbon","Only a triple-bond carbon"],ans:1,why:"Alcohols: OH on a saturated C (R–OH). Phenols: OH on an aromatic ring carbon (Ar–OH)."},
+  {type:"obj",q:"A phenol has an OH group attached to:",opts:["Any alkyl chain","A carbon in a benzene ring","Only methane","Only a cyclohexane ring"],ans:1,why:"Phenols = OH connected to a carbon of a benzene ring. Parent compound: phenol, C₆H₅OH."},
+  {type:"obj",q:"Classification of alcohols (1°, 2°, 3°) depends on the number of alkyl groups on the:",opts:["Oxygen atom","Carbinol carbon (C bearing the OH)","Farthest methyl group","Benzene ring only"],ans:1,why:"Primary/secondary/tertiary alcohols: count alkyl groups bonded to the carbinol carbon — the C that carries the –OH."},
+  {type:"obj",q:"IUPAC naming of alcohols: the parent chain must contain the OH, and the suffix is:",opts:["-ane","-ene","-ol","-one"],ans:2,why:"Drop the -e of the parent alkane and add -ol (ethanol, propanol). Number so OH gets the lowest locant."},
+  {type:"obj",q:"When both an OH group and a C=C double bond are present, which gets priority for the lower number?",opts:["The double bond always","The –OH group","Whichever is alphabetically first","Neither — random"],ans:1,why:"–OH takes preference over C=C or C≡C for the lower number. Include both features in the name when possible."},
+  {type:"obj",q:"For cyclic alcohols, numbering always starts at:",opts:["The methyl substituent","The carbon bearing the –OH","Any random carbon","The largest substituent only"],ans:1,why:"In cyclic alcohols, the carbon with the OH is C1 — numbering starts there."},
+  {type:"obj",q:"Two hydroxyl groups on a molecule use which IUPAC suffix style?",opts:["-ol only","-diol","-ene","-al"],ans:1,why:"Two OH → -diol; three → -triol. Adjacent 1,2-diols are often called 1,2-glycols. Many OH → polyols."},
+  {type:"obj",q:"Lower alcohols dissolve in water mainly because of:",opts:["Ionic bonds only","Hydrogen bonding with water","Being nonpolar gases","Metallic bonding"],ans:1,why:"Polar O–H forms H-bonds with water. As the alkyl chain grows, solubility falls because the nonpolar part dominates."},
+  {type:"obj",q:"Compared with similar alkanes, alcohols have higher boiling points mainly due to:",opts:["Colour","Intermolecular hydrogen bonding","Being lighter always","Having no oxygen"],ans:1,why:"H-bonding between alcohol molecules holds them together → elevated boiling point vs alkanes of similar mass."},
+  {type:"obj",q:"Why is phenol more acidic than a typical alcohol (e.g. cyclohexanol)?",opts:["Phenol has more carbons","The phenoxide ion is resonance-stabilized into the benzene ring","Alcohols cannot lose H ever","Phenol has no oxygen"],ans:1,why:"Phenoxide ArO⁻ delocalizes the negative charge by resonance into the ring. Alkoxide RO⁻ cannot — so phenols are stronger acids."},
+  {type:"obj",q:"Electron-withdrawing substituents on a phenol make it:",opts:["Less acidic","More acidic","Nonpolar only","Unable to dissolve"],ans:1,why:"E-withdrawing groups stabilize the phenoxide conjugate base → stronger acid. E-donating groups make phenols less acidic."},
+  {type:"obj",q:"The approximate pKₐ of 2,4,6-trinitrophenol is:",opts:["16","10","0.6","14"],ans:2,why:"Ortho/para nitro groups greatly increase phenol acidity. 2,4,6-trinitrophenol pKₐ ≈ 0.6 — a very strong acid for a phenol."},
+  {type:"obj",q:"Acid-catalyzed hydration of alkenes follows which regiochemistry?",opts:["Anti-Markovnikov only","Markovnikov’s rule","No rule","Always 1° alcohols only"],ans:1,why:"H⁺/H₂O addition to C=C is Markovnikov. Primary alcohols (except ethanol) are not generally made this way."},
+  {type:"obj",q:"Hydroboration–oxidation of an alkene gives net addition of water that is:",opts:["Markovnikov","Anti-Markovnikov","No addition","Only free-radical"],ans:1,why:"B₂H₆ then alkaline H₂O₂ → anti-Markovnikov hydration of the alkene."},
+  {type:"obj",q:"Lucas reagent is concentrated HCl plus which catalyst?",opts:["NaOH","ZnCl₂","FeCl₃ only","Pt metal"],ans:1,why:"Lucas test: alcohol + conc. HCl + ZnCl₂ at room temperature. Cloudiness = alkyl chloride forming (insoluble)."},
+  {type:"obj",q:"In the Lucas test, which class of alcohol reacts almost immediately?",opts:["Primary","Secondary","Tertiary","None of them"],ans:2,why:"3° alcohols → almost immediate cloudiness. 2° ~5 minutes. 1° — no reaction under Lucas conditions."},
+  {type:"obj",q:"Acid-catalyzed dehydration of alcohols to alkenes is easiest for:",opts:["Primary alcohols","Secondary alcohols","Tertiary alcohols","Methanol only"],ans:2,why:"Reactivity: 3° >> 2° > 1° (carbocation intermediate). 3° dehydrate readily; 1° need very harsh conditions."},
+  {type:"obj",q:"Oxidation of a secondary alcohol typically yields a:",opts:["Carboxylic acid only","Ketone","Alkane","Alkyne"],ans:1,why:"2° alcohols oxidize to ketones (e.g. Na₂Cr₂O₇). 1° → aldehyde (PCC) or carboxylic acid (strong oxidants)."},
+  {type:"obj",q:"Which reagent selectively oxidizes a primary alcohol to an aldehyde (not carboxylic acid)?",opts:["Hot KMnO₄ always","PCC (pyridinium chlorochromate) in CH₂Cl₂","Concentrated HCl only","NaBH₄ only"],ans:1,why:"PCC in dichloromethane stops at the aldehyde. Stronger oxidants (KMnO₄, dichromate) often go to carboxylic acid."},
+  {type:"obj",q:"Conversion of 1° alcohols to alkyl chlorides often uses SOCl₂ because they are:",opts:["Always gases","Resistant to simple HX compared with 3° alcohols","More acidic than phenols always","Unable to form C–O bonds"],ans:1,why:"3° alcohols react readily with HCl/HBr. 1° (and many 2°) need SOCl₂ or PBr₃ (SN2-type conversion)."},
+  {type:"obj",q:"Alcohols can act as weak bases and be protonated by strong acids to give:",opts:["Carbanions","Oxonium ions ROH₂⁺","Only free radicals","Alkynes"],ans:1,why:"Weak Brønsted bases: ROH + H⁺ → ROH₂⁺ (oxonium ion). They are also weakly acidic → RO⁻ or ArO⁻ + H₃O⁺."},
+  {type:"obj",q:"As the carbon chain of an alcohol gets longer, water solubility generally:",opts:["Increases forever","Decreases","Stays identical always","Becomes ionic"],ans:1,why:"Longer nonpolar alkyl portion dominates; H-bonding of one OH is not enough → solubility in water decreases."},
+
+  {type:"sub",q:"Type the IUPAC name for CH₃OH.",ans:"methanol",alts:["methyl alcohol"],hint:"1C + ol",why:"CH₃OH = methanol (common: methyl alcohol)."},
+  {type:"sub",q:"Type the IUPAC name for CH₃CH₂OH.",ans:"ethanol",alts:["ethyl alcohol"],hint:"2C + ol",why:"CH₃CH₂OH = ethanol (common: ethyl alcohol)."},
+  {type:"sub",q:"Type the IUPAC suffix used for alcohols (letters only, no dash).",ans:"ol",alts:["-ol"],hint:"-ol",why:"IUPAC alcohols end in -ol (drop -e of alkane + ol)."},
+  {type:"sub",q:"Type the class of alcohol with THREE alkyl groups on the carbinol carbon (word or 3°).",ans:"tertiary",alts:["3°","3","tertiary alcohol"],hint:"tertiary / 3°",why:"3 alkyl groups on carbinol C → tertiary (3°) alcohol."},
+  {type:"sub",q:"Type the class of alcohol with ONE alkyl group on the carbinol carbon.",ans:"primary",alts:["1°","1","primary alcohol"],hint:"primary / 1°",why:"1 alkyl group on carbinol C → primary (1°) alcohol R–CH₂OH."},
+  {type:"sub",q:"Lucas test: type the catalyst formula mixed with conc. HCl.",ans:"zncl2",alts:["ZnCl₂","zinc chloride","zncl₂"],hint:"ZnCl₂",why:"Lucas reagent = conc. HCl + ZnCl₂."},
+  {type:"sub",q:"Type the product functional group when a 2° alcohol is oxidized.",ans:"ketone",alts:["a ketone","ketones"],hint:"ketone",why:"Secondary alcohols oxidize to ketones."},
+  {type:"sub",q:"Type the selective reagent abbreviation that oxidizes 1° alcohols to aldehydes.",ans:"pcc",alts:["pyridinium chlorochromate"],hint:"PCC",why:"PCC (pyridinium chlorochromate) in CH₂Cl₂ → aldehyde from 1° alcohol."},
+  {type:"sub",q:"Type the regiochemistry word for acid-catalyzed alkene hydration (Markovnikov or anti-Markovnikov).",ans:"markovnikov",alts:["markownikov","markovnikov's rule"],hint:"Markovnikov",why:"Acid hydration of alkenes follows Markovnikov’s rule."},
+  {type:"sub",q:"Type the regiochemistry of hydroboration–oxidation (one word: anti-Markovnikov).",ans:"anti-markovnikov",alts:["antimarkovnikov","anti markovnikov","anti-markownikov"],hint:"anti-Markovnikov",why:"Hydroboration–oxidation gives anti-Markovnikov addition of water."},
+  {type:"sub",q:"Type the ion name for ArO⁻ from a phenol.",ans:"phenoxide",alts:["phenoxide ion","aryloxide"],hint:"phenoxide",why:"Phenol loses H⁺ → phenoxide ion ArO⁻ (resonance-stabilized)."},
+  {type:"sub",q:"Type the ion name for RO⁻ from an alcohol.",ans:"alkoxide",alts:["alkoxide ion"],hint:"alkoxide",why:"Alcohol loses H⁺ → alkoxide ion RO⁻."},
+  {type:"sub",q:"Type IUPAC name: 3-carbon chain with OH on the middle carbon.",ans:"2-propanol",alts:["propan-2-ol","isopropanol","isopropyl alcohol"],hint:"2-propanol / propan-2-ol",why:"Secondary C₃ alcohol = 2-propanol (propan-2-ol); common: isopropyl alcohol."},
+  {type:"sub",q:"Type the parent name for C₆H₅OH (simplest ArOH).",ans:"phenol",alts:["phenyl alcohol"],hint:"phenol",why:"C₆H₅OH is phenol — parent of the phenol class."},
+  {type:"sub",q:"In Lucas test, primary alcohols: react or no reaction?",ans:"no reaction",alts:["none","do not react","no react","nr"],hint:"no reaction",why:"1° alcohols do not react under Lucas conditions (room temp HCl/ZnCl₂)."},
 ];
 
 initFlashcards(FC);
