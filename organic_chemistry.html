@@ -1,36 +1,41 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Organic Chemistry Arena — KAAF</title>
+<title>Organic Chemistry — Soma</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 </head>
 <body data-subject="organic_chemistry">
 <nav class="navbar">
-  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
-  <a class="nav-back visible" href="index.html">← Lobby</a>
+  <a class="nav-logo" href="index.html">Soma<small>the sum of what campus knows</small></a>
+  <a class="nav-back visible" href="index.html#l200s1">← Semester 1</a>
 </nav>
 <div class="container">
+  <p class="crumb-line">Home · Pharmacy · Level 200 · Semester 1 · Organic Chemistry</p>
 
   <div class="subj-header">
     <div class="subj-hdr-icon">⚗️</div>
     <div>
-      <div class="subj-hdr-title" style="color:#f97316">Organic Chemistry</div>
-      <div class="subj-hdr-sub">KSP 102 · Naming + Alkanes/Alkenes + Alcohols &amp; Phenols (Mr. Otabil) · Exam: Tuesday 11 Aug</div>
-      <span class="subj-hdr-badge" style="background:rgba(249,115,22,0.15);color:#fb923c">⚠️ Naming alkenes/alkynes + alcohols/phenols + reactions · SUB-OBJECTIVE: type exact IUPAC (1 typo can fail)</span>
+      <div class="subj-hdr-title">Organic Chemistry</div>
+      <div class="subj-hdr-sub">Naming, hydrocarbons, alcohols and phenols. Includes type-the-answer drills.</div>
+      <span class="subj-hdr-badge">106 questions · 37 flashcards · Notes</span>
     </div>
   </div>
+  <p class="device-note">Progress on this course stays on this device.</p>
 
   <div class="mode-row">
-    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill drills</span></button>
-    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs combo</span></button>
-    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
-    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank · exam mode</span></button>
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">▶</span><span class="m-name">Practice</span><span class="m-desc">Infinite lives · feedback each question</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">⏱</span><span class="m-name">Speed Run</span><span class="m-desc">45 seconds each · feedback at the end</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">◆</span><span class="m-name">Arena</span><span class="m-desc">30 questions · 3 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">★</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank · 5 lives</span></button>
   </div>
 
-
-  <div class="tab-bar">
+<div class="tab-bar">
     <button class="tab-btn active" onclick="switchTab(this,'tabRules')">📖 Naming Rules</button>
     <button class="tab-btn" onclick="switchTab(this,'tabAlcohols')">🍷 Alcohols &amp; Phenols</button>
     <button class="tab-btn" onclick="switchTab(this,'tabReactions')">⚡ Reactions</button>
@@ -194,7 +199,7 @@
   <!-- ALCOHOLS & PHENOLS (from ALCOHOLS & PHENOLS.pdf · Mr. Otabil · KSP 102) -->
   <div class="tab-pane" id="tabAlcohols">
 
-    <div class="hl" style="margin-bottom:1rem">From your lecture: <strong>ALCOHOLS &amp; PHENOLS</strong> (KSP 102 · Mr. Otabil). Alcohols = OH on saturated C; Phenols = OH on benzene ring.</div>
+    <div class="hl" style="margin-bottom:1rem"><strong>Alcohols and phenols.</strong> Alcohols = OH on saturated C; Phenols = OH on benzene ring.</div>
 
     <div class="note-card">
       <h3>🍷 What Are Alcohols &amp; Phenols?</h3>
@@ -436,7 +441,7 @@
   </div>
 
 </div>
-<footer>From your Organic study guide + ALCOHOLS &amp; PHENOLS.pdf (Mr. Otabil) · <a href="index.html" style="color:#f97316">← Lobby</a></footer>
+<footer>Organic Chemistry · Soma · <a href="index.html#l200s1">← Level 200, Semester 1</a></footer>
 <script src="js/engine.js"></script>
 <script>
 const FC = [

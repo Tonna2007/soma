@@ -1,35 +1,41 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Human Physiology — KAAF Study Hub</title>
+<title>Physiology — Soma</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 </head>
 <body data-subject="human_physiology">
 <nav class="navbar">
-  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
-  <a class="nav-back visible" href="index.html">← Lobby</a>
+  <a class="nav-logo" href="index.html">Soma<small>the sum of what campus knows</small></a>
+  <a class="nav-back visible" href="index.html#l200s1">← Semester 1</a>
 </nav>
 <div class="container">
+  <p class="crumb-line">Home · Pharmacy · Level 200 · Semester 1 · Physiology</p>
 
   <div class="subj-header">
     <div class="subj-hdr-icon">🫀</div>
     <div>
-      <div class="subj-hdr-title" style="color:#10b981">Human Physiology</div>
-      <div class="subj-hdr-sub">KSP 105 · Human Anatomy & Physiology II · Exam: Thursday, 13 August 2026</div>
-      <span class="subj-hdr-badge" style="background:rgba(16,185,129,0.15);color:#34d399">🩺 Comprehensive Organ Systems & Homeostasis Mechanics</span>
+      <div class="subj-hdr-title">Physiology</div>
+      <div class="subj-hdr-sub">Organ systems and homeostasis.</div>
+      <span class="subj-hdr-badge">22 questions · 25 flashcards · Notes</span>
     </div>
   </div>
+  <p class="device-note">Progress on this course stays on this device.</p>
 
   <div class="mode-row">
-    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'human_physiology'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill · infinite lives</span></button>
-    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'human_physiology'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs · combo farm</span></button>
-    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'human_physiology'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
-    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'human_physiology'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank</span></button>
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'human_physiology'})"><span class="m-icon">▶</span><span class="m-name">Practice</span><span class="m-desc">Infinite lives · feedback each question</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'human_physiology'})"><span class="m-icon">⏱</span><span class="m-name">Speed Run</span><span class="m-desc">45 seconds each · feedback at the end</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'human_physiology'})"><span class="m-icon">◆</span><span class="m-name">Arena</span><span class="m-desc">30 questions · 3 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'human_physiology'})"><span class="m-icon">★</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank · 5 lives</span></button>
   </div>
 
-  <div class="tab-bar">
+<div class="tab-bar">
     <button class="tab-btn active" onclick="switchTab(this,'tabUrinary')">💧 Renal & Water Balance</button>
     <button class="tab-btn" onclick="switchTab(this,'tabNervous')">🧠 Nervous & Sensory (Ear)</button>
     <button class="tab-btn" onclick="switchTab(this,'tabDigestive')">🍖 Digestive & Other Systems</button>
@@ -202,7 +208,7 @@
   </div>
 
 </div>
-<footer>Human Physiology · KSP 105 · Exam: Thursday 13 Aug · <a href="index.html" style="color:#10b981">← Lobby</a></footer>
+<footer>Physiology · Soma · <a href="index.html#l200s1">← Level 200, Semester 1</a></footer>
 <script src="js/engine.js"></script>
 <script>
 const FC = [

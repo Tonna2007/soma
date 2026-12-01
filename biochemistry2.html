@@ -1,35 +1,41 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biochemistry 2 — KAAF Study Hub</title>
+<title>Biochemistry 2 — Soma</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 </head>
 <body data-subject="biochemistry2">
 <nav class="navbar">
-  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
-  <a class="nav-back visible" href="index.html">← Lobby</a>
+  <a class="nav-logo" href="index.html">Soma<small>the sum of what campus knows</small></a>
+  <a class="nav-back visible" href="index.html#l200s1">← Semester 1</a>
 </nav>
 <div class="container">
+  <p class="crumb-line">Home · Pharmacy · Level 200 · Semester 1 · Biochemistry 2</p>
 
   <div class="subj-header">
     <div class="subj-hdr-icon">🧪</div>
     <div>
-      <div class="subj-hdr-title" style="color:#eab308">Biochemistry II</div>
-      <div class="subj-hdr-sub">KSP 104 / KSP 121 · Exam: Monday, 17 August 2026</div>
-      <span class="subj-hdr-badge" style="background:rgba(234,179,8,0.15);color:#facc15">⚡ LECTURER HINT FOCUS: Master every single Enzyme, Substrate, Product & Regulation point!</span>
+      <div class="subj-hdr-title">Biochemistry 2</div>
+      <div class="subj-hdr-sub">Enzymes, pathways, and regulation.</div>
+      <span class="subj-hdr-badge">35 questions · 25 flashcards · Notes</span>
     </div>
   </div>
+  <p class="device-note">Progress on this course stays on this device.</p>
 
   <div class="mode-row">
-    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill · infinite lives</span></button>
-    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs · combo farm</span></button>
-    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
-    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank</span></button>
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">▶</span><span class="m-name">Practice</span><span class="m-desc">Infinite lives · feedback each question</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">⏱</span><span class="m-name">Speed Run</span><span class="m-desc">45 seconds each · feedback at the end</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">◆</span><span class="m-name">Arena</span><span class="m-desc">30 questions · 3 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'biochemistry2'})"><span class="m-icon">★</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank · 5 lives</span></button>
   </div>
 
-  <div class="tab-bar">
+<div class="tab-bar">
     <button class="tab-btn active" onclick="switchTab(this,'tabEnzymes')">⚡ Master Enzyme Masterlist</button>
     <button class="tab-btn" onclick="switchTab(this,'tabTCA')">🔄 TCA & Pentose Phosphate</button>
     <button class="tab-btn" onclick="switchTab(this,'tabUrea')">🧬 Urea Cycle & Amino Acids</button>
@@ -249,7 +255,7 @@
   </div>
 
 </div>
-<footer>Biochemistry II · KSP 104 · Exam: Monday 17 Aug · <a href="index.html" style="color:#eab308">← Lobby</a></footer>
+<footer>Biochemistry 2 · Soma · <a href="index.html#l200s1">← Level 200, Semester 1</a></footer>
 <script src="js/engine.js"></script>
 <script>
 const FC = [

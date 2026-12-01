@@ -145,6 +145,9 @@
   let subjectId = 'general', subjectName = 'Subject';
   let xpEarned = 0;
   let furthestIdx = 0; // highest question index reached (prevents skipping ahead)
+  let speedLeft = 0;
+  let speedTimer = null;
+  const SPEED_SECONDS = 45;
 
   /**
    * initQuiz(data, options)
@@ -157,14 +160,13 @@
     subjectName = options.subjectName || subjectId;
     const shuffle = options.shuffle !== false;
     qData = shuffle ? shuffleArr(data) : [...data];
-    if (mode === 'boss' && qData.length > 60) qData = qData.slice(0, 60);
-    if (mode === 'speed' && qData.length > 20) qData = qData.slice(0, 20);
     if (mode === 'arena' && qData.length > 30) qData = qData.slice(0, 30);
     qIdx = 0; qScore = 0; qAnswered = false; qWrong = [];
     qLog = new Array(qData.length).fill(null);
     furthestIdx = 0;
     combo = 0; maxCombo = 0; xpEarned = 0;
-    lives = options.lives != null ? options.lives : (mode === 'boss' ? 8 : mode === 'arena' ? 5 : 999);
+    lives = options.lives != null ? options.lives : (mode === 'boss' ? 5 : mode === 'arena' ? 3 : 999);
+    clearSpeedTimer();
 
     document.getElementById('qResult')?.classList.remove('show');
     const qcard = document.getElementById('qCard');
@@ -178,13 +180,47 @@
     const el = document.getElementById('modeBanner');
     if (!el) return;
     const labels = {
-      practice: '🎮 Practice Mode — chill vibes, infinite lives · ← Back works',
-      arena: '⚔️ Arena Mode — 30 Qs, 5 lives · ← review previous anytime',
-      boss: '👹 BOSS FIGHT — up to 60 Qs · ← Back to re-check answers',
-      speed: '⏱️ Speed Run — 20 Qs · ← Back if you fat-fingered'
+      practice: 'Practice — infinite lives. The answer and the reason show after each question.',
+      arena: 'Arena — 30 questions, 3 lives. Misses show on the Revenge list at the end.',
+      boss: 'Boss Fight — the full bank, 5 lives. Misses show on the Revenge list at the end.',
+      speed: 'Speed Run — 45 seconds on each question. Results wait until the end.'
     };
     el.textContent = labels[mode] || labels.practice;
     el.dataset.mode = mode;
+  }
+
+  function revealNow() { return mode === 'practice'; }
+
+  function clearSpeedTimer() {
+    if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+  }
+
+  function startSpeedTimer() {
+    clearSpeedTimer();
+    if (mode !== 'speed' || qLog[qIdx]) return;
+    speedLeft = SPEED_SECONDS;
+    updateHUD();
+    speedTimer = setInterval(() => {
+      speedLeft -= 1;
+      updateHUD();
+      if (speedLeft <= 0) {
+        clearSpeedTimer();
+        timeoutMiss();
+      }
+    }, 1000);
+  }
+
+  function timeoutMiss() {
+    if (qLog[qIdx] || qAnswered) return;
+    qAnswered = true;
+    document.querySelectorAll('.opt').forEach(o => o.classList.add('locked'));
+    const inp = document.getElementById('subIn');
+    if (inp) inp.disabled = true;
+    qLog[qIdx] = { correct: false, pick: -1, feedbackHtml: '' };
+    recomputeScore();
+    if (qIdx > furthestIdx) furthestIdx = qIdx;
+    updateHUD();
+    nextQ();
   }
 
   function recomputeScore() {
@@ -206,10 +242,10 @@
     if (!hud) return;
     const answeredCount = qLog.filter(Boolean).length;
     hud.innerHTML = `
-      <div class="hud-pill">⭐ XP +${xpEarned}</div>
-      <div class="hud-pill ${combo >= 3 ? 'hot' : ''}">🔥 Combo x${combo}</div>
-      <div class="hud-pill">❤️ ${lives > 50 ? '∞' : lives}</div>
-      <div class="hud-pill">✅ ${qScore}/${answeredCount || 0}</div>
+      <div class="hud-pill">XP +${xpEarned}</div>
+      <div class="hud-pill ${combo >= 3 ? 'hot' : ''}">Combo x${combo}</div>
+      ${mode === 'speed' ? `<div class="hud-pill ${speedLeft <= 10 ? 'hot' : ''}">${speedLeft}s</div>` : `<div class="hud-pill">${lives > 50 ? 'Lives ∞' : 'Lives ' + lives}</div>`}
+      <div class="hud-pill">${qScore}/${answeredCount || 0}</div>
     `;
   }
 
@@ -255,6 +291,7 @@
 
     const card = document.getElementById('qCard');
     if (!card) return;
+    startSpeedTimer();
 
     const flavor = mode === 'boss' && qIdx % 7 === 0 && !logged
       ? `<div class="q-flavor">${pick(BOSS_TAUNT)}</div>` : '';
@@ -273,7 +310,7 @@
         <div class="q-feedback" id="qFb"></div>
         ${navFooterHtml()}
       `;
-      if (logged) {
+      if (logged && revealNow()) {
         const inp = document.getElementById('subIn');
         if (inp) inp.classList.add(logged.correct ? 'ok' : 'bad');
         const fb = document.getElementById('qFb');
@@ -281,7 +318,7 @@
           fb.innerHTML = logged.feedbackHtml;
           fb.className = 'q-feedback show ' + (logged.correct ? 'correct' : 'wrong');
         }
-      } else {
+      } else if (!logged) {
         setTimeout(() => document.getElementById('subIn')?.focus(), 60);
       }
     } else {
@@ -297,14 +334,18 @@
       `;
       if (logged) {
         document.querySelectorAll('.opt').forEach(o => o.classList.add('locked'));
-        if (logged.pick != null && logged.pick !== q.ans) {
-          document.querySelectorAll('.opt')[logged.pick]?.classList.add('wrong');
-        }
-        document.querySelectorAll('.opt')[q.ans]?.classList.add('correct');
-        const fb = document.getElementById('qFb');
-        if (fb) {
-          fb.innerHTML = logged.feedbackHtml;
-          fb.className = 'q-feedback show ' + (logged.correct ? 'correct' : 'wrong');
+        if (revealNow()) {
+          if (logged.pick != null && logged.pick !== q.ans) {
+            document.querySelectorAll('.opt')[logged.pick]?.classList.add('wrong');
+          }
+          document.querySelectorAll('.opt')[q.ans]?.classList.add('correct');
+          const fb = document.getElementById('qFb');
+          if (fb) {
+            fb.innerHTML = logged.feedbackHtml;
+            fb.className = 'q-feedback show ' + (logged.correct ? 'correct' : 'wrong');
+          }
+        } else if (logged.pick != null && logged.pick >= 0) {
+          document.querySelectorAll('.opt')[logged.pick]?.classList.add('picked');
         }
       }
     }
@@ -366,27 +407,37 @@
     let feedbackHtml = '';
     let correct = false;
     const letter = String.fromCharCode(65 + q.ans);
+    clearSpeedTimer();
     if (i === q.ans) {
       correct = true;
       gainCombo();
       awardForCorrect();
       sfxCorrect();
-      document.querySelectorAll('.opt')[i].classList.add('correct');
-      feedbackHtml = `✅ ${pick(HYPE)}<br><strong>You chose ${letter}. ${q.opts[q.ans]}</strong>${whyBox(q)}`;
-      fb.innerHTML = feedbackHtml;
-      fb.className = 'q-feedback show correct';
+      if (revealNow()) {
+        document.querySelectorAll('.opt')[i].classList.add('correct');
+        feedbackHtml = `✅ ${pick(HYPE)}<br><strong>You chose ${letter}. ${q.opts[q.ans]}</strong>${whyBox(q)}`;
+        fb.innerHTML = feedbackHtml;
+        fb.className = 'q-feedback show correct';
+      } else {
+        document.querySelectorAll('.opt')[i].classList.add('picked');
+      }
       spawnFloat('+XP');
     } else {
       breakCombo();
       lives--;
       sfxWrong();
-      document.querySelectorAll('.opt')[i].classList.add('wrong');
-      document.querySelectorAll('.opt')[q.ans]?.classList.add('correct');
       document.getElementById('qCard')?.classList.add('shake');
       const yours = String.fromCharCode(65 + i);
-      feedbackHtml = `❌ ${pick(ROAST)}<br><strong>You chose ${yours}. Correct: ${letter}. ${q.opts[q.ans]}</strong>${whyBox(q)}`;
-      fb.innerHTML = feedbackHtml;
-      fb.className = 'q-feedback show wrong';
+      if (revealNow()) {
+        document.querySelectorAll('.opt')[i].classList.add('wrong');
+        document.querySelectorAll('.opt')[q.ans]?.classList.add('correct');
+        feedbackHtml = `❌ ${pick(ROAST)}<br><strong>You chose ${yours}. Correct: ${letter}. ${q.opts[q.ans]}</strong>${whyBox(q)}`;
+        fb.innerHTML = feedbackHtml;
+        fb.className = 'q-feedback show wrong';
+      } else {
+        document.querySelectorAll('.opt')[i].classList.add('picked');
+        if (fb) { fb.innerHTML = ''; fb.className = 'q-feedback'; }
+      }
     }
     qLog[qIdx] = { correct, pick: i, feedbackHtml };
     recomputeScore();
@@ -410,25 +461,33 @@
     const typed = inp.value.trim();
     let feedbackHtml = '';
     let correct = false;
+    clearSpeedTimer();
     if (answersMatch(typed, q.ans, q.alts)) {
       correct = true;
       gainCombo();
       awardForCorrect();
       sfxCorrect();
-      inp.classList.add('ok');
-      feedbackHtml = `✅ ${pick(HYPE)} Spelling locked in.<br><strong>Answer: ${q.ans}</strong>${whyBox(q)}`;
-      fb.innerHTML = feedbackHtml;
-      fb.className = 'q-feedback show correct';
+      if (revealNow()) {
+        inp.classList.add('ok');
+        feedbackHtml = `✅ ${pick(HYPE)} Spelling locked in.<br><strong>Answer: ${q.ans}</strong>${whyBox(q)}`;
+        fb.innerHTML = feedbackHtml;
+        fb.className = 'q-feedback show correct';
+      }
       spawnFloat('+XP');
     } else {
       breakCombo();
       lives--;
       sfxWrong();
-      inp.classList.add('bad');
       document.getElementById('qCard')?.classList.add('shake');
-      feedbackHtml = `❌ ${pick(ROAST)}<br>You typed: <em>${escapeAttr(typed)}</em><br>Correct: <strong style="font-family:monospace">${q.ans}</strong>${whyBox(q)}`;
-      fb.innerHTML = feedbackHtml;
-      fb.className = 'q-feedback show wrong';
+      if (revealNow()) {
+        inp.classList.add('bad');
+        feedbackHtml = `❌ ${pick(ROAST)}<br>You typed: <em>${escapeAttr(typed)}</em><br>Correct: <strong style="font-family:monospace">${q.ans}</strong>${whyBox(q)}`;
+        fb.innerHTML = feedbackHtml;
+        fb.className = 'q-feedback show wrong';
+      } else if (fb) {
+        fb.innerHTML = '';
+        fb.className = 'q-feedback';
+      }
     }
     qLog[qIdx] = { correct, typed, feedbackHtml };
     recomputeScore();
@@ -459,6 +518,7 @@
   }
 
   function showResult() {
+    clearSpeedTimer();
     const card = document.getElementById('qCard');
     if (card) card.style.display = 'none';
     const fillEl = document.getElementById('qFill');
@@ -534,7 +594,7 @@
     for (let i = 0; i < 28; i++) {
       const p = document.createElement('i');
       p.style.left = Math.random() * 100 + '%';
-      p.style.background = ['#6366f1','#10b981','#f59e0b','#ec4899','#06b6d4'][i % 5];
+      p.style.background = ['#145C38','#E3A857','#0B3D26','#A96F14','#EDF3EA'][i % 5];
       p.style.animationDelay = (Math.random() * 0.5) + 's';
       wrap.appendChild(p);
     }
@@ -577,10 +637,10 @@
     el.innerHTML = `
       <div class="player-card">
         <div class="pc-left">
-          <div class="pc-avatar">⚔️</div>
+          <div class="pc-avatar">★</div>
           <div>
-            <div class="pc-title">Exam Warrior · Level ${s.level}</div>
-            <div class="pc-sub">${s.xp} total XP · Best global streak later tonight 😉</div>
+            <div class="pc-title">Soma · Level ${s.level}</div>
+            <div class="pc-sub">${s.xp} XP on this device</div>
           </div>
         </div>
         <div class="pc-bar"><div class="pc-fill" style="width:${pct}%"></div></div>
