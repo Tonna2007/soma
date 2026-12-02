@@ -31,7 +31,7 @@ npm run build                      # production build
 npm start                          # serve the production build
 ```
 
-## What this burst built (Phase 0.4 + Phase 1.1 — quiz player, Flashcards, Study guide)
+## What this burst built (Phase 0.4 + Phase 1.1 — quiz player, Flashcards, Study guide, slice 4 pages)
 
 The full route skeleton, Programme → Level → Semester → Course, with real
 pages at real URLs — a student can bookmark and share any course — plus the
@@ -40,7 +40,12 @@ guide:
 
 | Route | Page |
 | --- | --- |
-| `/` | Home — hero, tagline, guest (signed-out) state, Programmes section, flagship call-out for Pharmacy Level 200 Semester 2 |
+| `/` | Home — hero, tagline, guest (signed-out) state, guest sample quiz (2 real questions), Programmes section, flagship call-out for Pharmacy Level 200 Semester 2 |
+| `/search` | Search — course names, topics, guide titles, past papers, grouped by course. No match says “No match — try the semester page instead.” |
+| `/about` | About — what Soma is, who it is for, how accuracy is checked. Plain course names only. |
+| `/help` | Help — how each mode works, what XP and levels mean, sign-in troubleshooting, offline note, and the “Report a wrong question” form (saved on this device, queued for the Content Manager until the backend lands). |
+| `/privacy` | Privacy — plain language; the real name is never displayed, only the username. What an account holds, why, how long, how to delete it. |
+| `/terms` | Terms — plain language; must exist before public sign-up opens. |
 | `/programmes` | Programmes — live Pharmacy card + generic coming-soon slots (no programme named) |
 | `/programmes/pharmacy` | Programme — Level 100–400 cards with live counts |
 | `/programmes/pharmacy/level-200` | Level — Semester 1 and 2 cards with counts |
@@ -113,6 +118,39 @@ semester loads its courses, a course loads its own data.
   — the Course page says so. Topic filtering for flashcards lands with
   the backend.
 
+### Slice 4 — remaining pages + guest sample quiz (this burst)
+
+- **Search (`/search`, `src/lib/search.ts`)** — searches course names and
+  descriptions, deck/topic names, study-guide titles and past papers, grouped
+  by course, over the existing bank/guide/paper data only. Every result
+  points at real content. No match shows exactly “No match — try the semester
+  page instead.” with links into the structure.
+- **About / Help / Privacy / Terms** — all live, all linked from the header
+  (Search, About, Help) and the footer (Search, About, Help, Privacy,
+  Terms). Privacy states clearly that the real name is never displayed —
+  only the username is — and lists exactly what an account holds, why, how
+  long, and how to delete it. Terms are plain language and exist before
+  public sign-up opens.
+- **Offline state (`src/components/OfflineBanner.tsx`)** — a real banner wired
+  into the layout: when the connection drops it says plainly that flashcards
+  and notes already loaded still work, while sign-in and server-scored
+  quizzes need a connection.
+- **Guest sample quiz (on Home, `src/components/SampleQuiz.tsx`)** — 2 real
+  questions from the bank, fixed by id (Health Education & Promotion Q3 and
+  Organic Chemistry Q128 — both multiple-choice with verified explanations
+  that name no source). Picking an answer only highlights it; “Next” is
+  disabled until an answer is chosen; no timer, no lives, no XP. After the
+  second question: score bar, “You got X out of 2”, full answer review with
+  the correct answer and the explanation for each question, “Try the sample
+  again” and “Create a free account” (scrolls to the account section on Home,
+  which says honestly that accounts arrive in Phase 2 — it does not link to
+  a page that does not exist).
+- **Error reporting (`src/components/ReportForm.tsx`, on Help)** — course,
+  question reference and message; saved on this device under
+  `soma.reports.v1` with a “queued for review” state and a clear note that it
+  reaches the Content Manager when the backend lands in Phase 2. The form
+  never pretends a report has reached a human before it has.
+
 ### Past papers (slice 3 — this burst)
 
 - **Exactly 2 papers, both with source data — nothing invented:**
@@ -140,9 +178,10 @@ semester loads its courses, a course loads its own data.
 
 There is no account yet, so the player runs in guest mode: best scores and
 the Revenge list are saved on this device only, and the course page says so
-plainly. When accounts land, the guest line in the build instructions (§4.3)
-applies — a full round needs an account, with a one-time import of the
-scores saved on the device. Nobody's score is lost by playing now.
+plainly. The Home page now carries the guest sample quiz (2 real questions).
+When accounts land, the guest line in the build instructions (§4.3) applies
+— a full round needs an account, with a one-time import of the scores saved
+on the device. Nobody's score is lost by playing now.
 
 ### Rules this scaffold already enforces
 
@@ -192,26 +231,25 @@ scores saved on the device. Nobody's score is lost by playing now.
 
 In build order (see `SOMA-BUILD-INSTRUCTIONS.md` §12):
 
-1. **Next — Search, About, Help, Privacy, Terms, and the offline state.**
-   Past papers, Flashcards and the Study guide are done; the remaining
-   Phase 1 pages are the ones above.
+1. **Phase 2 — wiring (scaffolding done, needs a database + secrets to run).**
+   `server/` (Go skeleton) and `db/migrations/` (001–005) are in the repo as
+   scaffolding: the API endpoint table from §7 as stub handlers that return
+   honest “not yet wired” errors (never fake data), and the SQL tables from
+   §8.1. Nothing is wired to a live database yet — migrations 006–007 (seed),
+   real auth, email sending, and the web's switch from the temporary fallback
+   to `fetch()` are still to come. See `server/README.md` and
+   `db/migrations/README.md` for the exact env vars and the order of work.
 2. **Phase 1.2 — modes wired to the temporary local fallback**, clearly
    marked `TEMPORARY — remove in Phase 2`. Even the fallback must never
    expose a correct answer before an attempt finishes.
-3. **Phase 2 — wiring.** Content into Postgres (migrations 001–007), real
-   email-and-password sign-up / sign-in with verification and password reset,
-   accounts holding progress (XP, attempts, Revenge lists, flashcard state),
-   hardening (CORS allowlist, rate limits, server-side attempt rules), then
-   delete `src/lib/data.ts` and the temporary fallback. The development test
-   code must be gone before any public launch.
-4. **Phase 3 — go-live gate + guest trust tools.** Guest sample quiz (2
-   questions), share result (copy text, WhatsApp share, downloadable PNG
-   card with username only), Content Manager (`/admin/*`), error-report
+3. **Phase 3 — go-live gate + guest trust tools.** Share result (copy text,
+   WhatsApp share, downloadable PNG card with username only) is built in the
+   Results page; still to come: Content Manager (`/admin/*`), error-report
    review, student submission queue.
-5. **Phase 4 — the flagship fills up.** Level 200 Semester 2 courses arrive
+4. **Phase 4 — the flagship fills up.** Level 200 Semester 2 courses arrive
    through the content pipeline only (checked material → verification gate →
    preview → publish). No course is invented.
-6. **Phase 5 — growth.** New semesters, courses, programmes as data; other
+5. **Phase 5 — growth.** New semesters, courses, programmes as data; other
    campuses; custom domain; messenger returning.
 
 ### Auth stub (not built in this burst)
@@ -237,6 +275,11 @@ web/
     ├── app/
     │   ├── layout.tsx      # root layout, fonts, metadata, header + footer
     │   ├── page.tsx        # Home
+    │   ├── search/page.tsx # search — courses, topics, guides, papers
+    │   ├── about/page.tsx  # about Soma
+    │   ├── help/page.tsx   # help + report-a-wrong-question form
+    │   ├── privacy/page.tsx
+    │   ├── terms/page.tsx
     │   ├── quiz/page.tsx   # quiz player route (Study / Test)
     │   ├── flashcards/page.tsx  # flashcards player route
     │   ├── guide/page.tsx  # study guide route
@@ -274,7 +317,10 @@ web/
     │   ├── ShareScoreDialog.tsx  # §5.2 share dialog
     │   ├── FlashcardsPage.tsx    # flashcards player
     │   ├── GuidePage.tsx   # study guide (All topics / One by one, Print all)
-    │   └── PaperPlayer.tsx # past paper player (MCQ / written / list / match / inline)
+    │   ├── PaperPlayer.tsx # past paper player (MCQ / written / list / match / inline)
+    │   ├── SampleQuiz.tsx  # guest sample quiz (2 real questions, Home)
+    │   ├── ReportForm.tsx  # report a wrong question (Help; queued on-device)
+    │   └── OfflineBanner.tsx  # offline banner (layout; plain words)
     ├── lib/
     │   ├── api.ts          # TEMPORARY — the ONE place that calls the API
     │   ├── data.ts         # TEMPORARY — structure + counts only, no questions
