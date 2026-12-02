@@ -31,10 +31,11 @@ npm run build                      # production build
 npm start                          # serve the production build
 ```
 
-## What this burst built (Phase 0.4 + start of Phase 1.1)
+## What this burst built (Phase 0.4 + Phase 1.1 — quiz player)
 
 The full route skeleton, Programme → Level → Semester → Course, with real
-pages at real URLs — a student can bookmark and share any course:
+pages at real URLs — a student can bookmark and share any course — plus the
+quiz player, Results page and Share score dialog:
 
 | Route | Page |
 | --- | --- |
@@ -43,8 +44,16 @@ pages at real URLs — a student can bookmark and share any course:
 | `/programmes/pharmacy` | Programme — Level 100–400 cards with live counts |
 | `/programmes/pharmacy/level-200` | Level — Semester 1 and 2 cards with counts |
 | `/programmes/pharmacy/level-200/semester-1` | Semester — 9 course cards with real counts |
-| `/programmes/pharmacy/level-200/semester-1/<course>` | Course — header, the four launch modes, decks, study-guide status, "My record" |
+| `/programmes/pharmacy/level-200/semester-1/<course>` | Course — round setup (subject → topics → mode → length → YOUR ROUND), decks, study-guide status, "My record" |
+| `/quiz?course=<slug>&mode=study\|test&topics=…&count=…` | Quiz player — Study (explanation after each question) and Test (no feedback until the end). Question map, running score (Study only), pace guide, keyboard 1–4 + Enter, exit confirmation. No lives, no countdown, +1 correct / 0 wrong. |
+| `/results/<attemptId>` | Results — big %, time, pace, "How you did", results by topic, full answer review with Copy per question, Revenge list, Try again / New round / Home / Share score |
 | any unknown URL | 404 page that routes back into the structure |
+
+The player is data-driven: `src/lib/bank.ts` reads the bank in
+`src/lib/banks.ts` (449 real questions, 8 courses — see "Launch content"
+below) and `src/lib/quiz.ts` builds rounds, scores them and keeps best
+scores + the Revenge list on the device. Swapping the question bank later is
+a data-only change — no player code changes.
 
 Every page has: a breadcrumb (`Home › Pharmacy › Level 200 › Semester 1 ›
 Course`), a loading state (`loading.tsx` skeleton on every route), an honest
@@ -60,9 +69,26 @@ semester loads its courses, a course loads its own data.
   Psychology 98 · Biochemistry 2 35 · Professional Development 25 · Basic
   Pharmacognosy 24 (3 decks) · Human Physiology 22 · Information Technology
   20 · Communication Skills 16.
+- **Playable now — 8 courses, 449 questions:** every course above except
+  Basic Pharmacognosy, whose 24 questions live on the Study backend today
+  (Railway + Neon) and arrive with the backend in Phase 2. Its course page
+  says so honestly and its Start button stays disabled until then. The
+  Mixed paper covers the 8 courses with questions (449).
+- **Working bank: Bank B** (the Arena bank, 473 questions) — the launch-bank
+  decision (OPEN-LaunchBank: Bank A ia-pratice 2,204 vs Bank B 473) is still
+  open with Tonna. Bank B is the working bank until he decides; if he picks
+  Bank A, the bank file is swapped for Bank A data and nothing else changes.
 - **Level 200, Semester 2 — flagship, empty and honest.** No invented courses.
 - **Level 100, 300, 400 — empty spaces, shown honestly.**
 - **Other programmes — generic coming-soon slots only.** No programme named.
+
+### Guest mode, for now
+
+There is no account yet, so the player runs in guest mode: best scores and
+the Revenge list are saved on this device only, and the course page says so
+plainly. When accounts land, the guest line in the build instructions (§4.3)
+applies — a full round needs an account, with a one-time import of the
+scores saved on the device. Nobody's score is lost by playing now.
 
 ### Rules this scaffold already enforces
 
@@ -74,8 +100,16 @@ semester loads its courses, a course loads its own data.
 - **Auth is email + password only.** No OTP, no phone, no SMS, no Termii.
   Sign-up fields will be name, programme, level, email, password, username —
   and the username is the only name ever displayed.
-- **No question text in this burst.** `src/lib/data.ts` holds structure and
-  counts only. Correct answers are never in the front end.
+- **No question text in the scaffold burst — but the quiz player changed
+  that, on purpose and marked TEMPORARY.** `src/lib/banks.ts` (449 real
+  questions, generated from the verified Arena banks) and
+  `src/lib/flashcards-data.ts` (267 real flashcards) are the Phase 1
+  fallback. Correct answers travel with the client bundle until the server
+  scores attempts in Phase 2 — the player still never renders a correct
+  answer or explanation before it is earned (Study: after answering; Test:
+  after finishing), and that is verified by `scripts/check-quiz.mjs` (see
+  below). Server-side scoring (§9 #6) is Phase 2 work and is NOT in force
+  yet — do not claim otherwise.
 
 ### Temporary code (must be removed in Phase 2)
 
@@ -86,18 +120,23 @@ semester loads its courses, a course loads its own data.
   The function signatures already match the API in
   `SOMA-BUILD-INSTRUCTIONS.md` §7, so the pages do not change — only this
   file does.
+- `src/lib/banks.ts` + `src/lib/flashcards-data.ts` — marked `TEMPORARY`.
+  Generated from the verified Arena banks by `/tmp/soma-extract/extract.mjs`
+  (the script is not shipped). In Phase 2 the bank moves into Postgres
+  (migrations 001–007) and these files are deleted; the player then reads
+  questions from the API and the answer key never reaches the browser.
+- `src/lib/bank.ts` + `src/lib/quiz.ts` — the player logic. Data-driven, so
+  they survive the Phase 2 wiring unchanged; only their data source changes.
 
 ## What is NOT built yet (what the team picks up next)
 
 In build order (see `SOMA-BUILD-INSTRUCTIONS.md` §12):
 
-1. **Phase 1.1, continued — the quiz player** (`/quiz`), Results
-   (`/results/<attemptId>`), Flashcards and Study Guide pages, then Search,
-   About, Help, Privacy, Terms, and the offline state. The four modes must
-   work exactly as specified in §4.1: Study (explanation after each
-   question), Test (no feedback until the end), Flashcards (Got it / Again),
-   Study guide (prose + key points + mix-ups). Scoring is +1 correct / 0
-   wrong, pace guide 1 min/question, no countdown, no lives.
+1. **Next — Flashcards and Study Guide pages**, then Search, About, Help,
+   Privacy, Terms, and the offline state. Flashcards (Got it / Again) and
+   the Study guide (prose + key points + mix-ups) follow §4.2/§4.4. Past
+   papers (§4.5) follow after that — only papers whose source data exists
+   are listed, never an invented paper.
 2. **Phase 1.2 — modes wired to the temporary local fallback**, clearly
    marked `TEMPORARY — remove in Phase 2`. Even the fallback must never
    expose a correct answer before an attempt finishes.
