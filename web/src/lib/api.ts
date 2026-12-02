@@ -72,10 +72,10 @@ export async function getProgramme(slug: string): Promise<Programme | null> {
   return findProgramme(slug) ?? null;
 }
 
-export async function getLevel(
+export function getLevel(
   programmeSlug: string,
   levelNumber: number,
-): Promise<{ programme: Programme; level: Level } | null> {
+): { programme: Programme; level: Level } | null {
   // TEMPORARY: local data. Phase 2: GET {API_URL}/programmes/:slug
   const programme = findProgramme(programmeSlug);
   if (!programme) return null;
@@ -84,53 +84,45 @@ export async function getLevel(
   return { programme, level };
 }
 
-export async function getSemester(
+export function getSemester(
   programmeSlug: string,
   levelNumber: number,
   semesterNumber: number,
-): Promise<{ programme: Programme; level: Level; semester: Semester } | null> {
+): { programme: Programme; level: Level; semester: Semester } | null {
   // TEMPORARY: local data. Phase 2:
   // GET {API_URL}/programmes/:slug/levels/:level/semesters/:semester/courses
-  const found = await getLevel(programmeSlug, levelNumber);
+  const found = getLevel(programmeSlug, levelNumber);
   if (!found) return null;
   const semester = findSemester(found.level, semesterNumber);
   if (!semester) return null;
   return { programme: found.programme, level: found.level, semester };
 }
 
-export async function getCourse(
+export function getCourse(
   programmeSlug: string,
   levelNumber: number,
   semesterNumber: number,
   courseSlug: string,
-): Promise<{
+): {
   programme: Programme;
   level: Level;
   semester: Semester;
   course: Course;
-} | null> {
+} | null {
   // TEMPORARY: local data. Phase 2: GET {API_URL}/courses/:slug
-  const found = await getSemester(programmeSlug, levelNumber, semesterNumber);
+  const found = getSemester(programmeSlug, levelNumber, semesterNumber);
   if (!found) return null;
   const course = findCourse(found.semester, courseSlug);
   if (!course) return null;
   return { ...found, course };
-}
-
-export function levelSummary(level: Level): LevelSummary {
-  const courseCount = level.semesters.reduce((sum, s) => sum + s.courses.length, 0);
-  const questionCount = level.semesters.reduce(
-    (sum, s) => sum + countQuestionsInSemester(s),
-    0,
-  );
+}export function levelSummary(level: Level): LevelSummary {
+  const courseCount = level.semesters.reduce((sum, semester) => sum + semester.courses.length, 0);
+  const questionCount = level.semesters.reduce((sum, semester) => sum + countQuestionsInSemester(semester), 0);
   return { level: level.level, courseCount, questionCount };
 }
 
 export function semesterSummary(semester: Semester): SemesterSummary {
-  const flashcardCount = semester.courses.reduce(
-    (sum, c) => sum + (c.flashcards ?? 0),
-    0,
-  );
+  const flashcardCount = semester.courses.reduce((sum, course) => sum + (course.flashcards ?? 0), 0);
   return {
     semester: semester.semester,
     isFlagship: semester.isFlagship,
@@ -140,29 +132,13 @@ export function semesterSummary(semester: Semester): SemesterSummary {
   };
 }
 
-/** Every course URL the scaffold can render — used by generateStaticParams. */
-export function allCoursePaths(): Array<{
-  programme: string;
-  levelSlug: string;
-  semesterSlug: string;
-  course: string;
-}> {
-  const paths: Array<{
-    programme: string;
-    levelSlug: string;
-    semesterSlug: string;
-    course: string;
-  }> = [];
+export function allCoursePaths(): Array<{ programme: string; levelSlug: string; semesterSlug: string; course: string }> {
+  const paths: Array<{ programme: string; levelSlug: string; semesterSlug: string; course: string }> = [];
   for (const programme of PROGRAMMES) {
     for (const level of programme.levels) {
       for (const semester of level.semesters) {
         for (const course of semester.courses) {
-          paths.push({
-            programme: programme.slug,
-            levelSlug: levelSlug(level.level),
-            semesterSlug: semesterSlug(semester.semester),
-            course: course.slug,
-          });
+          paths.push({ programme: programme.slug, levelSlug: levelSlug(level.level), semesterSlug: semesterSlug(semester.semester), course: course.slug });
         }
       }
     }
@@ -170,23 +146,9 @@ export function allCoursePaths(): Array<{
   return paths;
 }
 
-// --- URL slugs -------------------------------------------------------------
-// The App Router only treats a segment as dynamic when the WHOLE segment is
-// a bracket expression, so `level-[level]` folders do not work — they build
-// as one literal static route. The whole segment is therefore the slug
-// ("level-200", "semester-1") and the number is parsed out of it here.
+export function levelSlug(level: number): string { return `level-${level}`; }
+export function semesterSlug(semester: number): string { return `semester-${semester}`; }
 
-/** 200 → "level-200". */
-export function levelSlug(level: number): string {
-  return `level-${level}`;
-}
-
-/** 1 → "semester-1". */
-export function semesterSlug(semester: number): string {
-  return `semester-${semester}`;
-}
-
-/** "level-200" → 200. Anything else (including "level-0200") → null → 404. */
 export function parseLevelSlug(slug: string): number | null {
   const match = /^level-(\d+)$/.exec(slug);
   if (!match) return null;
@@ -196,7 +158,6 @@ export function parseLevelSlug(slug: string): number | null {
   return [100, 200, 300, 400].includes(n) ? n : null;
 }
 
-/** "semester-1" → 1, "semester-2" → 2. Anything else → null → 404. */
 export function parseSemesterSlug(slug: string): number | null {
   const match = /^semester-([12])$/.exec(slug);
   return match ? Number(match[1]) : null;

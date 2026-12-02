@@ -373,3 +373,80 @@ PS C:\Users\emman\my projects\soma>
 
 
 
+
+
+## Checkpoint - 2 December 2026
+
+### Decisions
+- Followed SOMA-BUILD-INSTRUCTIONS.md as the live implementation plan.
+- Kept kaaf-ia-practice separate from Soma as content/reference material only.
+- Continued Next.js App Router implementation in web/.
+- Adopted launch modes: Study, Test, Flashcards, Study guide; Arena-style lives/timers remain out of scope.
+- Kept course codes and lecturer/source names out of Soma UI.
+- Display names remain usernames; real names stay private.
+- Open decisions including launch bank, past papers, flagship courses, audio, guest practice, and leaderboard remain unresolved.
+
+### Changes made
+- Updated web/src/lib/data.ts.
+- Substantially updated the course route in web/src/app/programmes/[programme]/[levelSlug]/[semesterSlug]/[course]/page.tsx.
+- Added or started work under web/src/app/quiz/.
+- Modified source-bank files under data/ while integrating content.
+- Changes remain uncommitted and require build and UI verification.
+
+### Modified files
+- data/additions.js, data/exam-french.js, data/exam-ksp208.js
+- data/extra203.js, data/extra208.js, data/extra209.js
+- data/french.js, data/guide.js, data/images.js
+- data/ksp201.js, data/ksp203.js, data/ksp205.js, data/ksp208.js, data/ksp209.js
+- web/src/lib/data.ts
+- web/src/app/programmes/[programme]/[levelSlug]/[semesterSlug]/[course]/page.tsx
+- web/src/app/quiz/
+
+### Next work
+1. Validate course and quiz routes.
+2. Run Next.js typecheck/build and fix relevant errors.
+3. Audit UI copy and asset names for codes or source names.
+4. Verify bank counts before publication.
+5. Do not seed the backend or open public sign-up until required decisions are answered.
+
+
+## Checkpoint - 2 December 2026 (build verification)
+
+### Decisions implemented
+- The Next.js front end now uses the Soma route structure and warm green/gold visual system.
+- Level 200 Semester 1 uses the real six-course launch bank with verified totals: 113 + 161 + 172 + 245 + 232 + 217 = 1,140 questions across 66 topics.
+- Study, Test, Flashcards, and Study guide are the launch modes.
+- Study and Test no longer use lives or countdown timers.
+- Public UI copy avoids course codes and lecturer/source names.
+- Quiz content is loaded by a Next.js server route from the real source bank files; generated quiz questions and generated guide topics are not shipped.
+- Test mode hides per-question feedback; Study mode reveals server-verified explanation/correct-answer feedback after submission.
+
+### Changes completed
+- Added web/src/app/api/questions/route.ts as the temporary server boundary for source questions and answer verification.
+- Wired web/src/app/quiz/page.tsx to load real questions and submit answers for server-side verification.
+- Repaired the course setup route and route helpers for strict TypeScript and Next.js App Router.
+- Removed server-only static-export usage from the client course component.
+- Replaced prior mock Study guide content with an honest empty state until verified notes exist.
+- Restored dependencies with 
+pm ci and verified strict TypeScript plus a production build.
+
+### Verification
+- 
+pm run typecheck passes.
+- 
+pm run build passes.
+- Next.js generated the Home, programme, level, and semester routes successfully.
+- The course route and quiz route compile as dynamic routes.
+- Source counts were counted directly from the six data/*.js files.
+
+### Still open or not yet built
+- Database-backed Go API and Neon migrations are not part of this frontend checkpoint.
+- Accounts, sign-in, XP persistence, Revenge lists, past papers, and downloadable result cards remain future phases.
+- The full backend launch bank decision still belongs to Tonna; the temporary frontend currently mirrors the verified downloaded six-course bank.
+- Past papers remain honestly empty until source files are verified.
+
+### Next work
+1. Run a browser smoke test on Home, Semester 1, Course setup, and a 5-question round.
+2. Add dedicated Results, Flashcards, Study guide, Sign in, Sign up, Progress, Profile, Search, About, Help, Privacy, Terms, and Past Papers routes.
+3. Start Go + Postgres wiring only after required open decisions are answered.
+4. Update ssitant.md again after the browser smoke test records concrete findings.

@@ -7,10 +7,14 @@
 // function in src/lib/api.ts becomes a fetch() against the API and this file
 // is deleted. Do not add question content here.
 //
-// Counts are the verified launch bank (Plan §3):
-//   Level 200, Semester 1 — 9 courses, 473 questions, 267 flashcards.
-//   Basic Pharmacognosy: 24 questions in 3 decks.
-//   The 8 other courses: 449 questions and 267 flashcards between them.
+// Counts are the verified launch bank (Bank A — ia-pratice, Level 200 Semester 1):
+//   6 subjects, 1140 questions, 66 topics (from downloaded source files).
+//   Physical Chemistry: 113 questions, 5 topics
+//   Basic Pharmacognosy: 161 questions, 16 topics
+//   Biochemistry III: 172 questions, 8 topics
+//   Pharmaceutical Microbiology: 245 questions, 15 topics
+//   Pathophysiology: 232 questions, 12 topics
+//   Introduction to French: 217 questions, 10 topics
 // Plain course names only — no codes, no personal names, no materials named
 // anywhere in this file.
 
@@ -22,8 +26,8 @@ export interface Course {
   questions: number;
   /** Real flashcard count, or null when no flashcard deck is published yet. */
   flashcards: number | null;
-  /** Deck / topic names inside this course (empty when the course has none). */
-  decks: string[];
+  /** Topic names inside this course (empty when the course has none). */
+  topics: string[];
   /** Whether verified study notes exist for this course. */
   hasNotes: boolean;
 }
@@ -53,85 +57,130 @@ export interface Programme {
 
 const level200Semester1Courses: Course[] = [
   {
-    slug: "health-education-and-promotion",
-    name: "Health Education & Promotion",
-    description: "Health promotion, community health and the ideas that shape public health practice.",
-    questions: 127,
-    flashcards: 46,
-    decks: [],
-    hasNotes: true,
-  },
-  {
-    slug: "organic-chemistry",
-    name: "Organic Chemistry",
-    description: "Structure, naming and reactions — including typed-answer naming drills.",
-    questions: 106,
-    flashcards: 37,
-    decks: [],
-    hasNotes: true,
-  },
-  {
-    slug: "medical-psychology",
-    name: "Medical Psychology",
-    description: "How people think, feel and behave — and what that means for care.",
-    questions: 98,
-    flashcards: 59,
-    decks: [],
-    hasNotes: true,
-  },
-  {
-    slug: "biochemistry-2",
-    name: "Biochemistry 2",
-    description: "The chemistry of life: metabolism, molecules and how the body runs on them.",
-    questions: 35,
-    flashcards: 25,
-    decks: [],
-    hasNotes: true,
-  },
-  {
-    slug: "professional-development",
-    name: "Professional Development",
-    description: "Becoming a pharmacist: ethics, communication and professional practice.",
-    questions: 25,
-    flashcards: 25,
-    decks: [],
-    hasNotes: true,
+    slug: "physical-chemistry",
+    name: "Physical Chemistry",
+    description: "Weak acids and bases, buffers, electrolytic conductance, EMF, bioinorganic chemistry and polarimetry.",
+    questions: 113,
+    flashcards: null,
+    topics: [
+      "Acids, bases & pH",
+      "Buffers & Henderson–Hasselbalch",
+      "Conductance & EMF",
+      "Bioinorganic chemistry",
+      "Polarimetry"
+    ],
+    hasNotes: false,
   },
   {
     slug: "basic-pharmacognosy",
     name: "Basic Pharmacognosy",
-    description: "Medicines from nature: plants, powders, starches and crystals under the microscope.",
-    questions: 24,
+    description: "Taxonomy and nomenclature, plant morphology, macroscopic identification, anatomy, diagnostic microscopy, plant physiology and secondary metabolites.",
+    questions: 161,
     flashcards: null,
-    decks: ["Anatomy & Microscopy", "Plant MacroMorphology", "Powders / Starch & Crystals"],
+    topics: [
+      "Foundations & taxonomy",
+      "Systematics & classification",
+      "Botanical nomenclature",
+      "Plant organs & morphology",
+      "Leaves & phyllotaxy",
+      "Flowers, fruits & seeds",
+      "Macroscopic identification",
+      "Cells & tissue systems",
+      "Epidermis & stomata",
+      "Internal organ anatomy",
+      "Secretory structures & inclusions",
+      "Microscopy & reagents",
+      "Quantitative & powder microscopy",
+      "Plant cells & physiology",
+      "Photosynthesis & respiration",
+      "Secondary metabolites & pathways"
+    ],
     hasNotes: false,
   },
   {
-    slug: "human-physiology",
-    name: "Human Physiology",
-    description: "How the body works, system by system.",
-    questions: 22,
-    flashcards: 25,
-    decks: [],
-    hasNotes: true,
+    slug: "biochemistry-3",
+    name: "Biochemistry III",
+    description: "Nucleic acid structure, nucleotide metabolism, replication, the genetic code, transcription, translation, post-translational control and RNA splicing.",
+    questions: 172,
+    flashcards: null,
+    topics: [
+      "Nucleic acid structure",
+      "Nucleotide metabolism",
+      "DNA replication",
+      "The genetic code",
+      "Transcription",
+      "Translation",
+      "Post-translational modification",
+      "RNA splicing"
+    ],
+    hasNotes: false,
   },
   {
-    slug: "information-technology",
-    name: "Information Technology",
-    description: "Computing and information skills for pharmacy practice.",
-    questions: 20,
-    flashcards: 25,
-    decks: [],
-    hasNotes: true,
+    slug: "pharmaceutical-microbiology",
+    name: "Pharmaceutical Microbiology",
+    description: "History, taxonomy, diagnostics, culture methods, biochemical tests, bacterial pathogenicity, toxins, helminths, protozoology and fungi.",
+    questions: 245,
+    flashcards: null,
+    topics: [
+      "Introduction & scope",
+      "History of microbiology",
+      "Taxonomy & nomenclature",
+      "Bacterial staining",
+      "Specimen collection & microscopy",
+      "Culture media",
+      "Culture methods",
+      "Biochemical tests",
+      "Pathogenicity & virulence",
+      "Toxins",
+      "Transmission & host factors",
+      "Trematodes",
+      "Cestodes & nematodes",
+      "Protozoology",
+      "Fungi & mycotic infections"
+    ],
+    hasNotes: false,
   },
   {
-    slug: "communication-skills",
-    name: "Communication Skills",
-    description: "Clear, kind, professional communication — with patients and with colleagues.",
-    questions: 16,
-    flashcards: 25,
-    decks: [],
-    hasNotes: true,
+    slug: "pathophysiology",
+    name: "Pathophysiology",
+    description: "Disease concepts, cell cycle, cell injury, immunity, hypersensitivity, inflammation, autoimmunity and neoplasia.",
+    questions: 232,
+    flashcards: null,
+    topics: [
+      "Intro & disease concepts",
+      "Cell cycle",
+      "Cell cycle regulation",
+      "Cellular adaptation",
+      "Cell injury & death",
+      "Innate & adaptive immunity",
+      "Hypersensitivity reactions",
+      "Inflammation",
+      "Autoimmunity",
+      "Autoimmune diseases",
+      "Neoplasia",
+      "Tumour behaviour & staging"
+    ],
+    hasNotes: false,
+  },
+  {
+    slug: "introduction-to-french",
+    name: "Introduction to French",
+    description: "Saluer, se présenter, former des phrases simples, dire où on a mal, maîtriser les déterminants et les jours, les mois et les dates.",
+    questions: 217,
+    flashcards: null,
+    topics: [
+      "Les salutations",
+      "Politesse & remerciements",
+      "Se présenter",
+      "Nationalités, langues & métiers",
+      "Pronoms & verbes essentiels",
+      "Jours, mois & dates",
+      "Avoir mal à",
+      "Formation des phrases simples",
+      "Les déterminants et les noms",
+      "Grammar clinic: que, qui, quel"
+    ],
+    hasNotes: false,
   },
 ];
 
