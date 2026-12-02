@@ -50,6 +50,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/help" className="hover:text-soma-gold">
                 Help
               </Link>
+              <Link href="/signin" className="hover:text-soma-gold">
+                Sign in
+              </Link>
             </nav>
           </div>
         </header>
@@ -63,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p>
                 <strong className="text-soma-dark">Soma</strong> — the sum of what campus knows.
               </p>
-              <p className="mt-1">Free at launch · KAAF only · Accounts arrive in Phase 2</p>
+              <p className="mt-1">Free at launch · KAAF only · Sign-in is email + password, no confirmation</p>
             </div>
             <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 font-semibold">
               <Link href="/search" className="text-soma-green underline-offset-2 hover:underline">
