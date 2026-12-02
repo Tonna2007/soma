@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Link from "next/link";
+import OfflineBanner from "@/components/OfflineBanner";
 import "../styles/globals.css";
 
 const fraunces = Fraunces({
@@ -40,18 +41,47 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/programmes" className="hover:text-soma-gold">
                 Programmes
               </Link>
+              <Link href="/search" className="hover:text-soma-gold">
+                Search
+              </Link>
+              <Link href="/about" className="hover:text-soma-gold">
+                About
+              </Link>
+              <Link href="/help" className="hover:text-soma-gold">
+                Help
+              </Link>
             </nav>
           </div>
         </header>
+        <OfflineBanner />
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
 
         <footer className="border-t-2 border-soma-dark/10 bg-white">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-stone-600 sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              <strong className="text-soma-dark">Soma</strong> — the sum of what campus knows.
-            </p>
-            <p>Free at launch · KAAF only · Accounts arrive in Phase 2</p>
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-stone-600 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p>
+                <strong className="text-soma-dark">Soma</strong> — the sum of what campus knows.
+              </p>
+              <p className="mt-1">Free at launch · KAAF only · Accounts arrive in Phase 2</p>
+            </div>
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 font-semibold">
+              <Link href="/search" className="text-soma-green underline-offset-2 hover:underline">
+                Search
+              </Link>
+              <Link href="/about" className="text-soma-green underline-offset-2 hover:underline">
+                About
+              </Link>
+              <Link href="/help" className="text-soma-green underline-offset-2 hover:underline">
+                Help
+              </Link>
+              <Link href="/privacy" className="text-soma-green underline-offset-2 hover:underline">
+                Privacy
+              </Link>
+              <Link href="/terms" className="text-soma-green underline-offset-2 hover:underline">
+                Terms
+              </Link>
+            </nav>
           </div>
         </footer>
       </body>
