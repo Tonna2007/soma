@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Soma design tokens — the single source of truth for colour and type.
+ * Forest green #145C38, deep green #0B3D26, gold #E3A857.
+ * Headings Fraunces, interface Inter (loaded in src/app/layout.tsx).
+ * Warm-academic reference carried over from the old palette file:
+ * paper #f6f1e7, brand #0e5741, gold #9a7327 — kept here as a comment only.
+ */
+:root {
+  --soma-green: #145c38;
+  --soma-dark: #0b3d26;
+  --soma-gold: #e3a857;
+  --soma-cream: #f6f1e7;
+  --soma-ink: #1a2e22;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--soma-cream);
+  color: var(--soma-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+/* Visible focus state on every interactive element — never remove this. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--soma-gold);
+  outline-offset: 2px;
+}
