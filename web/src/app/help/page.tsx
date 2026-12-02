@@ -75,15 +75,15 @@ export default function HelpPage() {
           Sign-in problems
         </h2>
         <p className="mt-2 text-stone-700">
-          There is no sign-in yet — accounts arrive in Phase 2, and sign-in
-          will be email and password only (no codes by text message, ever).
-          When sign-in opens, if it fails or a reset email does not arrive:
+          Sign-in is email and password only — straight in, with no email
+          confirmation step and no codes by text message, ever. If sign-in
+          fails or a reset email does not arrive:
         </p>
         <ul className="mt-2 list-disc space-y-2 pl-5 text-stone-700">
           <li>Check the spelling of your email address, then try again once.</li>
           <li>
-            Check your spam or junk folder — verification and reset emails
-            sometimes land there.
+            Check your spam or junk folder — reset emails sometimes land there.
+            (There are no verification emails: Soma never sends one.)
           </li>
           <li>
             Wait a few minutes and ask for a new reset link — only one reset
