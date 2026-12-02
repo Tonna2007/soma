@@ -9,6 +9,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getBest, getRevenge, type BestScore, type QuizMode } from "@/lib/quiz";
 import { coursesWithBank, hasBank, poolFor, topicsForCourse, topicsForCourses } from "@/lib/bank";
+import { cardsForCourses, markCounts } from "@/lib/flashcards";
+import { guideForCourse, guideKeyPointCount } from "@/lib/guide";
 import { formatDate } from "@/lib/format";
 
 const MODES: Array<{ id: QuizMode | "flashcards" | "guide"; name: string; icon: string; description: string; ready: boolean }> = [
@@ -31,18 +33,19 @@ const MODES: Array<{ id: QuizMode | "flashcards" | "guide"; name: string; icon: 
     name: "Flashcards",
     icon: "🃏",
     description: "Read the prompt, answer in your head, flip the card, then mark it Got it or Again.",
-    ready: false,
+    ready: true,
   },
   {
     id: "guide",
     name: "Study guide",
     icon: "📚",
     description: "Every topic written up as key ideas, mix-ups and numbers. Read all at once or one by one.",
-    ready: false,
+    ready: true,
   },
 ];
 
 const LENGTH_PRESETS: Array<number | "all"> = [5, 10, 20, 30, 50, "all"];
+const DECK_PRESETS: Array<number | "all"> = [5, 10, 20, 50, "all"];
 
 interface RoundSetupProps {
   programmeSlug: string;
@@ -92,10 +95,36 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
     () => poolFor(subjectCourses, selectedTopics).length,
     [subjectCourses, selectedTopics],
   );
+  // Flashcards: the deck has no topic filter — cards are drawn from the
+  // whole course deck (topic filtering for flashcards lands with the backend).
+  const flashDeckSize = useMemo(
+    () => cardsForCourses(subjectCourses).length,
+    [subjectCourses],
+  );
+  const guideTopicCount = useMemo(
+    () => subjectCourses.reduce((n, c) => n + guideForCourse(c).length, 0),
+    [subjectCourses],
+  );
+  const guideAvailable = guideTopicCount > 0;
+  const flashMarks = useMemo(
+    () => markCounts(cardsForCourses(subjectCourses)),
+    [subjectCourses],
+  );
+  const guidePoints = useMemo(
+    () => subjectCourses.reduce((n, c) => n + guideKeyPointCount(c), 0),
+    [subjectCourses],
+  );
   const effectiveCount =
-    length === "all" ? poolSize : Math.min(length, poolSize);
-  const modeReady = MODES.find((m) => m.id === mode)?.ready ?? false;
-  const canStart = courseHasBank && poolSize > 0 && modeReady && !starting;
+    mode === "flashcards"
+      ? length === "all"
+        ? flashDeckSize
+        : Math.min(length, flashDeckSize)
+      : length === "all"
+        ? poolSize
+        : Math.min(length, poolSize);
+  const modeReady =
+    mode === "flashcards" ? flashDeckSize > 0 : mode === "guide" ? guideAvailable : courseHasBank && poolSize > 0;
+  const canStart = modeReady && !starting;
 
   useEffect(() => {
     if (mode === "study" || mode === "test") {
@@ -120,6 +149,17 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
     params.set("p", programmeSlug);
     params.set("l", levelSlug.replace("level-", ""));
     params.set("s", semesterSlug.replace("semester-", ""));
+    if (mode === "flashcards") {
+      params.set("count", String(length));
+      params.set("sq", shuffleQuestions ? "1" : "0");
+      if (subject === "mixed") params.set("courses", bankedCourses.map((c) => c.slug).join(","));
+      router.push(`/flashcards?${params.toString()}`);
+      return;
+    }
+    if (mode === "guide") {
+      router.push(`/guide?${params.toString()}`);
+      return;
+    }
     params.set("mode", mode === "study" || mode === "test" ? mode : "study");
     params.set("topics", selectedTopics.map(encodeURIComponent).join(","));
     params.set("count", revengeOnly ? "all" : String(length));
@@ -269,7 +309,70 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
           </div>
         </section>
 
-        {/* 04 Set the round length */}
+        {/* 04 Set the round length / deck size — the guide replaces this
+            section: it opens directly, no length to choose. */}
+        {mode === "guide" ? (
+          <section aria-labelledby="length-heading" className="mt-8">
+            <h2 id="length-heading" className="font-display text-2xl font-bold text-soma-dark">
+              <span className="text-soma-gold">04</span> Open the guide
+            </h2>
+            <p className="mt-1 text-sm text-stone-600">
+              {guideTopicCount} {guideTopicCount === 1 ? "topic" : "topics"} · {guidePoints} key points.
+              Read it all, or jump to one topic — pick how on the guide page.
+            </p>
+          </section>
+        ) : mode === "flashcards" ? (
+          <section aria-labelledby="length-heading" className="mt-8">
+            <h2 id="length-heading" className="font-display text-2xl font-bold text-soma-dark">
+              <span className="text-soma-gold">04</span> Set the deck size
+            </h2>
+            <p className="mt-1 text-sm text-stone-600">
+              {flashDeckSize} cards in this deck. Cards are drawn from the whole
+              course deck — topic filtering for flashcards lands with the backend.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {DECK_PRESETS.map((preset) => (
+                <button
+                  key={String(preset)}
+                  type="button"
+                  onClick={() => {
+                    setLength(preset);
+                    setCustomLength("");
+                  }}
+                  aria-pressed={length === preset && customLength === ""}
+                  className={`rounded-full border-2 px-4 py-1.5 text-sm font-semibold ${
+                    length === preset && customLength === ""
+                      ? "border-soma-dark bg-soma-green text-white"
+                      : "border-stone-300 bg-white text-stone-600"
+                  }`}
+                >
+                  {preset === "all" ? "All" : preset}
+                </button>
+              ))}
+              <label className="flex items-center gap-2 text-sm font-semibold text-stone-600">
+                Custom
+                <input
+                  type="number"
+                  min={1}
+                  max={flashDeckSize || 1}
+                  value={customLength}
+                  placeholder="e.g. 25"
+                  onChange={(e) => {
+                    setCustomLength(e.target.value);
+                    const n = Number(e.target.value);
+                    if (Number.isInteger(n) && n > 0) setLength(n);
+                  }}
+                  className="w-24 rounded-lg border-2 border-stone-300 px-2 py-1.5 text-soma-dark"
+                />
+              </label>
+            </div>
+            {length !== "all" && flashDeckSize > 0 && length > flashDeckSize && (
+              <p className="mt-2 text-sm font-semibold text-soma-green">
+                Only {flashDeckSize} cards in this deck — your deck will use {flashDeckSize}.
+              </p>
+            )}
+          </section>
+        ) : (
         <section aria-labelledby="length-heading" className="mt-8">
           <h2 id="length-heading" className="font-display text-2xl font-bold text-soma-dark">
             <span className="text-soma-gold">04</span> Set the round length
@@ -317,6 +420,7 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
             </p>
           )}
         </section>
+        )}
       </div>
 
       {/* Sticky YOUR ROUND summary panel */}
@@ -333,8 +437,12 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
               <dd className="font-bold text-soma-dark">{MODES.find((m) => m.id === mode)?.name}</dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt className="font-semibold text-stone-600">Questions</dt>
-              <dd className="font-bold text-soma-dark">{effectiveCount}</dd>
+              <dt className="font-semibold text-stone-600">
+                {mode === "flashcards" ? "Cards" : mode === "guide" ? "Topics" : "Questions"}
+              </dt>
+              <dd className="font-bold text-soma-dark">
+                {mode === "guide" ? guideTopicCount : effectiveCount}
+              </dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt className="font-semibold text-stone-600">Topics</dt>
@@ -344,9 +452,16 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
             </div>
             <div className="flex justify-between gap-2">
               <dt className="font-semibold text-stone-600">Pool</dt>
-              <dd className="font-bold text-soma-dark">📚 {poolSize} questions match your topics</dd>
+              <dd className="font-bold text-soma-dark">
+                {mode === "flashcards"
+                  ? `📚 ${flashDeckSize} cards in this deck`
+                  : mode === "guide"
+                    ? `📚 ${guideTopicCount} topics · ${guidePoints} key points`
+                    : `📚 ${poolSize} questions match your topics`}
+              </dd>
             </div>
           </dl>
+          {mode !== "guide" && (
           <div className="mt-4 space-y-2 text-sm font-semibold text-soma-dark">
             <label className="flex items-center gap-2">
               <input
@@ -355,8 +470,9 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
                 onChange={(e) => setShuffleQuestions(e.target.checked)}
                 className="h-4 w-4 accent-[#145C38]"
               />
-              Shuffle questions — random order each round
+              {mode === "flashcards" ? "Shuffle cards — random order each deck" : "Shuffle questions — random order each round"}
             </label>
+            {mode !== "flashcards" && (
             <label className="flex items-center gap-2">
               <input
                 type="checkbox"
@@ -366,15 +482,34 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
               />
               Shuffle answer choices — no repeated letter patterns
             </label>
+            )}
           </div>
+          )}
+          {mode !== "guide" && (
           <p className="mt-3 text-sm font-semibold text-soma-green">
-            {poolSize > 0 ? `✅ ${poolSize} in pool · questions shuffled` : "No questions match yet — pick a topic above."}
+            {mode === "flashcards"
+              ? flashDeckSize > 0
+                ? `✅ ${flashDeckSize} in deck · cards shuffled`
+                : "No flashcards in this deck yet."
+              : poolSize > 0
+                ? `✅ ${poolSize} in pool · questions shuffled`
+                : "No questions match yet — pick a topic above."}
           </p>
+          )}
           <p className="mt-1 text-sm text-stone-600">
-            Your best · {mode === "study" || mode === "test" ? `${mode === "study" ? "Study" : "Test"} ` : ""}
-            {best
-              ? `${best.percent}% · ${best.correct}/${best.total} correct · ${formatDate(new Date(best.date))}`
-              : "Not attempted yet — your best score lands here after a round of 5+ questions."}
+            Your best ·{" "}
+            {mode === "flashcards"
+              ? `Got it ${flashMarks.got} · Again ${flashMarks.again}`
+              : mode === "guide"
+                ? `${guidePoints} key points across ${guideTopicCount} topics`
+                : `${mode === "study" ? "Study " : mode === "test" ? "Test " : ""}`}
+            {mode !== "flashcards" && mode !== "guide" && (
+              <>
+                {best
+                  ? `${best.percent}% · ${best.correct}/${best.total} correct · ${formatDate(new Date(best.date))}`
+                  : "Not attempted yet — your best score lands here after a round of 5+ questions."}
+              </>
+            )}
           </p>
           <button
             type="button"
@@ -384,17 +519,22 @@ export default function RoundSetup({ programmeSlug, levelSlug, semesterSlug, cou
           >
             {starting ? "Starting round…" : startLabel}
           </button>
-          {!courseHasBank && (
+          {!courseHasBank && mode !== "flashcards" && mode !== "guide" && (
             <p className="mt-2 text-sm text-stone-600">
               This course has no questions in the app yet — they arrive with the backend.
             </p>
           )}
-          {!modeReady && (
+          {mode === "flashcards" && flashDeckSize === 0 && (
             <p className="mt-2 text-sm text-stone-600">
-              The {MODES.find((m) => m.id === mode)?.name} player lands in the next slice — Study and Test work now.
+              This course has no flashcard deck yet — one lands when a verified deck is published.
             </p>
           )}
-          {revengeCount > 0 && (
+          {mode === "guide" && !guideAvailable && (
+            <p className="mt-2 text-sm text-stone-600">
+              This course has no study guide yet — one lands when verified notes are ready.
+            </p>
+          )}
+          {(mode === "study" || mode === "test") && revengeCount > 0 && (
             <button
               type="button"
               onClick={() => startRound(true)}
