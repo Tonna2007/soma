@@ -46,7 +46,7 @@ export default async function HomePage() {
         </Link>
       </section>
 
-      {/* Signed-out state — guests browse freely; accounts arrive in Phase 2 */}
+      {/* Signed-out state — guests browse freely; accounts are email + password, straight in */}
       <section
         id="accounts"
         aria-label="Your account"
@@ -56,10 +56,24 @@ export default async function HomePage() {
           You&apos;re browsing as a guest
         </h2>
         <p className="mt-1 text-sm text-stone-600">
-          Browse every course and see the real question counts now. Accounts
-          arrive in Phase 2 — then your XP, best scores and Revenge list will
-          follow you from phone to phone. Sign-in will be email and password
-          only.
+          Browse every course and see the real question counts now. With a
+          free account, your XP, best scores and Revenge list follow you from
+          phone to phone. Sign-in is email and password only — straight in,
+          with no email confirmation step.
+        </p>
+        <p className="mt-3 flex flex-wrap gap-3">
+          <Link
+            href="/signup"
+            className="rounded-full bg-soma-green px-5 py-2.5 font-bold text-white"
+          >
+            Create a free account
+          </Link>
+          <Link
+            href="/signin"
+            className="rounded-full border-2 border-soma-dark px-5 py-2.5 font-bold text-soma-dark"
+          >
+            Sign in
+          </Link>
         </p>
       </section>
 
