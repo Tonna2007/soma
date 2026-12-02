@@ -15,8 +15,10 @@
 //	JWT_SECRET      — signs access tokens (HS256, iss=soma, aud=soma-web)
 //	CORS_ORIGINS    — comma-separated allowlist, e.g. the Vercel domain.
 //	                  Production: never "*". Dev: http://localhost:3000 only.
-//	EMAIL_API_KEY   — email sender key (verification + reset emails)
-//	EMAIL_FROM      — sender address for verification + reset emails
+//	EMAIL_API_KEY   — email sender key (password reset emails ONLY — not
+//	                  wired yet; verification emails never exist, identity
+//	                  verification is dormant per Tonna, 2 Dec 2026)
+//	EMAIL_FROM      — sender address for password reset emails (not wired yet)
 //
 // DEV_OTP must never exist here or in any env file (§9 #2). OTP is ignored.
 package main
@@ -32,6 +34,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"soma/internal/auth"
 	"soma/internal/db"
 )
 
@@ -140,19 +143,27 @@ func main() {
 			notWired(w)
 		})
 	}
-	// Auth
-	stub("POST /auth/signup")
-	stub("POST /auth/login")
-	stub("POST /auth/refresh")
-	stub("POST /auth/logout")
+	// Auth — WIRED in slice 5 (handlers in internal/auth): sign-up and
+	// sign-in are email + password, straight in, no confirmation. The
+	// handlers need DATABASE_URL + JWT_SECRET; without them they answer
+	// 503 honestly. They are written but untested against a live database
+	// — no live credentials exist in this session (see server/README.md).
+	authSvc := auth.New(pool, os.Getenv("JWT_SECRET"))
+	mux.HandleFunc("POST /auth/signup", authSvc.Signup)
+	mux.HandleFunc("POST /auth/login", authSvc.Login)
+	mux.HandleFunc("POST /auth/refresh", authSvc.Refresh)
+	mux.HandleFunc("POST /auth/logout", authSvc.Logout)
+	mux.HandleFunc("POST /auth/forgot-password", authSvc.ForgotPassword)
+	mux.HandleFunc("POST /auth/reset-password", authSvc.ResetPassword)
+	// verify-email / resend-verification: DROPPED permanently, never built
+	// (identity verification is dormant per Tonna, 2 Dec 2026). The stubs
+	// stay so a stray client gets an honest 501, not a 404.
 	stub("POST /auth/verify-email")
 	stub("POST /auth/resend-verification")
-	stub("POST /auth/forgot-password")
-	stub("POST /auth/reset-password")
-	// Profile + progress
-	stub("GET /me")
-	stub("PATCH /me")
-	stub("DELETE /me")
+	// Profile + progress (auth enforced by the handlers)
+	mux.HandleFunc("GET /me", authSvc.RequireAuth(authSvc.Me))
+	mux.HandleFunc("PATCH /me", authSvc.RequireAuth(authSvc.UpdateMe))
+	mux.HandleFunc("DELETE /me", authSvc.RequireAuth(authSvc.DeleteMe))
 	stub("GET /me/progress")
 	stub("GET /me/revenge")
 	stub("POST /me/revenge/{questionId}/clear")
