@@ -4,6 +4,7 @@ import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import RoundSetup from "@/components/RoundSetup";
 import { allCoursePaths, getCourse, parseLevelSlug, parseSemesterSlug } from "@/lib/api";
+import { papersForCourse } from "@/lib/papers";
 import { formatCount } from "@/lib/format";
 
 type CoursePageProps = {
@@ -124,6 +125,39 @@ export default async function CoursePage({ params }: CoursePageProps) {
             <EmptyState
               title="No study guide yet"
               message="This course has no study guide published yet. When verified notes are ready, they appear here — nothing is filled in to guess."
+            />
+          </div>
+        )}
+      </section>
+
+      {/* Past papers for this course */}
+      <section aria-labelledby="papers-heading" className="mt-10">
+        <h2 id="papers-heading" className="font-display text-2xl font-bold text-soma-dark">
+          Past papers
+        </h2>
+        {papersForCourse(course.slug).length > 0 ? (
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            {papersForCourse(course.slug).map((paper) => (
+              <li key={paper.id}>
+                <a
+                  href={`/past-papers/${paper.id}`}
+                  className="block rounded-2xl border-2 border-soma-dark bg-white p-5 shadow-[4px_4px_0_#0B3D26]"
+                >
+                  <p className="font-display text-xl font-bold text-soma-dark">
+                    {paper.emoji} {paper.title}
+                  </p>
+                  <p className="mt-2 text-sm font-semibold text-soma-green">
+                    {paper.blurb} · {paper.marks} marks · {paper.duration}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-4">
+            <EmptyState
+              title="No past papers for this course yet"
+              message="No past paper for this course has been verified and published yet. When a real paper is ready, it appears here — nothing is filled in to guess."
             />
           </div>
         )}
