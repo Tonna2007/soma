@@ -1,8 +1,10 @@
 import Link from "next/link";
 import ErrorState from "@/components/ErrorState";
 import ProgrammeCard from "@/components/ProgrammeCard";
+import SampleQuiz from "@/components/SampleQuiz";
 import { COMING_SOON_PROGRAMME_COUNT } from "@/lib/data";
 import { getProgrammes } from "@/lib/api";
+import { PAPERS } from "@/lib/papers";
 import { formatCount } from "@/lib/format";
 
 /**
@@ -46,6 +48,7 @@ export default async function HomePage() {
 
       {/* Signed-out state — guests browse freely; accounts arrive in Phase 2 */}
       <section
+        id="accounts"
         aria-label="Your account"
         className="mt-6 rounded-2xl border-2 border-soma-dark bg-white p-5"
       >
@@ -59,6 +62,9 @@ export default async function HomePage() {
           only.
         </p>
       </section>
+
+      {/* Guest sample quiz — 2 real questions, no account needed */}
+      <SampleQuiz />
 
       {/* Programmes */}
       <section aria-labelledby="programmes-heading" className="mt-10">
@@ -90,6 +96,41 @@ export default async function HomePage() {
               description="Soma grows programme by programme. This space is ready for the next one."
               comingSoon
             />
+          ))}
+        </div>
+      </section>
+
+      {/* Past papers */}
+      <section aria-labelledby="papers-heading" className="mt-10">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="papers-heading" className="font-display text-2xl font-bold text-soma-dark">
+            Past papers
+          </h2>
+          <Link href="/past-papers" className="text-sm font-semibold text-soma-green underline-offset-2 hover:underline">
+            See all past papers →
+          </Link>
+        </div>
+        <p className="mt-1 max-w-xl text-sm text-stone-600">
+          The real papers you sat, kept apart from the practice bank. Write
+          them, then check every answer.
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {PAPERS.map((paper) => (
+            <Link
+              key={paper.id}
+              href={`/past-papers/${paper.id}`}
+              className="block rounded-2xl border-2 border-soma-dark bg-white p-5 shadow-[4px_4px_0_#0B3D26]"
+            >
+              <p className="font-display text-xl font-bold text-soma-dark">
+                {paper.emoji} {paper.courseName} · {paper.title}
+              </p>
+              <p className="mt-1 text-sm text-stone-600">
+                {paper.assessment} · Level {paper.level} · {paper.academicYear}
+              </p>
+              <p className="mt-2 text-sm font-semibold text-soma-green">
+                {paper.blurb} · {paper.marks} marks · {paper.duration}
+              </p>
+            </Link>
           ))}
         </div>
       </section>
