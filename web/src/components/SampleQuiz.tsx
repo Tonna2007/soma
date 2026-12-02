@@ -198,8 +198,8 @@ export default function SampleQuiz() {
             </Link>
           </div>
           <p className="mt-3 text-sm text-stone-600">
-            Accounts arrive in Phase 2 — sign-up will be email and password
-            only. Your sample score is not saved.
+            Sign-up is email and password only — straight in, with no email
+            confirmation step. Your sample score is not saved.
           </p>
         </div>
       )}
