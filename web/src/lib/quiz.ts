@@ -286,6 +286,19 @@ export function getAttempt(id: string): StoredAttempt | null {
   }
 }
 
+/** Every attempt saved in this tab session, newest first. */
+export function listAttempts(): StoredAttempt[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.sessionStorage.getItem(ATTEMPTS_KEY);
+    if (!raw) return [];
+    const all = JSON.parse(raw) as Record<string, StoredAttempt>;
+    return Object.values(all).sort((a, b) => (a.dateISO < b.dateISO ? 1 : -1));
+  } catch {
+    return [];
+  }
+}
+
 // --- Share text (§5.2 — exact wording) --------------------------------------
 export function shareText(
   courseName: string,
