@@ -48,6 +48,10 @@ function FlashcardsInner() {
 
   const [deck, setDeck] = useState<DeckCard[]>([]);
   const [deckSize, setDeckSize] = useState(0);
+  // True once the deck has been built from the URL spec. The deck is built
+  // in an effect after `ready` flips, so without this the render below
+  // would mistake the not-yet-built deck ([]) for a genuinely empty one.
+  const [deckBuilt, setDeckBuilt] = useState(false);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   // Marks made in this session, seeded from saved marks.
@@ -78,6 +82,7 @@ function FlashcardsInner() {
     const built = buildDeck({ courses, count, shuffle });
     setDeck(built.cards);
     setDeckSize(built.deckSize);
+    setDeckBuilt(true);
     setIndex(0);
     setFlipped(false);
     const seeded: Record<string, CardMark> = {};
@@ -139,7 +144,24 @@ function FlashcardsInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, deck]);
 
-  if (!ready || !courseName) return <LoadingState />;
+  // Loading is gated on `ready` (the lookup finished) and `deckBuilt` (the
+  // deck was built from it) — never on `courseName`. A bare /flashcards
+  // visit (no ?course=) resolves to an empty course name, which is falsy,
+  // so the old `!ready || !courseName` gate never cleared and the page sat
+  // on the loading skeleton forever. A missing course is a finished
+  // lookup with nothing to play, not a load in progress.
+  if (!ready || !deckBuilt) return <LoadingState />;
+
+  if (!courseName) {
+    return (
+      <EmptyState
+        title="Pick a course first"
+        message="Flashcards are played per course — open a course and choose Flashcards, or browse your courses to pick one."
+        actionHref={`/programmes/${programmeSlug}/${levelSlug}/${semesterSlug}`}
+        actionLabel="Browse courses"
+      />
+    );
+  }
 
   if (deck.length === 0) {
     return (

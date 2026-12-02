@@ -96,7 +96,24 @@ function GuideInner() {
     };
   }, [mixed, courseParam, programmeSlug, levelNumber, semesterNumber, levelSlug, semesterSlug]);
 
-  if (!ready || !courseName) return <LoadingState />;
+  // Loading is gated on `ready` (the lookup finished) — never on
+  // `courseName`. A bare /guide visit (no ?course=) resolves to an empty
+  // course name, which is falsy, so the old `!ready || !courseName` gate
+  // never cleared and the page sat on the loading skeleton forever. A
+  // missing course is a finished lookup with nothing to read, not a load
+  // in progress.
+  if (!ready) return <LoadingState />;
+
+  if (!courseName) {
+    return (
+      <EmptyState
+        title="Pick a course first"
+        message="The study guide is written per course — open a course and choose Study guide, or browse your courses to pick one."
+        actionHref={`/programmes/${programmeSlug}/${levelSlug}/${semesterSlug}`}
+        actionLabel="Browse courses"
+      />
+    );
+  }
 
   // Mixed paper: pick a course first — the guide is per course.
   if (mixed) {

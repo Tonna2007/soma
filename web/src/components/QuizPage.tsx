@@ -129,7 +129,24 @@ function QuizInner() {
     router.push(`/results/${attempt.id}`);
   }
 
-  if (!ready || !round || !courseName) return <LoadingState />;
+  // Loading is gated on the round being built — never on `courseName`.
+  // A bare /quiz visit (no ?course=) resolves to an empty course name,
+  // which is falsy, so the old `!ready || !round || !courseName` gate never
+  // cleared and the page sat on the loading skeleton forever. A missing
+  // course is a finished lookup with nothing to play, not a load in
+  // progress.
+  if (!ready || !round) return <LoadingState />;
+
+  if (!courseName) {
+    return (
+      <EmptyState
+        title="Pick a course first"
+        message="A quiz round starts from a course — open a course and choose Study or Test, or browse your courses to pick one."
+        actionHref={`/programmes/${programmeSlug}/${levelSlug}/${semesterSlug}`}
+        actionLabel="Browse courses"
+      />
+    );
+  }
 
   if (round.questions.length === 0) {
     return (
