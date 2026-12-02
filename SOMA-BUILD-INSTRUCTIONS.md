@@ -1,12 +1,14 @@
 # Soma — Build Instructions (to the very T)
 
-**Status: APPROVED — Revision 2, approved by Tonna and pushed to GitHub 2 Dec 2026 (commit 8172481). This is the live plan for Tonna and his team to follow.**
-**Date:** 1 December 2026 (Revision 2, ~23:55)
+**Status: APPROVED — Revision 3, approved by Tonna and pushed to GitHub 2 Dec 2026. This is the live plan for Tonna and his team to follow.**
+**Date:** 1 December 2026 (Revision 2, ~23:55); Revision 3, 2 December 2026 (~00:28)
 **Repo:** `Tonna2007/soma` (public, `main`)
 **Owner:** Tonna (Eme Tochukwu Emmanuel) — this document is for Tonna and his team to follow, step by step.
 **Product:** Soma — "the sum of what campus knows". A standalone, live exam-practice product for KAAF PharmD students. Free at launch. KAAF only at launch.
 
 **REVISION 2 — correction, read this first:** Revision 1 of this document was written after checking the wrong URL — `ia-practice.netlify.app` (with a "c"), which is dead. The URL Tonna actually gave is `ia-pratice.netlify.app` (spelled PRATICE, no "c"), and **that site is live**. It was inspected live on 1 Dec 2026, 23:48–23:51 GMT, including a full 5-question Study round, Flashcards, the Study Guide, and a past paper. Everything in this revision about ia-pratice comes from that live inspection. Where Revision 1 said "ia-practice could not be inspected", that is withdrawn — it was the wrong spelling, not a dead site. The rest of Revision 1 (Rimbly, the Soma repo state, the locked decisions A1–A12, the language stack, the backend/SQL, the profile, the security checklist) stands, except where this revision explicitly changes it — chiefly the modes (§4), the content bank (§0.6), the share dialog (§5), and the new Past Papers section (§3, §4.5).
+
+**REVISION 3 — correction, read this first:** §2 listed the route folders as `level-[level]/` and `semester-[semester]/`. Next.js App Router does not support partial dynamic segments — a folder name must be entirely `[slug]` or entirely static, so those folders build as literal static routes and the real pages 404. The working form, already built and verified in the `web/` scaffold (Phase 0.4), is whole-segment slugs: `[levelSlug]/` and `[semesterSlug]/` (the slug is the whole segment, e.g. `level-200`, `semester-1`, parsed in `src/lib/api.ts`). **The URLs are unchanged** — `/programmes/pharmacy/level-200/semester-1/basic-pharmacognosy` is exactly as specified. Only the folder names in §2 changed.
 
 **How to use this document:** Follow it in order. Do not skip a phase. After every phase, run its "Check" list. If a check fails, stop and fix it — do not start the next phase. Anything marked **OPEN** is a question only Tonna can answer; do not guess it.
 
@@ -251,9 +253,9 @@ Tonna2007/soma
 │   │   │   ├── page.tsx             # Home
 │   │   │   ├── programmes/page.tsx
 │   │   │   ├── programmes/[programme]/page.tsx
-│   │   │   ├── programmes/[programme]/level-[level]/page.tsx
-│   │   │   ├── programmes/[programme]/level-[level]/semester-[semester]/page.tsx
-│   │   │   ├── programmes/[programme]/level-[level]/semester-[semester]/[course]/page.tsx
+│   │   │   ├── programmes/[programme]/[levelSlug]/page.tsx
+│   │   │   ├── programmes/[programme]/[levelSlug]/[semesterSlug]/page.tsx
+│   │   │   ├── programmes/[programme]/[levelSlug]/[semesterSlug]/[course]/page.tsx
 │   │   │   ├── quiz/page.tsx
 │   │   │   ├── results/[attemptId]/page.tsx
 │   │   │   ├── flashcards/[course]/page.tsx
