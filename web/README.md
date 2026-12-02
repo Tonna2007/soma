@@ -6,7 +6,15 @@ banks. Free at launch. KAAF only at launch.
 
 This is the Next.js front end of the Soma monorepo (`web/`). It deploys to
 Vercel. The Go API (`server/`, deploys to Railway) and the Postgres database
-(Neon) are wired in Phase 2 — this burst does not include them.
+(Neon) are wired in Phase 2.
+
+**Identity verification is dormant (Tonna's decision, 2 Dec 2026):** no
+email confirmation, no verification link, no OTP, no proving who you are.
+Sign-up and sign-in ARE built: email + password, straight in. Sign-up
+fields are Name, programme, email, password, username — username is the
+only name ever displayed. The auth pages call the real API
+(`src/lib/auth.ts`); until the API is wired to a database they show an
+honest "accounts are being wired up" state and never fake a session.
 
 ## Stack (locked — do not mix in another)
 
@@ -57,6 +65,17 @@ guide:
 | `/guide?course=<slug>` | Study guide — "Read it all, or jump to one topic", All topics / One by one, topic index with question counts, Print all. Every topic ends with "Key points to remember" + "Common mix-ups", all verified bank material. |
 | `/past-papers` | Past papers — the real papers you sat, kept apart from the practice bank. Only papers with source data are listed. |
 | `/past-papers/<paperId>` | One fixed paper — Section A MCQs (Check answers, explanations after), Section B written answers with "Show model answer", Exit paper / Clear answers. No shuffle, no mode, no lives, no timer, no score while writing. |
+| `/progress` | My progress — XP (0 until the server awards it), best scores, accuracy over time, Revenge lists, flashcard decks still in progress, and "what should I revise next?" Reads the progress saved on this device until accounts land. Username only — no name shown with no account yet. |
+| `/signin` | Sign in — email + password, "server waking up, first load can take up to ~40 seconds" notice, password-reset link. No OTP, no social sign-in. Honest "accounts are being wired up" state until the API answers. |
+| `/signup` | Create a free account — exactly five fields in order: Name → Programme → Level → Email → Username → Password. Lands on the student's programme page. No phone number, no email confirmation. |
+| `/forgot-password` | Ask for a password-reset email. Honest "not wired yet" state until the email sender lands. |
+| `/reset-password` | Choose a new password with the token from the reset email (single-use, 1 hour). |
+| `/profile` | Profile & settings — the five fields, username change (once per 30 days), programme/level change, password change, sign-out, two-step account deletion. Signed-out it explains what the profile holds and links to sign-in / sign-up. |
+| `/admin` | Content Manager overview — content at a glance, sections, flags for unpublish. Not linked from any public page; editor sign-in gates it once the API lands. |
+| `/admin/courses` | Courses — live structure with preview-as-students-see-it links, flag-for-unpublish (with reason), and add-a-course as a draft. |
+| `/admin/banks` | Question banks — inventory per course, plus check-a-bank-file (validates a JSON bank file, stores a draft summary only — never publishes). |
+| `/admin/reports` | Error reports — the queue from the Help form, with mark-reviewed (stored on this device until the API lands). |
+| `/admin/submissions` | Student submissions — empty until the submission form lands with accounts; the queue and its rules are ready. |
 | any unknown URL | 404 page that routes back into the structure |
 
 The player is data-driven: `src/lib/bank.ts` reads the bank in
@@ -226,39 +245,97 @@ on the device. Nobody's score is lost by playing now.
   `src/lib/guide.ts` + `src/lib/papers.ts` — the player logic. Data-driven,
   so they survive the Phase 2 wiring unchanged; only their data source
   changes.
+- `src/lib/progress.ts` + `src/lib/admin.ts` (slice 5) are NOT temporary.
+  In Phase 2, `progress.ts` reads GET /me/progress instead of localStorage
+  and `admin.ts` reads GET /admin/* instead of its draft store; the pages do
+  not change shape. `src/lib/auth.ts` (slice 5) already calls the real §7
+  auth endpoints; it switches from its honest "not wired yet" state to live
+  behaviour the moment the API answers, with no page changes.
+
+### Slice 5 — Auth (built), My Progress, Profile, Content Manager, seeds
+
+- **Auth: BUILT (pages + API handlers, DB wiring pending). Identity
+  verification is DORMANT (Tonna's decision, 2 Dec 2026):** no email
+  confirmation, no verification link, no OTP. Sign-up and sign-in are
+  email + password, straight in (this overrides the 24-hour verification
+  link in Revision 3 of the build instructions — the verify-email /
+  resend-verification endpoints are dropped, not built). `/signin` (email +
+  password, "server waking up, first load can take up to ~40 seconds"
+  notice, password-reset link, no OTP, no social sign-in) and `/signup`
+  (exactly five fields in order: Name → Programme → Level → Email →
+  Username → Password; no phone number; lands on the student's programme
+  page) call the real API through `src/lib/auth.ts` (sessionStorage tokens
+  only, 60s timeout, one retry on sign-in). Until the API answers, both
+  pages show an honest "accounts are being wired up" state — never a fake
+  sign-in, never a stored fake session. `/forgot-password` and
+  `/reset-password` (Suspense + `ResetPasswordForm.tsx`) are built the same
+  way; password reset by email is the one flow still waiting on an email
+  sender, so the API answers 501 until it lands. No email-sending code
+  exists anywhere in this repo. Guest mode stays: students browse and
+  practise, progress saves on-device.
+- **My Progress (`/progress`)** reads the progress saved on this device
+  (`src/lib/progress.ts`): best scores, accuracy over time, Revenge lists,
+  flashcard decks still in progress, "what should I revise next?" (weakest
+  course by accuracy, Revenge count first). XP is 0 with a plain note — XP is
+  awarded by the server only, so no XP number is invented on the device.
+- **Profile (`/profile`) — BUILT.** The five fields (username is the only
+  name displayed; real name and email are private), username change once
+  per 30 days (client + server enforced), programme/level change, password
+  change, sign-out, and two-step account deletion (password + typed
+  username). Signed-out it shows what the profile holds and links to
+  sign-in / sign-up; with the API unwired it says so plainly instead of
+  faking a session.
+- **Content Manager (`/admin/*`)** works on clearly-labelled local draft
+  state until the API lands: courses (add draft, preview as students see it,
+  flag for unpublish), banks (inventory + validate-a-bank-file, draft summary
+  only), reports (the Help-form queue, mark reviewed), submissions (empty
+  until the form lands with accounts). Nothing here publishes. Not linked
+  from any public page; editor sign-in gates it once the API lands.
+- **Seeds (`db/migrations/006–007`) are written.** 006: Pharmacy, levels
+  100/200/300/400, semesters 1+2, Level 200 Semester 2 flagship. 007:
+  generated by `web/scripts/gen-seed-007.ts` — Bank B, 9 courses (all draft),
+  449 questions, 267 flashcards, 3 Basic Pharmacognosy decks; Basic
+  Pharmacognosy has 0 questions in the seed (24 on the Study backend).
+  Counts verified against the bank (see `db/migrations/README.md`). Notes
+  are not seeded — the guide ships separately. **Do not run the migrations
+  anywhere from this session: no live database credentials exist here.**
+- **Header/footer updated:** a "Sign in" link is back in the header; Home's
+  account section links to sign-up / sign-in; the footer says sign-in is
+  email + password with no confirmation.
 
 ## What is NOT built yet (what the team picks up next)
 
 In build order (see `SOMA-BUILD-INSTRUCTIONS.md` §12):
 
 1. **Phase 2 — wiring (scaffolding done, needs a database + secrets to run).**
-   `server/` (Go skeleton) and `db/migrations/` (001–005) are in the repo as
-   scaffolding: the API endpoint table from §7 as stub handlers that return
-   honest “not yet wired” errors (never fake data), and the SQL tables from
-   §8.1. Nothing is wired to a live database yet — migrations 006–007 (seed),
-   real auth, email sending, and the web's switch from the temporary fallback
-   to `fetch()` are still to come. See `server/README.md` and
-   `db/migrations/README.md` for the exact env vars and the order of work.
+   `server/` (Go skeleton) and `db/migrations/` (001–007, seeds written in
+   slice 5) are in the repo: the API endpoint table from §7 as stub handlers
+   that return honest "not yet wired" errors (never fake data), and the SQL
+   tables from §8.1. **Auth handlers are written** (sign-up / login /
+   refresh / logout / GET-PATCH-DELETE /me, bcrypt cost 12, HS256 access
+   tokens, hashed rotating refresh tokens) but untested against a live
+   database — run migrations 001–007 on Neon (as `soma_migrate`), set
+   `DATABASE_URL` + `JWT_SECRET` on Railway, then smoke-test sign-up and
+   sign-in. Identity verification stays dormant: email + password, **no
+   email confirmation** (the verify-email / resend-verification endpoints
+   are dropped, not built). Password reset still waits on an email sender.
+   See `server/README.md` and `db/migrations/README.md` for the exact env
+   vars and the order of work. The go-live gate (§13) is still open: server
+   scoring, backup rehearsal, and the human smoke test all wait on the
+   wiring.
 2. **Phase 1.2 — modes wired to the temporary local fallback**, clearly
    marked `TEMPORARY — remove in Phase 2`. Even the fallback must never
    expose a correct answer before an attempt finishes.
 3. **Phase 3 — go-live gate + guest trust tools.** Share result (copy text,
    WhatsApp share, downloadable PNG card with username only) is built in the
-   Results page; still to come: Content Manager (`/admin/*`), error-report
-   review, student submission queue.
+   Results page; the Content Manager pages exist as draft state (slice 5) and
+   become live with the API; error-report review and the student submission
+   queue go live with it.
 4. **Phase 4 — the flagship fills up.** Level 200 Semester 2 courses arrive
    through the content pipeline only (checked material → verification gate →
    preview → publish). No course is invented.
 5. **Phase 5 — growth.** New semesters, courses, programmes as data; other
    campuses; custom domain; messenger returning.
-
-### Auth stub (not built in this burst)
-
-There are no `/signin`, `/signup`, `/progress` or `/profile` pages yet.
-They land with Phase 2 (real email-and-password auth). The Home page says
-so honestly instead of linking to pages that do not exist. Do not build a
-sign-in page that accepts a shared test code — the development code is not
-sign-in and must never ship.
 
 ## File map
 
@@ -286,6 +363,18 @@ web/
     │   ├── past-papers/page.tsx  # past papers list
     │   ├── past-papers/[paperId]/page.tsx  # one fixed paper
     │   ├── results/[attemptId]/page.tsx  # results + share score
+    │   ├── signin/page.tsx   # Sign in (email + password, 40s waking notice)
+    │   ├── signup/page.tsx   # Sign up (five fields, lands on programme page)
+    │   ├── forgot-password/page.tsx  # Ask for a reset email
+    │   ├── reset-password/page.tsx + ResetPasswordForm.tsx  # New password with token
+    │   ├── progress/page.tsx  # My progress (on-device until accounts land)
+    │   ├── profile/page.tsx  # Profile & settings (five fields, username / programme / password change, sign-out, deletion)
+    │   ├── admin/
+    │   │   ├── page.tsx  # Content Manager overview
+    │   │   ├── courses/page.tsx  # courses: drafts, preview, unpublish flags
+    │   │   ├── banks/page.tsx  # banks: inventory + validate-a-bank-file
+    │   │   ├── reports/page.tsx  # error reports queue, mark reviewed
+    │   │   └── submissions/page.tsx  # student submissions queue
     │   ├── error.tsx       # global error boundary (plain words + retry)
     │   ├── loading.tsx     # Home loading skeleton
     │   ├── not-found.tsx   # 404 — routes back into the structure
@@ -320,9 +409,14 @@ web/
     │   ├── PaperPlayer.tsx # past paper player (MCQ / written / list / match / inline)
     │   ├── SampleQuiz.tsx  # guest sample quiz (2 real questions, Home)
     │   ├── ReportForm.tsx  # report a wrong question (Help; queued on-device)
+    │   ├── WiringNotice.tsx  # "Accounts are being wired up" (auth pages, Profile)
+    │   ├── AdminNav.tsx  # Content Manager nav + draft-state banner
     │   └── OfflineBanner.tsx  # offline banner (layout; plain words)
     ├── lib/
     │   ├── api.ts          # TEMPORARY — the ONE place that calls the API
+    │   ├── auth.ts         # auth client — the real §7 auth endpoints (sessionStorage tokens only)
+    │   ├── progress.ts     # My Progress aggregation (on-device until accounts land)
+    │   ├── admin.ts        # Content Manager draft store (localStorage)
     │   ├── data.ts         # TEMPORARY — structure + counts only, no questions
     │   ├── bank.ts         # TEMPORARY — bank access (questions, topics, pools)
     │   ├── banks.ts        # TEMPORARY — generated question bank (449 questions)
