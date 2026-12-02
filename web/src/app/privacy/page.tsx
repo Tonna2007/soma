@@ -50,9 +50,8 @@ export default function PrivacyPage() {
             It must be unique, and you can change it once every 30 days.
           </li>
           <li>
-            <strong>Your email</strong> — private. Used only to verify your
-            account and to reset your password. It is never shown to other
-            students.
+            <strong>Your email</strong> — private. Used only to sign you in
+            and to reset your password. It is never shown to other students.
           </li>
           <li>
             <strong>Your programme and level</strong> — so Soma opens on your
