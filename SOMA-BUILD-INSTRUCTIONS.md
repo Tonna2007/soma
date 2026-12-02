@@ -1,6 +1,6 @@
 # Soma — Build Instructions (to the very T)
 
-**Status: DRAFT — REVISION 2, for Tonna's approval on WhatsApp first. Do NOT push to GitHub until Tonna says yes.**
+**Status: APPROVED — Revision 2, approved by Tonna and pushed to GitHub 2 Dec 2026 (commit 8172481). This is the live plan for Tonna and his team to follow.**
 **Date:** 1 December 2026 (Revision 2, ~23:55)
 **Repo:** `Tonna2007/soma` (public, `main`)
 **Owner:** Tonna (Eme Tochukwu Emmanuel) — this document is for Tonna and his team to follow, step by step.
